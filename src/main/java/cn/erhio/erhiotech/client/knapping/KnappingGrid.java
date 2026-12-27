@@ -119,16 +119,39 @@ public class KnappingGrid extends UIElement {
 			int cellY = (int) getPositionY() + cell / target.getWidth() * step;
 			boolean keep = target.getOutline().get(cell);
 			boolean exposed = interactive && target.exposed(mask, cell);
-			int color = keep ? 0xFFC98D44 : exposed ? 0xFF9FA9A6 : 0xFF616E70;
+			int color = keep ? 0xFF8B6A49 : exposed ? 0xFF89918E : 0xFF4E5654;
 			graphics.fill(cellX, cellY, cellX + step - 1, cellY + step - 1, color);
+			drawCellTexture(graphics, cellX, cellY, step, cell, keep, exposed);
 
 			if (interactive) {
-				graphics.fill(cellX, cellY, cellX + step - 1, cellY + 2, keep ? 0xFFFFD184 : 0x33FFFFFF);
+				graphics.fill(cellX, cellY, cellX + step - 1, cellY + 2, keep ? 0xFFD1B28A : 0x338F9894);
 				graphics.fill(cellX, cellY + step - 3, cellX + step - 1, cellY + step - 1, 0x44000000);
 			}
 			if (cell == hover && exposed) {
 				graphics.renderOutline(cellX, cellY, step - 1, step - 1, keep ? 0xFFFF5544 : 0xFFFFFFFF);
 			}
 		}
+	}
+
+	/**
+	 * 为石坯格绘制不规则石屑和磨损边缘
+	 *
+	 * @param graphics 界面绘制上下文
+	 * @param cellX    格子左边位置
+	 * @param cellY    格子顶部位置
+	 * @param size     格子边长
+	 * @param cell     格子下标
+	 * @param keep     是否为工具头轮廓
+	 * @param exposed  是否可以敲击
+	 */
+	private void drawCellTexture(GuiGraphics graphics, int cellX, int cellY, int size, int cell, boolean keep, boolean exposed) {
+		if (size < 6) {
+			return;
+		}
+		int shade = keep ? 0x553B2517 : exposed ? 0x55384345 : 0x55303A3C;
+		int chipX = cellX + 2 + cell % Math.max(1, size - 4);
+		int chipY = cellY + 2 + (cell * 3) % Math.max(1, size - 4);
+		graphics.fill(chipX, chipY, chipX + 1, chipY + 1, shade);
+		graphics.fill(cellX + size - 3, cellY + 2 + (cell * 5) % Math.max(1, size - 4), cellX + size - 2, cellY + 3 + (cell * 5) % Math.max(1, size - 4), shade);
 	}
 }

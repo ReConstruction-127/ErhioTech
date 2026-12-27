@@ -33,8 +33,15 @@ public class KnappingScreen extends ModularUIScreen {
 	private static final int BOARD_X = 10;
 	private static final int BOARD_Y = 27;
 	private static final int BOARD = 136;
-	private static final int GOLD = 0xFFFFD184;
-	private static final int INK = 0xFF302C25;
+	private static final int RIGHT_X = 151;
+	private static final int RIGHT_WIDTH = 142;
+	private static final int GOLD = 0xFFD5C8A9;
+	private static final int INK = 0xFF292621;
+	private static final int STONE_DARK = 0xFF252421;
+	private static final int STONE_MID = 0xFF3A3833;
+	private static final int WOOD = 0xFF3B2E25;
+	private static final int WOOD_LIGHT = 0xFF79604A;
+	private static final int PAPER = 0xFFAAA08D;
 
 	private final int session;
 	private final UIElement root;
@@ -107,7 +114,7 @@ public class KnappingScreen extends ModularUIScreen {
 		position(panel, (width - WIDTH) / 2, (height - HEIGHT) / 2, WIDTH, HEIGHT);
 		root.addChild(panel);
 		UIElement list = new UIElement();
-		position(list, 157, 31, 136, VISIBLE * ROW);
+		position(list, RIGHT_X, 31, RIGHT_WIDTH, VISIBLE * ROW);
 		list.addEventListener(UIEvents.CLICK, (event) -> {
 			int row = (int) Math.floor((event.y - list.getPositionY()) / ROW);
 			int index = offset + row;
@@ -118,7 +125,7 @@ public class KnappingScreen extends ModularUIScreen {
 		panel.addEventListener(UIEvents.MOUSE_WHEEL, (event) -> {
 			int left = (int) list.getPositionX();
 			int top = (int) list.getPositionY();
-			if (event.x >= left && event.x < left + 136 && event.y >= top && event.y < top + VISIBLE * ROW) {
+			if (event.x >= left && event.x < left + RIGHT_WIDTH && event.y >= top && event.y < top + VISIBLE * ROW) {
 				scroll(event.deltaY > 0 ? -1 : 1);
 			}
 		});
@@ -212,12 +219,11 @@ public class KnappingScreen extends ModularUIScreen {
 	 * @param y        面板左上角的纵坐标
 	 */
 	private void drawPanel(GuiGraphics graphics, int x, int y) {
-		graphics.fill(x, y, x + WIDTH, y + HEIGHT, 0xFF192C30);
-		graphics.renderOutline(x, y, WIDTH, HEIGHT, 0xFFBA9360);
-		graphics.drawString(font, title, x + 12, y + 12, GOLD, false);
+		drawStonePanel(graphics, x, y);
+		graphics.drawString(font, title, x + 14, y + 12, GOLD, false);
 		KnappingRecipe recipe = target.value();
-		graphics.drawString(font, text("left", recipe.remaining(mask)), x + 157, y + 12, GOLD, false);
-		graphics.fill(x + BOARD_X, y + BOARD_Y, x + BOARD_X + BOARD, y + BOARD_Y + BOARD, 0xFF0D191B);
+		graphics.drawString(font, text("left", recipe.remaining(mask)), x + RIGHT_X, y + 12, GOLD, false);
+		drawKnappingBoard(graphics, x, y);
 		for (int row = 0; row < VISIBLE; row++) {
 			int index = offset + row;
 			if (index >= recipes.size()) {
@@ -225,15 +231,49 @@ public class KnappingScreen extends ModularUIScreen {
 			}
 			ItemStack stack = recipes.get(index).value().getResult();
 			int line = y + 31 + row * ROW;
-			graphics.fill(x + 157, line, x + 293, line + ROW - 2, recipes.get(index) == target ? GOLD : 0xFFD3C3A6);
-			graphics.renderItem(stack, x + 160, line + 2);
-			graphics.drawString(font, font.substrByWidth(stack.getHoverName(), 111).getString(), x + 179, line + 6, INK, false);
+			int color = recipes.get(index) == target ? 0xFF75634E : STONE_DARK;
+			graphics.fill(x + RIGHT_X, line, x + RIGHT_X + RIGHT_WIDTH, line + ROW - 2, color);
+			graphics.fill(x + RIGHT_X, line, x + RIGHT_X + 2, line + ROW - 2, recipes.get(index) == target ? GOLD : WOOD_LIGHT);
+			graphics.fill(x + RIGHT_X + 2, line + ROW - 2, x + RIGHT_X + RIGHT_WIDTH, line + ROW - 1, 0xFF4D4941);
+			graphics.renderItem(stack, x + RIGHT_X + 3, line + 2);
+			graphics.drawString(font, font.substrByWidth(stack.getHoverName(), 111).getString(), x + RIGHT_X + 22, line + 6, PAPER, false);
 		}
 		drawMaterials(graphics, x, y, recipe);
-		graphics.drawString(font, text("tolerance", tolerance(recipe)), x + 157, y + 168, 0xFFE4EBD9, false);
-		graphics.drawString(font, text("hint"), x + 12, y + 184, 0xFFE4EBD9, false);
+		graphics.drawString(font, text("tolerance", tolerance(recipe)), x + RIGHT_X, y + 162, 0xFFE4EBD9, false);
+		graphics.drawString(font, text("hint"), x + 12, y + 178, 0xFFE4EBD9, false);
 		String status = notice != null ? notice : started() ? "exit" : "preview";
-		graphics.drawString(font, text(status), x + 12, y + 197, notice == null ? GOLD : 0xFFFF9473, false);
+		graphics.drawString(font, text(status), x + 12, y + 191, notice == null ? GOLD : 0xFFFF9473, false);
+	}
+
+	/**
+	 * 绘制石板底、木框和装饰铆钉
+	 *
+	 * @param graphics 界面绘制上下文
+	 * @param x        面板左上角横坐标
+	 * @param y        面板左上角纵坐标
+	 */
+	private void drawStonePanel(GuiGraphics graphics, int x, int y) {
+		graphics.fill(x, y, x + WIDTH, y + HEIGHT, WOOD);
+		graphics.fill(x + 3, y + 3, x + WIDTH - 3, y + HEIGHT - 3, WOOD_LIGHT);
+		graphics.fill(x + 6, y + 6, x + WIDTH - 6, y + HEIGHT - 6, STONE_DARK);
+		graphics.fill(x + 8, y + 8, x + WIDTH - 8, y + HEIGHT - 8, STONE_MID);
+		graphics.fill(x + 8, y + 25, x + WIDTH - 8, y + 26, 0xFF201F1C);
+		graphics.fill(x + 150, y + 28, x + 151, y + HEIGHT - 12, 0xFF201F1C);
+	}
+
+	/**
+	 * 绘制带木质边框的石坯工作面
+	 *
+	 * @param graphics 界面绘制上下文
+	 * @param x        面板左上角横坐标
+	 * @param y        面板左上角纵坐标
+	 */
+	private void drawKnappingBoard(GuiGraphics graphics, int x, int y) {
+		int left = x + BOARD_X;
+		int top = y + BOARD_Y;
+		graphics.fill(left - 4, top - 4, left + BOARD + 4, top + BOARD + 4, WOOD);
+		graphics.fill(left - 2, top - 2, left + BOARD + 2, top + BOARD + 2, 0xFF5E4A39);
+		graphics.fill(left, top, left + BOARD, top + BOARD, 0xFF0B1719);
 	}
 
 	/**

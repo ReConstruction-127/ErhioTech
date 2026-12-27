@@ -14,9 +14,12 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+/**
+ * 普通营火的燃料计时与点燃状态管理
+ */
 public class CampfireFuel {
 	/**
-	 * 点燃时记录熄灭时刻, 未点燃时记录已有燃料的刻数
+	 * 营火计时的 NBT 键, 正值为熄灭时刻, 负值为待燃刻数
 	 */
 	public static final String TIMER = EtApis.loadResource("campfire_ticks").toString();
 
@@ -26,10 +29,10 @@ public class CampfireFuel {
 	private static final int LIMIT = 24_000;
 
 	/**
-	 * 计算单个燃料提供的时间
+	 * 计算一件燃料可提供的燃烧时间
 	 *
-	 * @param stack 燃料
-	 * @return 秒数
+	 * @param stack 待检查的物品堆叠
+	 * @return 燃烧秒数, 物品不能用作燃料时为 0
 	 */
 	public static int seconds(ItemStack stack) {
 		if (EtItems.PLANT_FIBER.isIn(stack)) {
@@ -48,9 +51,9 @@ public class CampfireFuel {
 	}
 
 	/**
-	 * 获取剩余燃料
+	 * 读取营火的剩余燃料, 首次读取时按 30 秒计算
 	 *
-	 * @param fire 篝火
+	 * @param fire 营火方块实体
 	 * @return 剩余游戏刻数
 	 */
 	public static long remaining(CampfireBlockEntity fire) {
@@ -63,10 +66,10 @@ public class CampfireFuel {
 	}
 
 	/**
-	 * 将剩余燃料转换为分秒显示, 不足一秒时向上取整
+	 * 将剩余燃料向上取整为秒并格式化为分秒
 	 *
-	 * @param fire 营火
-	 * @return 两位分钟和两位秒数
+	 * @param fire 营火方块实体
+	 * @return 形如 {@code 02:00} 的剩余时间
 	 */
 	public static String formatRemaining(CampfireBlockEntity fire) {
 		long seconds = (remaining(fire) + 19) / 20;
@@ -76,11 +79,11 @@ public class CampfireFuel {
 	}
 
 	/**
-	 * 投入燃料, 熄灭时用负值存放待点燃的刻数
+	 * 添加燃料并按容量上限截断, 熄灭时保存待燃时长
 	 *
-	 * @param fire    篝火
-	 * @param seconds 增加的秒数
-	 * @return 是否消耗燃料
+	 * @param fire    营火方块实体
+	 * @param seconds 单件燃料提供的燃烧秒数
+	 * @return 燃料被接受时返回 {@code true}, 由调用方扣除物品
 	 */
 	public static boolean add(CampfireBlockEntity fire, int seconds) {
 		long ticks = remaining(fire);
@@ -93,11 +96,11 @@ public class CampfireFuel {
 	}
 
 	/**
-	 * 点燃有燃料的篝火
+	 * 点燃有燃料的营火, 无燃料时提示玩家
 	 *
-	 * @param fire   篝火
-	 * @param player 玩家
-	 * @return 是否点燃成功
+	 * @param fire   营火方块实体
+	 * @param player 执行点火的玩家
+	 * @return 成功点燃时返回 {@code true}
 	 */
 	public static boolean ignite(CampfireBlockEntity fire, Player player) {
 		long ticks = remaining(fire);
@@ -112,10 +115,10 @@ public class CampfireFuel {
 	}
 
 	/**
-	 * 处理自然燃尽和其他方式点火
+	 * 处理燃尽熄火, 并为其他方式点燃的营火启动计时
 	 *
-	 * @param fire 篝火
-	 * @return 是否继续烹饪
+	 * @param fire 营火方块实体
+	 * @return 仍有燃料并可继续烹饪时返回 {@code true}
 	 */
 	public static boolean tick(CampfireBlockEntity fire) {
 		Level level = fire.getLevel();
@@ -134,9 +137,9 @@ public class CampfireFuel {
 	}
 
 	/**
-	 * 铲灭或浸水后暂停消耗剩余燃料
+	 * 将熄灭时刻换算为剩余燃料, 供重新点燃时使用
 	 *
-	 * @param fire 篝火
+	 * @param fire 营火方块实体
 	 */
 	public static void pause(CampfireBlockEntity fire) {
 		if (fire.getPersistentData().getLong(TIMER) > 0) {
@@ -145,10 +148,10 @@ public class CampfireFuel {
 	}
 
 	/**
-	 * 持久化计时并通知客户端
+	 * 保存营火计时值并向客户端发送方块更新
 	 *
-	 * @param fire  篝火
-	 * @param timer 计时值
+	 * @param fire  营火方块实体
+	 * @param timer 计时值, 正数为熄灭时刻, 非正数的相反数为待燃刻数
 	 */
 	private static void save(CampfireBlockEntity fire, long timer) {
 		fire.getPersistentData().putLong(TIMER, timer);

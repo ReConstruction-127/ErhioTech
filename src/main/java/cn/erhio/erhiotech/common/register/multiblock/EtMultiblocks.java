@@ -14,6 +14,9 @@ import net.minecraft.world.level.block.state.properties.WallSide;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * 多方块机器定义和结构的注册入口
+ */
 public class EtMultiblocks {
 	/**
 	 * 焦炉砖墙注册项
@@ -26,6 +29,7 @@ public class EtMultiblocks {
 	public static final MultiblockEntry COKE_OVEN;
 
 	static {
+		// 焦炉
 		COKE_OVEN = EtApis.REGISTRATE.multiblock("coke_oven")
 				.machine((draft) -> {
 					draft.displayNameKey(setName("coke_oven"));
@@ -73,26 +77,40 @@ public class EtMultiblocks {
 				.register();
 	}
 
+	/**
+	 * 触发焦炉控制器, 机器定义和结构的注册
+	 */
 	public static void init() {
 	}
 
+	/**
+	 * 提供 MMCR 注册事件所需的多方块机器条目
+	 *
+	 * @return 模组的多方块机器条目列表
+	 */
 	public static List<MultiblockEntry> getAll() {
 		return MultiblockEntry.all();
 	}
 
+	/**
+	 * 拼接多方块机器的显示名称翻译键
+	 *
+	 * @param name 机器注册名称
+	 * @return 形如 {@code machine.erhiotech.coke_oven} 的翻译键
+	 */
 	private static String setName(String name) {
 		return "machine.%s.%s".formatted(ErhioTech.MODID, name);
 	}
 
 	/**
-	 * 构造墙体状态
+	 * 设置焦炉砖墙的四向连接和墙柱状态
 	 *
 	 * @param east  东侧连接
 	 * @param north 北侧连接
 	 * @param south 南侧连接
 	 * @param west  西侧连接
-	 * @param up    是否有柱
-	 * @return 墙体状态
+	 * @param up    是否显示墙柱
+	 * @return 用于匹配焦炉结构的砖墙方块状态
 	 */
 	private static BlockState wallState(WallSide east, WallSide north, WallSide south, WallSide west, boolean up) {
 		return COKE_OVEN_WALL.get().defaultBlockState()

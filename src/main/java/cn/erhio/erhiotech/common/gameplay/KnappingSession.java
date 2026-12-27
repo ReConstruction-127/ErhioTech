@@ -29,6 +29,9 @@ import java.util.BitSet;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+/**
+ * 在服务端管理玩家的石器打制会话
+ */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class KnappingSession {
 	private static final Map<ServerPlayer, KnappingSession> ACTIVE = new WeakHashMap();
@@ -42,7 +45,12 @@ public class KnappingSession {
 	private BitSet mask;
 	private int mistakes;
 
-	// 绑定玩家开始打制时使用的岩面
+	/**
+	 * 记录会话编号和玩家选中的岩面
+	 *
+	 * @param player 正在打制的玩家
+	 * @param pos    用于打制的岩面坐标
+	 */
 	private KnappingSession(ServerPlayer player, BlockPos pos) {
 		id = player.getRandom().nextInt();
 		this.pos = pos.immutable();
@@ -50,14 +58,23 @@ public class KnappingSession {
 		support = player.level().getBlockState(pos).getBlock();
 	}
 
-	// 开启预览, 此时不扣材料
+	/**
+	 * 开启新的打制预览, 等到首次有效敲击再扣除材料
+	 *
+	 * @param player 正在打制的玩家
+	 * @param pos    用于打制的岩面坐标
+	 */
 	public static void open(ServerPlayer player, BlockPos pos) {
 		KnappingSession session = new KnappingSession(player, pos);
 		ACTIVE.put(player, session);
 		session.send(player, KnappingPayload.OPEN);
 	}
 
-	// 玩家离线时丢弃未完成的石坯
+	/**
+	 * 移除离线玩家的打制会话
+	 *
+	 * @param event 玩家退出服务器的事件
+	 */
 	@SubscribeEvent
 	public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
@@ -65,7 +82,11 @@ public class KnappingSession {
 		}
 	}
 
-	// 离开岩面或失去操作资格时关闭界面
+	/**
+	 * 在玩家刻更新结束时关闭失效的打制会话
+	 *
+	 * @param event 玩家刻更新结束事件
+	 */
 	@SubscribeEvent
 	public static void tick(PlayerTickEvent.Post event) {
 		if (event.getEntity() instanceof ServerPlayer player) {
@@ -76,14 +97,26 @@ public class KnappingSession {
 		}
 	}
 
-	// 检查岩面是否仍然可达
+	/**
+	 * 检查玩家状态, 维度, 交互距离和岩面是否符合要求
+	 *
+	 * @param player 正在打制的玩家
+	 * @return 会话仍可继续时返回 {@code true}
+	 */
 	private boolean valid(ServerPlayer player) {
 		return player.isAlive() && !player.isSpectator() && player.mayBuild()
 				&& player.level().dimension() == dimension && player.canInteractWithBlock(pos, 0.0)
 				&& player.level().getBlockState(pos).is(support);
 	}
 
-	// 拒绝过期会话, 越界落点和锁定后换图
+	/**
+	 * 处理客户端的敲击或关闭请求, 已锁定后只处理同一配方
+	 *
+	 * @param player 正在打制的玩家
+	 * @param id     客户端发来的会话编号
+	 * @param action 敲击格子下标或关闭操作
+	 * @param name   客户端选中的配方 ID
+	 */
 	public static void handle(ServerPlayer player, int id, int action, String name) {
 		KnappingSession session = ACTIVE.get(player);
 		if (session == null || session.id != id) {
@@ -109,7 +142,13 @@ public class KnappingSession {
 		}
 	}
 
-	// 按顺序取首个库存足够的用料
+	/**
+	 * 按配方顺序查找背包中数量足够的材料
+	 *
+	 * @param player 正在打制的玩家
+	 * @param recipe 当前打制配方
+	 * @return 第一个满足数量要求的材料, 无匹配时为 null
+	 */
 	private SizedIngredient pick(ServerPlayer player, KnappingRecipe recipe) {
 		for (SizedIngredient material : recipe.getMaterials()) {
 			if (total(player, material) >= material.count()) {
@@ -119,7 +158,13 @@ public class KnappingSession {
 		return null;
 	}
 
-	// 统计背包内匹配该用料的物品数
+	/**
+	 * 统计背包主物品栏内匹配材料的物品总数
+	 *
+	 * @param player   正在打制的玩家
+	 * @param material 配方所需的材料及数量
+	 * @return 匹配物品的总数
+	 */
 	private int total(ServerPlayer player, SizedIngredient material) {
 		int total = 0;
 		for (ItemStack stack : player.getInventory().items) {
@@ -130,7 +175,12 @@ public class KnappingSession {
 		return total;
 	}
 
-	// 扣除用料要求的数量
+	/**
+	 * 从背包主物品栏扣除指定数量的材料
+	 *
+	 * @param player   正在打制的玩家
+	 * @param material 配方所需的材料及数量
+	 */
 	private void consume(ServerPlayer player, SizedIngredient material) {
 		int left = material.count();
 		for (ItemStack stack : player.getInventory().items) {
@@ -145,7 +195,14 @@ public class KnappingSession {
 		}
 	}
 
-	// 先扣一份足够的用料, 再消耗催化剂
+	/**
+	 * 校验主手工具并结算首击的材料和工具消耗
+	 *
+	 * @param player  正在打制的玩家
+	 * @param recipe  当前打制配方
+	 * @param matched 配方中匹配主手物品的催化剂
+	 * @return 可以开始打制时返回 {@code true}, 创造模式免扣材料和工具
+	 */
 	private boolean pay(ServerPlayer player, KnappingRecipe recipe, KnappingCatalyst matched) {
 		ItemStack tool = player.getMainHandItem();
 		if (!matched.test(tool)) {
@@ -168,7 +225,13 @@ public class KnappingSession {
 		return true;
 	}
 
-	// 首击锁定配方与催化剂, 此后只处理石坯
+	/**
+	 * 校验落点, 首击时锁定配方, 后续按落点结算误击或移除格子
+	 *
+	 * @param player 正在打制的玩家
+	 * @param target 本次敲击针对的配方条目
+	 * @param index  被敲击的格子下标
+	 */
 	private void strike(ServerPlayer player, RecipeHolder<KnappingRecipe> target, int index) {
 		KnappingRecipe recipe = target.value();
 		BitSet current = mask == null ? recipe.createMask() : mask;
@@ -207,13 +270,23 @@ public class KnappingSession {
 		}
 	}
 
-	// 先移除会话再通知客户端, 防止重复结算
+	/**
+	 * 移除当前会话并将结束状态发送给客户端
+	 *
+	 * @param player 正在打制的玩家
+	 * @param action 关闭, 完成或破碎的状态值
+	 */
 	private void finish(ServerPlayer player, int action) {
 		ACTIVE.remove(player);
 		send(player, action);
 	}
 
-	// 同步当前石坯
+	/**
+	 * 同步会话编号, 当前配方, 石坯和误击次数
+	 *
+	 * @param player 正在打制的玩家
+	 * @param action 打制状态或要同步的敲击格子下标
+	 */
 	private void send(ServerPlayer player, int action) {
 		String name = holder == null ? "" : holder.id().toString();
 		BitSet state = mask == null ? new BitSet() : BitSet.valueOf(mask.toLongArray());

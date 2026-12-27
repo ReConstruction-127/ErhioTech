@@ -9,14 +9,14 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /**
- * 多方块机器注册入口
+ * 将本模组的多方块机器定义和结构接入 MMCR
  */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class EtMultiblockProvider implements MachineDefinitionProvider {
 	/**
-	 * 注册机器定义
+	 * 按机器 ID 注册 EtMultiblocks 中的全部机器定义
 	 *
-	 * @param event 机器定义注册事件
+	 * @param event MMCR 机器定义注册事件
 	 */
 	@Override
 	public void register(RegisterMachineDefinitionsEvent event) {
@@ -26,9 +26,9 @@ public class EtMultiblockProvider implements MachineDefinitionProvider {
 	}
 
 	/**
-	 * 注册机器结构
+	 * 按机器 ID 注册已配置的多方块结构
 	 *
-	 * @param event 机器结构注册事件
+	 * @param event MMCR 机器结构注册事件
 	 */
 	@SubscribeEvent
 	public static void registerStructures(RegisterMachineStructuresEvent event) {

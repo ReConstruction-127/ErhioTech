@@ -14,9 +14,18 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+/**
+ * 模组创造模式物品栏分页的注册入口
+ */
 public class EtCreativeTabs {
+	/**
+	 * 在模组命名空间下注册创造模式分页
+	 */
 	private static final DeferredRegister<CreativeModeTab> TABS;
 
+	/**
+	 * 主分页, 工具, 建筑方块, 功能方块和机器的注册项
+	 */
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab>
 			MAIN,
 			TOOLS,
@@ -27,6 +36,7 @@ public class EtCreativeTabs {
 	static {
 		TABS = DeferredRegister.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), ErhioTech.MODID);
 
+		// 主分页
 		MAIN = TABS.register("main", () -> {
 			return CreativeModeTab.builder()
 					.title(Component.translatable(EtTranKeys.MAIN_TAB))
@@ -34,6 +44,7 @@ public class EtCreativeTabs {
 					.build();
 		});
 
+		// 工具分页
 		TOOLS = TABS.register("tools", () -> {
 			return CreativeModeTab.builder()
 					.title(Component.translatable(EtTranKeys.TOOLS_TAB))
@@ -41,6 +52,7 @@ public class EtCreativeTabs {
 					.build();
 		});
 
+		// 建筑方块分页
 		ARCHITECTURES = TABS.register("architectures", () -> {
 			return CreativeModeTab.builder()
 					.title(Component.translatable(EtTranKeys.ARCHITECTURE_TAB))
@@ -48,6 +60,7 @@ public class EtCreativeTabs {
 					.build();
 		});
 
+		// 功能方块分页
 		FUNCTIONAL = TABS.register("functional", () -> {
 			return CreativeModeTab.builder()
 					.title(Component.translatable(EtTranKeys.FUNCTIONAL_TAB))
@@ -55,6 +68,7 @@ public class EtCreativeTabs {
 					.build();
 		});
 
+		// 机器分页
 		MACHINES = TABS.register("machine", () -> {
 			return CreativeModeTab.builder()
 					.title(Component.translatable(EtTranKeys.MACHINE_TAB))
@@ -63,6 +77,11 @@ public class EtCreativeTabs {
 		});
 	}
 
+	/**
+	 * 将创造模式分页注册器挂到模组事件总线
+	 *
+	 * @param bus 模组事件总线
+	 */
 	public static void init(IEventBus bus) {
 		TABS.register(bus);
 	}

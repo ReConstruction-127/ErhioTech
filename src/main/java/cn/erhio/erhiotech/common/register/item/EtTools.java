@@ -14,8 +14,13 @@ import net.minecraft.world.item.*;
 import java.util.List;
 import java.util.function.BiFunction;
 
+/**
+ * 石制工具, 燧石工具和钻木取火器的注册入口
+ */
 public class EtTools {
-	// 创造模式和配方浏览器共用的原版工具清单
+	/**
+	 * 从创造模式物品栏和配方查看器隐藏的原版木质与石质工具
+	 */
 	public static final List<Item> HIDDEN_VANILLA_TOOLS = List.of(
 			Items.WOODEN_AXE,
 			Items.WOODEN_HOE,
@@ -29,11 +34,34 @@ public class EtTools {
 			Items.STONE_SWORD
 	);
 
+	/**
+	 * 具有 100 点耐久的石锤
+	 */
 	public static final ItemEntry<BasicItem> STONE_HAMMER;
+
+	/**
+	 * 可用于劈木板且会扣除耐久的石斧
+	 */
 	public static final ItemEntry<FlintAxeItem> STONE_AXE;
+
+	/**
+	 * 使用原版石质工具等级的石镐
+	 */
 	public static final ItemEntry<PickaxeItem> STONE_PICKAXE;
+
+	/**
+	 * 使用原版石质工具等级的石铲
+	 */
 	public static final ItemEntry<ShovelItem> STONE_SHOVEL;
+
+	/**
+	 * 使用原版石质工具等级的石锄
+	 */
 	public static final ItemEntry<HoeItem> STONE_HOE;
+
+	/**
+	 * 使用原版石质工具等级的石剑
+	 */
 	public static final ItemEntry<SwordItem> STONE_SWORD;
 
 	/**
@@ -62,52 +90,63 @@ public class EtTools {
 	public static final ItemEntry<FlintAndSteelItem> FIRE_DRILL;
 
 	static {
+		// 石制锤子
 		STONE_HAMMER = EtApis.REGISTRATE.hammer("stone_hammer", 100)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Hammer")
 				.register();
 
+		// 石制斧头
 		STONE_AXE = EtApis.REGISTRATE.axe("stone_axe", Tiers.STONE, FlintAxeItem::new)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Axe")
 				.register();
 
+		// 石制镐子
 		STONE_PICKAXE = EtApis.REGISTRATE.pickaxe("stone_pickaxe", Tiers.STONE)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Pickaxe")
 				.register();
 
+		// 石制铲子
 		STONE_SHOVEL = EtApis.REGISTRATE.shovel("stone_shovel", Tiers.STONE)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Shovel")
 				.register();
 
+		// 石制锄头
 		STONE_HOE = EtApis.REGISTRATE.hoe("stone_hoe", Tiers.STONE)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Hoe")
 				.register();
 
+		// 石制剑
 		STONE_SWORD = EtApis.REGISTRATE.sword("stone_sword", Tiers.STONE)
 				.color(EtToolHeads.STONE_COLOR)
 				.lang("Stone Sword")
 				.register();
 
+		// 燧石小刀
 		FLINT_KNIFE = flintTool("flint_knife", FlintKnifeItem::new, 2.0F, -1.8F)
 				.lang("Flint Knife")
 				.register();
 
+		// 燧石斧头
 		FLINT_AXE = flintTool("flint_axe", FlintAxeItem::new, 5.0F, -3.2F)
 				.lang("Flint Axe")
 				.register();
 
+		// 燧石镐子
 		FLINT_PICKAXE = flintTool("flint_pickaxe", PickaxeItem::new, 1.0F, -2.8F)
 				.lang("Flint Pickaxe")
 				.register();
 
+		// 燧石铲子
 		FLINT_SHOVEL = flintTool("flint_shovel", ShovelItem::new, 1.5F, -3.0F)
 				.lang("Flint Shovel")
 				.register();
 
+		// 钻木取火器
 		FIRE_DRILL = EtApis.REGISTRATE.item("fire_drill", FlintAndSteelItem::new)
 				.model(ItemModelGen.handheld("item/tool/fire_drill"))
 				.properties((properties) -> {
@@ -119,14 +158,14 @@ public class EtTools {
 	}
 
 	/**
-	 * 构建燧石工具, 共享采集限制, 耐久和修复材料
+	 * 使用统一的燧石工具等级配置手持模型和攻击属性
 	 *
-	 * @param path    物品路径
-	 * @param factory 工具构造函数
-	 * @param damage  攻击伤害
-	 * @param speed   攻击速度修正
-	 * @param <T>     工具类型
-	 * @return 工具构建器
+	 * @param <T>     要创建的挖掘工具类型
+	 * @param path    物品注册路径, 也用于查找手持模型
+	 * @param factory 接收工具等级和物品属性的构造函数
+	 * @param damage  攻击伤害修正值
+	 * @param speed   攻击速度修正值
+	 * @return 尚未完成注册的工具物品构建器
 	 */
 	private static <T extends DiggerItem> ItemBuilder<T, ?> flintTool(
 			String path,
@@ -144,6 +183,9 @@ public class EtTools {
 				.tab(EtCreativeTabs.TOOLS.getKey());
 	}
 
+	/**
+	 * 触发石制工具, 燧石工具和钻木取火器的注册
+	 */
 	public static void init() {
 	}
 }

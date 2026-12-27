@@ -10,10 +10,17 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import top.matcha.material_core.common.material.MiningLevels;
 
+/**
+ * 模组建筑方块的注册入口
+ */
 public class ArchitectureBlocks {
+	/**
+	 * 焦炉砖及其建筑变体的注册项
+	 */
 	public static final ArchitectureEntry<ArchitectureBlock> COKE_OVEN_BRICKS;
 
 	static {
+		// 焦炉砖
 		COKE_OVEN_BRICKS = EtApis.REGISTRATE.architecture("coke_oven_bricks", ArchitectureBlock::new)
 				.wall()
 				.slab()
@@ -30,6 +37,9 @@ public class ArchitectureBlocks {
 				.register();
 	}
 
+	/**
+	 * 触发焦炉砖及其台阶, 楼梯和墙的注册
+	 */
 	public static void init() {
 	}
 }

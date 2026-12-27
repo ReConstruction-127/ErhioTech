@@ -9,6 +9,9 @@ import cn.erhio.erhiotech.common.register.item.EtToolHeads;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
+/**
+ * 指南书, 基础材料及其他物品的注册入口
+ */
 public class EtItems {
 	/**
 	 * 指南书
@@ -66,66 +69,77 @@ public class EtItems {
 	public static final ItemEntry<BasicItem> FLINT_CHIPS;
 
 	static {
+		// 指南书
 		GUIDE_BOOK = EtApis.REGISTRATE.item("guide_book", GuideBookItem::new)
 				.model(ItemModelGen.generated(EtApis.loadVanilla("item/book")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Guide Book")
 				.register();
 
+		// 圆石碎块
 		COBBLESTONE_PIECE = EtApis.REGISTRATE.item("cobblestone_piece", BasicItem::new)
 				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/cobblestone")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Cobblestone Piece")
 				.register();
 
+		// 安山岩碎块
 		ANDESITE_PIECE = EtApis.REGISTRATE.item("andesite_piece", BasicItem::new)
 				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/andesite")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Andesite Piece")
 				.register();
 
+		// 玄武岩碎块
 		BASALT_PIECE = EtApis.REGISTRATE.item("basalt_piece", BasicItem::new)
 				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/basalt_side")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Basalt Piece")
 				.register();
 
+		// 闪长岩碎块
 		DIORITE_PIECE = EtApis.REGISTRATE.item("diorite_piece", BasicItem::new)
 				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/diorite")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Diorite Piece")
 				.register();
 
+		// 花岗岩碎块
 		GRANITE_PIECE = EtApis.REGISTRATE.item("granite_piece", BasicItem::new)
 				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/granite")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Granite Piece")
 				.register();
 
+		// 深板岩碎块
 		DEEPSLATE_PIECE = EtApis.REGISTRATE.item("deepslate_piece", BasicItem::new)
 				.model(ItemModelGen.pieceModel(EtApis.loadVanilla("block/cobbled_deepslate")))
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Deepslate Piece")
 				.register();
 
+		// 植物纤维
 		PLANT_FIBER = EtApis.REGISTRATE.item("plant_fiber", BasicItem::new)
 				.model(ItemModelGen.materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Plant Fiber")
 				.register();
 
+		// 草绳
 		GRASS_ROPE = EtApis.REGISTRATE.item("grass_rope", BasicItem::new)
 				.model(ItemModelGen.materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Grass Rope")
 				.register();
 
+		// 燧石石片
 		FLINT_FLAKE = EtApis.REGISTRATE.item("flint_flake", BasicItem::new)
 				.model(ItemModelGen.materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Flint Flake")
 				.register();
 
+		// 燧石碎屑
 		FLINT_CHIPS = EtApis.REGISTRATE.item("flint_chips", BasicItem::new)
 				.model(ItemModelGen.materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
@@ -133,6 +147,9 @@ public class EtItems {
 				.register();
 	}
 
+	/**
+	 * 初始化食物, 工具头和成品工具的注册
+	 */
 	public static void init() {
 		EtFoods.init();
 		EtToolHeads.init();

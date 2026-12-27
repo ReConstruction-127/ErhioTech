@@ -23,17 +23,49 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * 石器打制的图样, 工具候选, 材料和产物
+ */
 @Getter
 public class KnappingRecipe implements Recipe<SingleRecipeInput> {
+	/**
+	 * 按行保存的原始打制图样
+	 */
 	private final List<String> pattern;
+
+	/**
+	 * 允许使用的打制工具或消耗品列表
+	 */
 	private final List<KnappingCatalyst> catalysts;
+
+	/**
+	 * 彼此可替代的材料候选及所需数量
+	 */
 	private final List<SizedIngredient> materials;
+
+	/**
+	 * 打制完成后取得的物品
+	 */
 	private final ItemStack result;
+
+	/**
+	 * 图样中最长一行的宽度
+	 */
 	private final int width;
+
+	/**
+	 * 图样的总行数
+	 */
 	private final int height;
+
+	/**
+	 * 按行索引保存的保留格
+	 */
 	private final BitSet outline;
 
-	// 用料允许单条或数组
+	/**
+	 * 材料可写成一项或数组, 编码时统一写为数组
+	 */
 	private static final Codec<List<SizedIngredient>> MATERIAL_CODEC = Codec.either(SizedIngredient.FLAT_CODEC, SizedIngredient.FLAT_CODEC.listOf())
 			.xmap((either) -> {
 				List<SizedIngredient> list = new ArrayList();
@@ -44,6 +76,9 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 				return Either.right(list);
 			});
 
+	/**
+	 * 数据包中的图样, 催化剂, 材料和产物
+	 */
 	public static final MapCodec<KnappingRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
 		return instance.group(
 				Codec.STRING.listOf().fieldOf("pattern").forGetter(KnappingRecipe::getPattern),
@@ -53,6 +88,9 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 		).apply(instance, KnappingRecipe::new);
 	});
 
+	/**
+	 * 向客户端同步打制配方的编解码器
+	 */
 	public static final StreamCodec<RegistryFriendlyByteBuf, KnappingRecipe> STREAM_CODEC = StreamCodec.composite(
 			ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), KnappingRecipe::getPattern,
 			KnappingCatalyst.STREAM_CODEC.apply(ByteBufCodecs.list()), KnappingRecipe::getCatalysts,
@@ -61,7 +99,14 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 			KnappingRecipe::new
 	);
 
-	// 由图样行推出尺寸与保留轮廓
+	/**
+	 * 根据图样的最长行和行数确定网格尺寸, 将井号记为保留格
+	 *
+	 * @param pattern   按行定义的打制图样
+	 * @param catalysts 可用的打制工具或消耗品
+	 * @param materials 可替代使用的材料及各自所需数量
+	 * @param result    打制完成后的产物
+	 */
 	public KnappingRecipe(List<String> pattern, List<KnappingCatalyst> catalysts, List<SizedIngredient> materials, ItemStack result) {
 		this.pattern = List.copyOf(pattern);
 		this.catalysts = List.copyOf(catalysts);
@@ -82,14 +127,24 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 		}
 	}
 
-	// 开工前全部格子都还在
+	/**
+	 * 创建还未敲除任何格子的石坯状态
+	 *
+	 * @return 所有格子均存在的位集
+	 */
 	public BitSet createMask() {
 		BitSet mask = new BitSet(width * height);
 		mask.set(0, width * height);
 		return mask;
 	}
 
-	// 只允许从四边或相邻缺口落锤
+	/**
+	 * 检查格子是否仍存在且处于外沿或与缺口四向相邻
+	 *
+	 * @param mask  当前尚未敲除的格子
+	 * @param index 要检查的格子下标
+	 * @return 格子已暴露时返回 {@code true}
+	 */
 	public boolean exposed(BitSet mask, int index) {
 		if (!mask.get(index)) {
 			return false;
@@ -104,6 +159,12 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 		return !mask.get(index - 1) || !mask.get(index + 1) || !mask.get(index - width) || !mask.get(index + width);
 	}
 
+	/**
+	 * 统计尚未敲除且不属于保留轮廓的格子
+	 *
+	 * @param mask 当前尚未敲除的格子
+	 * @return 仍需敲除的格子数
+	 */
 	public int remaining(BitSet mask) {
 		BitSet left = new BitSet();
 		left.or(mask);
@@ -111,7 +172,12 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 		return left.cardinality();
 	}
 
-	// 取首个匹配主手物品的催化剂
+	/**
+	 * 按配方顺序取首个匹配手持物品的催化剂
+	 *
+	 * @param tool 用于打制的手持物品
+	 * @return 匹配的催化剂, 未找到时为 null
+	 */
 	public KnappingCatalyst getCatalyst(ItemStack tool) {
 		for (KnappingCatalyst catalyst : catalysts) {
 			if (catalyst.test(tool)) {
@@ -121,7 +187,12 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 		return null;
 	}
 
-	// 读取全部打制配方, 按标识排序
+	/**
+	 * 读取全部打制配方并按配方 ID 排序
+	 *
+	 * @param level 用于查找配方的世界
+	 * @return 排序后的配方条目列表
+	 */
 	public static List<RecipeHolder<KnappingRecipe>> all(Level level) {
 		RecipeManager manager = level.getRecipeManager();
 		List<RecipeHolder<KnappingRecipe>> list = new ArrayList(manager.getAllRecipesFor(EtRecipeTypes.KNAPPING.getRecipeType()));
@@ -129,7 +200,13 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 		return list;
 	}
 
-	// 按键查找打制配方
+	/**
+	 * 按完整配方 ID 查找石器打制配方
+	 *
+	 * @param level 用于查找配方的世界
+	 * @param id    带命名空间的配方 ID
+	 * @return 匹配的打制配方条目, 未找到或类型不符时为 null
+	 */
 	public static RecipeHolder<KnappingRecipe> find(Level level, ResourceLocation id) {
 		Optional<RecipeHolder<?>> holder = level.getRecipeManager().byKey(id);
 
@@ -139,7 +216,13 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 		return new RecipeHolder(holder.get().id(), recipe);
 	}
 
-	// 筛选主手物品可作催化剂的配方
+	/**
+	 * 筛出指定工具可用的打制配方
+	 *
+	 * @param level 用于查找配方的世界
+	 * @param tool  用于筛选的手持物品
+	 * @return 按配方 ID 排序的匹配条目
+	 */
 	public static List<RecipeHolder<KnappingRecipe>> collect(Level level, ItemStack tool) {
 		List<RecipeHolder<KnappingRecipe>> list = new ArrayList();
 
@@ -151,31 +234,58 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 		return list;
 	}
 
-	// 打制不使用原版合成网格
+	/**
+	 * 满足通用配方接口, 打制的实际匹配由会话校验工具与材料
+	 *
+	 * @param input 单物品配方输入
+	 * @param level 当前世界
+	 * @return 始终返回 {@code true}
+	 */
 	@Override
 	public boolean matches(SingleRecipeInput input, Level level) {
 		return true;
 	}
 
-	// 结果只取决于敲掉的格子
+	/**
+	 * 复制配方配置的产物
+	 *
+	 * @param input      单物品配方输入
+	 * @param registries 注册表查询入口
+	 * @return 产物物品堆叠的副本
+	 */
 	@Override
 	public ItemStack assemble(SingleRecipeInput input, HolderLookup.Provider registries) {
 		return result.copy();
 	}
 
-	// 不受合成格尺寸限制
+	/**
+	 * 打制玩法不受原版合成网格尺寸限制
+	 *
+	 * @param width  合成网格宽度
+	 * @param height 合成网格高度
+	 * @return 始终返回 {@code true}
+	 */
 	@Override
 	public boolean canCraftInDimensions(int width, int height) {
 		return true;
 	}
 
-	// 展示用产物
+	/**
+	 * 提供界面展示用的配方产物
+	 *
+	 * @param provider 注册表查询入口
+	 * @return 配方保存的原始产物堆叠
+	 */
 	@Override
 	public ItemStack getResultItem(HolderLookup.Provider provider) {
 		return result;
 	}
 
-	// 供外部读取用料
+	/**
+	 * 提取各材料候选的匹配条件, 数量仍由带数量的材料单独保存
+	 *
+	 * @return 供配方查看器等调用方读取的材料列表
+	 */
 	@Override
 	public NonNullList<Ingredient> getIngredients() {
 		NonNullList<Ingredient> list = NonNullList.create();
@@ -185,19 +295,31 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 		return list;
 	}
 
-	// 不参与配方手册自动匹配
+	/**
+	 * 标记为特殊配方, 不在原版配方书中解锁
+	 *
+	 * @return 始终返回 {@code true}
+	 */
 	@Override
 	public boolean isSpecial() {
 		return true;
 	}
 
-	// 注册的序列化器
+	/**
+	 * 获取注册的打制配方序列化器
+	 *
+	 * @return 打制配方序列化器
+	 */
 	@Override
 	public RecipeSerializer<?> getSerializer() {
 		return EtRecipeTypes.KNAPPING.getSerializer();
 	}
 
-	// 注册的配方类型
+	/**
+	 * 获取注册的打制配方类型
+	 *
+	 * @return 打制配方类型
+	 */
 	@Override
 	public RecipeType<?> getType() {
 		return EtRecipeTypes.KNAPPING.getRecipeType();

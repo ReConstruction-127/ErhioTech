@@ -11,20 +11,38 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+/**
+ * 方块物品处理能力的注册入口
+ */
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class EtCapabilites {
+	/**
+	 * 为晾晒架和模组机器端口注册物品处理能力
+	 *
+	 * @param event NeoForge 能力注册事件
+	 */
 	@SubscribeEvent
 	public static void register(RegisterCapabilitiesEvent event) {
 		addDryingRack(event);
 		addPorts(event);
 	}
 
+	/**
+	 * 将晾晒架方块实体的物品处理器提供给自动化设备
+	 *
+	 * @param event NeoForge 能力注册事件
+	 */
 	private static void addDryingRack(RegisterCapabilitiesEvent event) {
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EtBlockEntities.DRYING_RACK.get(), (entity, direction) -> {
 			return entity.getItemHandler();
 		});
 	}
 
+	/**
+	 * 按端口 ID 查找 MMCR 方块实体类型并暴露物品处理器
+	 *
+	 * @param event NeoForge 能力注册事件
+	 */
 	private static void addPorts(RegisterCapabilitiesEvent event) {
 		for (PortEntry entry : PortEntry.all()) {
 			DeferredHolder<BlockEntityType<?>, BlockEntityType<?>> holder = ModBlockEntities.BES.get(entry.getId());

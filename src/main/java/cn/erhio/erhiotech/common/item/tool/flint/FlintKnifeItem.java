@@ -14,6 +14,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 
+/**
+ * 用于割草, 给原木去皮和切肉的燧石小刀
+ */
 public class FlintKnifeItem extends FlintAxeItem {
 	/**
 	 * 创建可割草, 剥皮和切肉的小刀
@@ -26,7 +29,7 @@ public class FlintKnifeItem extends FlintAxeItem {
 	}
 
 	/**
-	 * 小刀只支持剥皮动作
+	 * 小刀的工具动作只允许给原木去皮
 	 *
 	 * @param stack   小刀
 	 * @param ability 工具动作
@@ -38,10 +41,10 @@ public class FlintKnifeItem extends FlintAxeItem {
 	}
 
 	/**
-	 * 限制剥皮目标
+	 * 对带有原木标签的方块调用斧的去皮交互
 	 *
 	 * @param context 使用上下文
-	 * @return 交互结果
+	 * @return 斧的交互结果, 目标不符合时交给后续交互处理
 	 */
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
@@ -50,14 +53,14 @@ public class FlintKnifeItem extends FlintAxeItem {
 	}
 
 	/**
-	 * 草丛硬度为零, 需要单独扣除耐久
+	 * 破坏矮草或高草时在服务端扣除 1 点耐久
 	 *
 	 * @param stack  小刀
 	 * @param level  世界
 	 * @param state  方块状态
 	 * @param pos    方块坐标
 	 * @param entity 使用者
-	 * @return 是否使用了小刀
+	 * @return 割草时返回 {@code true}, 其余情况沿用斧的结果
 	 */
 	@Override
 	public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity entity) {

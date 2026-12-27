@@ -115,7 +115,7 @@ public class ItemModelGen {
 	 */
 	public static <T extends BucketItem> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> fluidBucket() {
 		return (context, provider) -> {
-			provider.withExistingParent(context.getName(), EtApis.loadNeoForge("item/bucket"))
+			provider.withExistingParent(context.getName(), EtApis.loadNeoForge("item/bucket_drip"))
 					.customLoader(DynamicFluidContainerModelBuilder::begin)
 					.fluid(context.getEntry().content);
 		};

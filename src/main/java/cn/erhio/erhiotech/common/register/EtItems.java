@@ -39,6 +39,16 @@ public class EtItems {
 	public static final ItemEntry<BasicItem> FLINT_CHIPS;
 
 	/**
+	 * 黏土砖
+	 */
+	public static final ItemEntry<BasicItem> CLAY_BRICK;
+
+	/**
+	 * 焦炉砖
+	 */
+	public static final ItemEntry<BasicItem> COKE_OVEN_BRICK;
+
+	/**
 	 * 焦煤
 	 */
 	public static final ItemEntry<BasicItem> COKE_COAL;
@@ -77,6 +87,20 @@ public class EtItems {
 				.model(ItemModelGen.materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Flint Chips")
+				.register();
+
+		// 黏土砖
+		CLAY_BRICK = EtApis.REGISTRATE.item("clay_brick", BasicItem::new)
+				.model(ItemModelGen.generated("item/material/clay_brick"))
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.lang("Clay Brick")
+				.register();
+
+		// 焦炉砖
+		COKE_OVEN_BRICK = EtApis.REGISTRATE.item("coke_oven_brick", BasicItem::new)
+				.model(ItemModelGen.generated("item/material/coke_oven_brick"))
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.lang("Coke Oven Brick")
 				.register();
 
 		// 焦煤

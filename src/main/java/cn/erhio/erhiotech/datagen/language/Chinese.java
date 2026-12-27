@@ -53,34 +53,22 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addItem(ChineseLangProvider provider) {
-		provider.addItem(EtToolHeads.STONE_HAMMER_HEAD, "石锤头");
-		provider.addItem(EtToolHeads.STONE_AXE_HEAD, "石斧头");
-		provider.addItem(EtToolHeads.STONE_PICKAXE_HEAD, "石镐头");
-		provider.addItem(EtToolHeads.STONE_SHOVEL_HEAD, "石铲头");
-		provider.addItem(EtToolHeads.STONE_HOE_HEAD, "石锄头");
-		provider.addItem(EtToolHeads.STONE_SWORD_HEAD, "石剑刃");
-		provider.addItem(EtTools.STONE_HAMMER, "石锤");
-		provider.addItem(EtTools.STONE_AXE, "石斧");
-		provider.addItem(EtTools.STONE_PICKAXE, "石镐");
-		provider.addItem(EtTools.STONE_SHOVEL, "石铲");
-		provider.addItem(EtTools.STONE_HOE, "石锄");
-		provider.addItem(EtTools.STONE_SWORD, "石剑");
-		provider.addItem(EtPieceItems.COBBLESTONE_PIECE, "圆石碎块");
-		provider.addItem(EtPieceItems.ANDESITE_PIECE, "安山岩碎块");
-		provider.addItem(EtPieceItems.BASALT_PIECE, "玄武岩碎块");
-		provider.addItem(EtPieceItems.DIORITE_PIECE, "闪长岩碎块");
-		provider.addItem(EtPieceItems.GRANITE_PIECE, "花岗岩碎块");
-		provider.addItem(EtPieceItems.DEEPSLATE_PIECE, "深板岩碎块");
+		addFood(provider);
+		addPiece(provider);
+		addToolHead(provider);
+		addTool(provider);
+
 		provider.addItem(EtItems.PLANT_FIBER, "植物纤维");
 		provider.addItem(EtItems.GRASS_ROPE, "草绳");
 		provider.addItem(EtItems.COKE_COAL, "焦煤");
 		provider.addItem(EtItems.FLINT_FLAKE, "燧石石片");
 		provider.addItem(EtItems.FLINT_CHIPS, "燧石碎屑");
-		provider.addItem(EtTools.FLINT_KNIFE, "燧石小刀");
-		provider.addItem(EtTools.FLINT_AXE, "燧石斧");
-		provider.addItem(EtTools.FLINT_PICKAXE, "燧石镐");
-		provider.addItem(EtTools.FLINT_SHOVEL, "燧石铲");
-		provider.addItem(EtTools.FIRE_DRILL, "钻木取火器");
+		provider.addItem(EtItems.GUIDE_BOOK, "指南书");
+		provider.addItem(EtItems.CLAY_BRICK, "黏土砖");
+		provider.addItem(EtItems.COKE_OVEN_BRICK, "焦炉砖");
+	}
+
+	private static void addFood(ChineseLangProvider provider) {
 		provider.addItem(EtFoods.MUTTON_SLICE, "生羊肉片");
 		provider.addItem(EtFoods.COOKED_MUTTON_SLICE, "烤羊肉片");
 		provider.addItem(EtFoods.BEEF_SLICE, "生牛肉片");
@@ -92,7 +80,40 @@ public class Chinese {
 		provider.addItem(EtFoods.RABBIT_SLICE, "生兔肉片");
 		provider.addItem(EtFoods.COOKED_RABBIT_SLICE, "烤兔肉片");
 		provider.addItem(EtFoods.MONSOON_DELIGHT, "回南天特产");
-		provider.addItem(EtItems.GUIDE_BOOK, "指南书");
+	}
+
+	private static void addPiece(ChineseLangProvider provider) {
+		provider.addItem(EtPieceItems.COBBLESTONE_PIECE, "圆石碎块");
+		provider.addItem(EtPieceItems.ANDESITE_PIECE, "安山岩碎块");
+		provider.addItem(EtPieceItems.BASALT_PIECE, "玄武岩碎块");
+		provider.addItem(EtPieceItems.DIORITE_PIECE, "闪长岩碎块");
+		provider.addItem(EtPieceItems.GRANITE_PIECE, "花岗岩碎块");
+		provider.addItem(EtPieceItems.DEEPSLATE_PIECE, "深板岩碎块");
+	}
+
+	private static void addToolHead(ChineseLangProvider provider) {
+		provider.addItem(EtToolHeads.STONE_HAMMER_HEAD, "石锤头");
+		provider.addItem(EtToolHeads.STONE_AXE_HEAD, "石斧头");
+		provider.addItem(EtToolHeads.STONE_PICKAXE_HEAD, "石镐头");
+		provider.addItem(EtToolHeads.STONE_SHOVEL_HEAD, "石铲头");
+		provider.addItem(EtToolHeads.STONE_HOE_HEAD, "石锄头");
+		provider.addItem(EtToolHeads.STONE_SWORD_HEAD, "石剑刃");
+	}
+
+	private static void addTool(ChineseLangProvider provider) {
+		provider.addItem(EtTools.FIRE_DRILL, "钻木取火器");
+
+		provider.addItem(EtTools.FLINT_KNIFE, "燧石小刀");
+		provider.addItem(EtTools.FLINT_AXE, "燧石斧");
+		provider.addItem(EtTools.FLINT_PICKAXE, "燧石镐");
+		provider.addItem(EtTools.FLINT_SHOVEL, "燧石铲");
+
+		provider.addItem(EtTools.STONE_HAMMER, "石锤");
+		provider.addItem(EtTools.STONE_AXE, "石斧");
+		provider.addItem(EtTools.STONE_PICKAXE, "石镐");
+		provider.addItem(EtTools.STONE_SHOVEL, "石铲");
+		provider.addItem(EtTools.STONE_HOE, "石锄");
+		provider.addItem(EtTools.STONE_SWORD, "石剑");
 	}
 
 	/**

@@ -160,15 +160,9 @@ public class EtItemBuilder<T extends Item, P> extends ItemBuilder<T, P> {
 		});
 	}
 
-	public EtItemBuilder<T, P> tooltip(Component component) {
+	public EtItemBuilder<T, P> tooltip(Component tooltip) {
 		return tooltip((context) -> {
-			context.add(component);
-		});
-	}
-
-	public EtItemBuilder<T, P> tooltip(String text) {
-		return tooltip((context) -> {
-			context.add(text);
+			context.add(tooltip);
 		});
 	}
 }

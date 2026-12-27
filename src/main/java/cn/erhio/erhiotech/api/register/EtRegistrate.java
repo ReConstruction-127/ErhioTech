@@ -134,10 +134,13 @@ public class EtRegistrate extends AbstractRegistrate<EtRegistrate> {
 		}), ToolType.SWORD);
 	}
 
-	public ToolBuilder<BasicItem> hammer(String name, int durability) {
-		return new ToolBuilder(item(name, BasicItem::new)
-				.properties((properties) -> {
-					return properties.durability(durability);
+	public ToolBuilder<DiggerItem> hammer(String name, int durability) {
+		return new ToolBuilder(item(name, (properties) -> {
+					return new DiggerItem(
+							Tiers.STONE,
+							net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE,
+							properties.durability(durability).attributes(DiggerItem.createAttributes(Tiers.STONE, 7.0F, -3.5F))
+					);
 				}), ToolType.HAMMER);
 	}
 

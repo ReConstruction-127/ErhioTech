@@ -1,4 +1,4 @@
----
+﻿---
 navigation:
     title: "Stone tool assembly"
     icon: erhiotech:stone_hammer

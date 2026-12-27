@@ -200,75 +200,81 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	 * @param output 配方输出
 	 */
 	private static void addPieces(RecipeOutput output) {
-		// 圆石 -> 2 个圆石碎块
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.COBBLESTONE_PIECE, 2)
+		// 圆石 -> 4 个圆石碎块
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.COBBLESTONE_PIECE, 4)
 				.requires(Items.COBBLESTONE)
+				.requires(EtTools.STONE_HAMMER)
 				.unlockedBy("stone", has(Items.COBBLESTONE))
 				.save(output, save(SHAPELESS + "material/piece/cobblestone_piece"));
 
-		// 2 个圆石碎块 -> 圆石
+		// 4 个圆石碎块 -> 圆石
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.COBBLESTONE)
-				.requires(EtItems.COBBLESTONE_PIECE, 2)
+				.requires(EtItems.COBBLESTONE_PIECE, 4)
 				.unlockedBy("piece", has(EtItems.COBBLESTONE_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/cobblestone_from_pieces"));
 
-		// 安山岩 -> 2 个安山岩碎块
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.ANDESITE_PIECE, 2)
+		// 安山岩 -> 4 个安山岩碎块
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.ANDESITE_PIECE, 4)
 				.requires(Items.ANDESITE)
+				.requires(EtTools.STONE_HAMMER)
 				.unlockedBy("stone", has(Items.ANDESITE))
 				.save(output, save(SHAPELESS + "material/piece/andesite_piece"));
 
-		// 2 个安山岩碎块 -> 安山岩
+		// 4 个安山岩碎块 -> 安山岩
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.ANDESITE)
-				.requires(EtItems.ANDESITE_PIECE, 2)
+				.requires(EtItems.ANDESITE_PIECE, 4)
 				.unlockedBy("piece", has(EtItems.ANDESITE_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/andesite_from_pieces"));
 
-		// 玄武岩 -> 2 个玄武岩碎块
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.BASALT_PIECE, 2)
+		// 玄武岩 -> 4 个玄武岩碎块
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.BASALT_PIECE, 4)
 				.requires(Items.BASALT)
+				.requires(EtTools.STONE_HAMMER)
 				.unlockedBy("stone", has(Items.BASALT))
 				.save(output, save(SHAPELESS + "material/piece/basalt_piece"));
 
-		// 2 个玄武岩碎块 -> 玄武岩
+		// 4 个玄武岩碎块 -> 玄武岩
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.BASALT)
-				.requires(EtItems.BASALT_PIECE, 2)
+				.requires(EtItems.BASALT_PIECE, 4)
 				.unlockedBy("piece", has(EtItems.BASALT_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/basalt_from_pieces"));
 
-		// 闪长岩 -> 2 个闪长岩碎块
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.DIORITE_PIECE, 2)
+		// 闪长岩 -> 4 个闪长岩碎块
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.DIORITE_PIECE, 4)
 				.requires(Items.DIORITE)
+				.requires(EtTools.STONE_HAMMER)
 				.unlockedBy("stone", has(Items.DIORITE))
 				.save(output, save(SHAPELESS + "material/piece/diorite_piece"));
 
-		// 2 个闪长岩碎块 -> 闪长岩
+		// 4 个闪长岩碎块 -> 闪长岩
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.DIORITE)
-				.requires(EtItems.DIORITE_PIECE, 2)
+				.requires(EtItems.DIORITE_PIECE, 4)
 				.unlockedBy("piece", has(EtItems.DIORITE_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/diorite_from_pieces"));
 
-		// 花岗岩 -> 2 个花岗岩碎块
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.GRANITE_PIECE, 2)
+		// 花岗岩 -> 4 个花岗岩碎块
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.GRANITE_PIECE, 4)
 				.requires(Items.GRANITE)
+				.requires(EtTools.STONE_HAMMER)
 				.unlockedBy("stone", has(Items.GRANITE))
 				.save(output, save(SHAPELESS + "material/piece/granite_piece"));
 
-		// 2 个花岗岩碎块 -> 花岗岩
+		// 4 个花岗岩碎块 -> 花岗岩
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.GRANITE)
-				.requires(EtItems.GRANITE_PIECE, 2)
+				.requires(EtItems.GRANITE_PIECE, 4)
 				.unlockedBy("piece", has(EtItems.GRANITE_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/granite_from_pieces"));
 
-		// 深板岩圆石 -> 2 个深板岩碎块
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.DEEPSLATE_PIECE, 2)
+		// 深板岩圆石 -> 4 个深板岩碎块
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtItems.DEEPSLATE_PIECE, 4)
 				.requires(Items.COBBLED_DEEPSLATE)
+				.requires(EtTools.STONE_HAMMER)
 				.unlockedBy("deepslate", has(Items.COBBLED_DEEPSLATE))
 				.save(output, save(SHAPELESS + "material/piece/deepslate_piece"));
 
-		// 2 个深板岩碎块 -> 深板岩圆石
+		// 4 个深板岩碎块 -> 深板岩圆石
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.COBBLED_DEEPSLATE)
-				.requires(EtItems.DEEPSLATE_PIECE, 2)
+				.requires(EtItems.DEEPSLATE_PIECE, 4)
 				.unlockedBy("piece", has(EtItems.DEEPSLATE_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/cobbled_deepslate_from_pieces"));
 	}

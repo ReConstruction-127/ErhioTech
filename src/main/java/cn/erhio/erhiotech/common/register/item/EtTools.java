@@ -37,7 +37,7 @@ public class EtTools {
 	/**
 	 * 具有 100 点耐久的石锤
 	 */
-	public static final ItemEntry<BasicItem> STONE_HAMMER;
+	public static final ItemEntry<DiggerItem> STONE_HAMMER;
 
 	/**
 	 * 可用于劈木板且会扣除耐久的石斧

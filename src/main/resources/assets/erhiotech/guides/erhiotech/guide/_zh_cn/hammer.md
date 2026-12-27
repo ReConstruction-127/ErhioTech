@@ -1,4 +1,4 @@
----
+﻿---
 navigation:
     title: "石制工具装配"
     icon: erhiotech:stone_hammer

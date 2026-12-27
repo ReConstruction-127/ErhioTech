@@ -1,4 +1,4 @@
-package cn.erhio.erhiotech.api.register.builder.item;
+package cn.erhio.erhiotech.api.register.builder.item.tool;
 
 import cn.erhio.erhiotech.api.data.tags.TagsBuilder;
 import cn.erhio.erhiotech.tags.EtItemTags;

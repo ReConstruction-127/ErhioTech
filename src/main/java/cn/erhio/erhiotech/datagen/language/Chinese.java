@@ -4,7 +4,7 @@ import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.api.client.lang.ChineseLangProvider;
 import cn.erhio.erhiotech.api.register.builder.block.architecture.ArchitectureEntry;
 import cn.erhio.erhiotech.api.register.builder.block.ore.OreEntry;
-import cn.erhio.erhiotech.api.register.builder.item.ToolType;
+import cn.erhio.erhiotech.api.register.builder.item.tool.ToolType;
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import cn.erhio.erhiotech.common.register.EtFluids;

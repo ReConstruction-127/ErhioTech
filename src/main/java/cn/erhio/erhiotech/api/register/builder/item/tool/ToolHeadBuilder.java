@@ -1,8 +1,10 @@
-package cn.erhio.erhiotech.api.register.builder.item;
+package cn.erhio.erhiotech.api.register.builder.item.tool;
 
 import cn.erhio.erhiotech.api.client.model.ItemModelGen;
 import cn.erhio.erhiotech.api.item.BasicItem;
 import cn.erhio.erhiotech.api.register.EtRegistrate;
+import cn.erhio.erhiotech.api.register.builder.item.EtItemBuilder;
+import cn.erhio.erhiotech.api.register.builder.item.TintedItemBuilder;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import cn.erhio.erhiotech.tags.EtItemTags;
 

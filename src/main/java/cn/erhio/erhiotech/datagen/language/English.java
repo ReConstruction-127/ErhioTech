@@ -2,7 +2,7 @@ package cn.erhio.erhiotech.datagen.language;
 
 import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.api.client.lang.EnglishLangProvider;
-import cn.erhio.erhiotech.api.register.builder.item.ToolType;
+import cn.erhio.erhiotech.api.register.builder.item.tool.ToolType;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import cn.erhio.erhiotech.common.register.multiblock.EtMultiblocks;
 import cn.erhio.erhiotech.common.register.multiblock.EtPorts;

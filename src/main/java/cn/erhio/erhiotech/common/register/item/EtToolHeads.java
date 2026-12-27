@@ -2,7 +2,7 @@ package cn.erhio.erhiotech.common.register.item;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.item.BasicItem;
-import cn.erhio.erhiotech.api.register.builder.item.ToolType;
+import cn.erhio.erhiotech.api.register.builder.item.tool.ToolType;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
 /**

@@ -2,7 +2,10 @@ package cn.erhio.erhiotech.common.item;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.api.item.BasicItem;
+import cn.erhio.erhiotech.compat.guideme.image.ImageTagCompiler;
+import guideme.Guide;
 import guideme.GuidesCommon;
+import guideme.compiler.TagCompiler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -40,5 +43,11 @@ public class GuideBookItem extends BasicItem {
 		}
 
 		return InteractionResultHolder.success(stack);
+	}
+
+	public static Guide getBuilder() {
+		return Guide.builder(EtApis.loadResource("guide"))
+				.extension(TagCompiler.EXTENSION_POINT, new ImageTagCompiler())
+				.build();
 	}
 }

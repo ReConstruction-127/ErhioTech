@@ -16,11 +16,13 @@ import snownee.jade.overlay.DisplayHelper;
 public class DryingSlotElement extends Element {
 	private static final ResourceLocation CHECKMARK = EtApis.loadVanilla("icon/checkmark");
 	private static final int SIZE = 18;
+	private static final int BLIT_OFFSET = 200;
 	private final ItemStack stack;
 	private final String label;
 
 	/**
 	 * 绘制物品和剩余时间, 晾晒完成后显示勾号
+	 * 勾号要抬高 z 值才能盖在物品的深度之上
 	 *
 	 * @param graphics  界面绘制上下文
 	 * @param x         槽位左边位置
@@ -35,7 +37,7 @@ public class DryingSlotElement extends Element {
 		helper.drawItem(graphics, x + 1.0F, y + 1.0F, stack, 1.0F, label);
 
 		if (label == null) {
-			graphics.blitSprite(CHECKMARK, (int) x + 9, (int) y + 10, 9, 8);
+			graphics.blitSprite(CHECKMARK, (int) x + 9, (int) y + 10, BLIT_OFFSET, 9, 8);
 		}
 	}
 

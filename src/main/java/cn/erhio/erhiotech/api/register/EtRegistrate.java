@@ -20,6 +20,7 @@ import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.nullness.NonNullBiFunction;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -138,7 +139,7 @@ public class EtRegistrate extends AbstractRegistrate<EtRegistrate> {
 		return new ToolBuilder(item(name, (properties) -> {
 					return new DiggerItem(
 							Tiers.STONE,
-							net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE,
+							BlockTags.MINEABLE_WITH_PICKAXE,
 							properties.durability(durability).attributes(DiggerItem.createAttributes(Tiers.STONE, 7.0F, -3.5F))
 					);
 				}), ToolType.HAMMER);

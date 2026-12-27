@@ -34,7 +34,7 @@ public class PitKilnBatchRecipe implements Recipe<SingleRecipeInput> {
 	private final SizedIngredient bedding;
 	private final SizedIngredient fuel;
 	private final Ingredient igniter;
-	private final int duration;
+	private final int time;
 	private final int peakTemperature;
 
 	private static final Codec<SizedIngredient> MATERIAL = RecordCodecBuilder.create((instance) -> {
@@ -48,7 +48,7 @@ public class PitKilnBatchRecipe implements Recipe<SingleRecipeInput> {
 				MATERIAL.fieldOf("bedding").forGetter(PitKilnBatchRecipe::getBedding),
 				MATERIAL.fieldOf("fuel").forGetter(PitKilnBatchRecipe::getFuel),
 				Ingredient.CODEC_NONEMPTY.fieldOf("igniter").forGetter(PitKilnBatchRecipe::getIgniter),
-				ExtraCodecs.POSITIVE_INT.fieldOf("duration").forGetter(PitKilnBatchRecipe::getDuration),
+				ExtraCodecs.POSITIVE_INT.fieldOf("time").forGetter(PitKilnBatchRecipe::getTime),
 				ExtraCodecs.POSITIVE_INT.fieldOf("peak_temperature").forGetter(PitKilnBatchRecipe::getPeakTemperature)
 		).apply(instance, PitKilnBatchRecipe::new);
 	});
@@ -57,7 +57,7 @@ public class PitKilnBatchRecipe implements Recipe<SingleRecipeInput> {
 			SizedIngredient.STREAM_CODEC, PitKilnBatchRecipe::getBedding,
 			SizedIngredient.STREAM_CODEC, PitKilnBatchRecipe::getFuel,
 			Ingredient.CONTENTS_STREAM_CODEC, PitKilnBatchRecipe::getIgniter,
-			ByteBufCodecs.VAR_INT, PitKilnBatchRecipe::getDuration,
+			ByteBufCodecs.VAR_INT, PitKilnBatchRecipe::getTime,
 			ByteBufCodecs.VAR_INT, PitKilnBatchRecipe::getPeakTemperature,
 			PitKilnBatchRecipe::new
 	);

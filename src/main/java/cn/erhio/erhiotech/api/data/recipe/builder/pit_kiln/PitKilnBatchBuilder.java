@@ -53,9 +53,13 @@ public class PitKilnBatchBuilder implements IRecipeBuilderSugar<PitKilnBatchBuil
 	/**
 	 * 设置整窑烧制刻数
 	 */
-	public PitKilnBatchBuilder duration(int duration) {
+	public PitKilnBatchBuilder time(int duration) {
 		this.duration = duration;
 		return this;
+	}
+
+	public PitKilnBatchBuilder timeSeconds(int seconds) {
+		return time(20 * seconds);
 	}
 
 	/**

@@ -39,7 +39,7 @@ public class PortEntry {
 	 *
 	 * @return 端口列表
 	 */
-	public static List<PortEntry> all() {
+	public static List<PortEntry> getAll() {
 		return List.copyOf(ENTRIES);
 	}
 

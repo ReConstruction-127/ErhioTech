@@ -89,8 +89,12 @@ public class PitKilnCategory implements IRecipeCategory<RecipeHolder<PitKilnReci
 		if (rules == null) {
 			return;
 		}
-		Component batch = Component.translatable(EtTranKeys.langKey("pit_kiln", "batch"),
-				PitKilnBlockEntity.CAPACITY, (rules.getDuration() + 19L) / 20, rules.getPeakTemperature());
+		Component batch = Component.translatable(
+				EtTranKeys.langKey("pit_kiln", "batch"),
+				PitKilnBlockEntity.CAPACITY,
+				(rules.getTime() + 19L) / 20,
+				rules.getPeakTemperature()
+		);
 		int x = (getWidth() - Minecraft.getInstance().font.width(batch)) / 2;
 		graphics.drawString(Minecraft.getInstance().font, batch, x, 55, 0xFF404040, false);
 	}

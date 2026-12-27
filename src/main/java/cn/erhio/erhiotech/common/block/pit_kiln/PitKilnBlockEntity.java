@@ -46,7 +46,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	@Getter
 	private boolean finished;
 	private ResourceLocation batchId;
-	private int duration;
+	private int time;
 	private int peakTemperature;
 	private int beddingSize;
 	private int fuelSize;
@@ -91,7 +91,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 * 未点火时读取当前数据包的整窑规则
 	 */
 	@Nullable
-	public PitKilnBatchRecipe batch() {
+	public PitKilnBatchRecipe getBatch() {
 		if (level == null || batchId == null) {
 			return null;
 		}
@@ -101,12 +101,12 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	/**
 	 * 按本次点火时保存的峰值和总时长计算升温进度
 	 */
-	public int temperature() {
-		if (duration <= 0) {
+	public int getTemperature() {
+		if (time <= 0) {
 			return 0;
 		}
-		int heatTicks = Math.max(1, duration - 20);
-		return Math.round(peakTemperature * Math.min(1.0F, (float) (duration - remaining) / heatTicks));
+		int heatTicks = Math.max(1, time - 20);
+		return Math.round(peakTemperature * Math.min(1.0F, (float) (time - remaining) / heatTicks));
 	}
 
 	/**
@@ -119,7 +119,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	/**
 	 * 各组槽位按顺序填充, 逆序撤回
 	 */
-	public int count(int start) {
+	public int getCount(int start) {
 		int size = 0;
 		int limit = start == 0 ? CAPACITY : PitKilnBatchRecipe.MAX_FUEL;
 		while (size < limit && !items.get(start + size).isEmpty()) {
@@ -136,16 +136,16 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 			return;
 		}
 		ItemStack held = player.getItemInHand(hand);
-		int clay = count(0);
-		int straw = count(BEDDING);
-		int logs = count(FUEL);
+		int clay = getCount(0);
+		int straw = getCount(BEDDING);
+		int logs = getCount(FUEL);
 		if (held.isEmpty()) {
 			if (finished || player.isShiftKeyDown()) {
 				int end = logs > 0 ? FUEL + logs : straw > 0 ? BEDDING + straw : clay;
 				if (end > 0) {
 					StoneAgeEvent.give(player, items.set(end - 1, ItemStack.EMPTY));
 				}
-				if (count(0) == 0) {
+				if (getCount(0) == 0) {
 					level.removeBlock(worldPosition, false);
 					return;
 				}
@@ -156,7 +156,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		if (finished) {
 			return;
 		}
-		PitKilnBatchRecipe batch = batch();
+		PitKilnBatchRecipe batch = getBatch();
 		int slot;
 		if (batch != null && batch.matches(new SingleRecipeInput(held), level)) {
 			if (ignite(batch)) {
@@ -194,7 +194,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 * 重载可能改变材料标签或数量, 点火时再次逐件核对
 	 */
 	private boolean matchesFuel(int start, SizedIngredient material) {
-		if (count(start) != material.count()) {
+		if (getCount(start) != material.count()) {
 			return false;
 		}
 		for (int i = 0; i < material.count(); i++) {
@@ -210,7 +210,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 */
 	@Nullable
 	private NonNullList<ItemStack> resolve(PitKilnBatchRecipe batch) {
-		int clay = count(0);
+		int clay = getCount(0);
 		if (clay == 0 || !matchesFuel(BEDDING, batch.getBedding()) || !matchesFuel(FUEL, batch.getFuel())) {
 			return null;
 		}
@@ -245,9 +245,9 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		}
 		beddingSize = batch.getBedding().count();
 		fuelSize = batch.getFuel().count();
-		duration = batch.getDuration();
+		time = batch.getTime();
 		peakTemperature = batch.getPeakTemperature();
-		remaining = duration;
+		remaining = time;
 		return true;
 	}
 
@@ -261,7 +261,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		}
 		remaining--;
 		if (remaining == 0) {
-			int clay = count(0);
+			int clay = getCount(0);
 			for (int i = 0; i < clay; i++) {
 				items.set(i, items.get(RESULTS + i));
 			}
@@ -310,7 +310,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 * 更新轮廓, 光照和客户端库存
 	 */
 	private void refresh() {
-		int stage = count(FUEL) > 0 ? 2 : count(BEDDING) > 0 ? 1 : 0;
+		int stage = getCount(FUEL) > 0 ? 2 : getCount(BEDDING) > 0 ? 1 : 0;
 		BlockState state = getBlockState().setValue(PitKilnBlock.STAGE, stage).setValue(PitKilnBlock.LIT, remaining > 0);
 		if (state != getBlockState()) {
 			level.setBlockAndUpdate(worldPosition, state);
@@ -337,7 +337,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		}
 		tag.putInt("bedding_size", beddingSize);
 		tag.putInt("fuel_size", fuelSize);
-		tag.putInt("duration", duration);
+		tag.putInt("duration", time);
 		tag.putInt("peak_temperature", peakTemperature);
 		tag.putInt("remaining", remaining);
 		tag.putBoolean("finished", finished);
@@ -354,7 +354,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		batchId = tag.contains("batch") ? ResourceLocation.tryParse(tag.getString("batch")) : null;
 		beddingSize = Math.clamp(tag.getInt("bedding_size"), 1, PitKilnBatchRecipe.MAX_FUEL);
 		fuelSize = Math.clamp(tag.getInt("fuel_size"), 1, PitKilnBatchRecipe.MAX_FUEL);
-		duration = tag.getInt("duration");
+		time = tag.getInt("duration");
 		peakTemperature = tag.getInt("peak_temperature");
 		remaining = tag.getInt("remaining");
 		finished = tag.getBoolean("finished");

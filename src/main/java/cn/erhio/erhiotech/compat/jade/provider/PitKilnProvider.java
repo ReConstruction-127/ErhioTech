@@ -20,20 +20,26 @@ public class PitKilnProvider implements IBlockComponentProvider {
 			return;
 		}
 		if (kiln.isFinished()) {
-			tooltip.add(Component.translatable(EtTranKeys.langKey("pit_kiln", "finished"), kiln.count(0)));
+			tooltip.add(Component.translatable(EtTranKeys.langKey("pit_kiln", "finished"), kiln.getCount(0)));
 		} else if (kiln.getRemaining() > 0) {
 			long seconds = (kiln.getRemaining() + 19L) / 20;
-			tooltip.add(Component.literal(kiln.temperature() + " °C"));
+			tooltip.add(Component.literal(kiln.getTemperature() + " °C"));
 			tooltip.add(Component.translatable(EtTranKeys.TOOLTIP_BURN_REMAINING, String.format("%d:%02d", seconds / 60, seconds % 60)));
 		} else {
-			PitKilnBatchRecipe batch = kiln.batch();
+			PitKilnBatchRecipe batch = kiln.getBatch();
 			if (batch == null) {
 				tooltip.add(Component.translatable(EtTranKeys.langKey("pit_kiln", "missing")));
 				return;
 			}
-			int logs = kiln.count(PitKilnBlockEntity.FUEL);
-			tooltip.add(Component.translatable(EtTranKeys.langKey("pit_kiln", "contents"), kiln.count(0), PitKilnBlockEntity.CAPACITY,
-					kiln.count(PitKilnBlockEntity.BEDDING), batch.getBedding().count(), logs, batch.getFuel().count()));
+			int logs = kiln.getCount(PitKilnBlockEntity.FUEL);
+			tooltip.add(Component.translatable(
+					EtTranKeys.langKey("pit_kiln", "contents"),
+					kiln.getCount(0), PitKilnBlockEntity.CAPACITY,
+					kiln.getCount(PitKilnBlockEntity.BEDDING),
+					batch.getBedding().count(),
+					logs,
+					batch.getFuel().count()
+			));
 			if (kiln.canIgnite(batch)) {
 				tooltip.add(Component.translatable(EtTranKeys.langKey("pit_kiln", "ready")));
 			}

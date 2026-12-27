@@ -44,7 +44,7 @@ public class EtCapabilites {
 	 * @param event NeoForge 能力注册事件
 	 */
 	private static void addPorts(RegisterCapabilitiesEvent event) {
-		for (PortEntry entry : PortEntry.all()) {
+		for (PortEntry entry : PortEntry.getAll()) {
 			DeferredHolder<BlockEntityType<?>, BlockEntityType<?>> holder = ModBlockEntities.BES.get(entry.getId());
 			if (holder == null) {
 				continue;

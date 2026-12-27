@@ -2,6 +2,8 @@ package cn.erhio.erhiotech.event;
 
 import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.api.register.builder.multiblock.MultiblockEntry;
+import cn.erhio.erhiotech.api.register.builder.port.PortEntry;
+import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
@@ -36,11 +38,21 @@ public class ModifyCreativeTabs {
 	private static void onMultiblock(BuildCreativeModeTabContentsEvent event) {
 		ResourceKey<CreativeModeTab> key = event.getTabKey();
 
-		MultiblockEntry.getAll().forEach((entry) -> {
-			if (!key.equals(entry.getTab())) {
+		// 添加控制器
+		MultiblockEntry.getAll().forEach((multiblock) -> {
+			if (!key.equals(multiblock.getTab())) {
 				return;
 			}
-			ItemStack stack = new ItemStack(entry.getController().asItem());
+			ItemStack stack = new ItemStack(multiblock.getController().asItem());
+			event.accept(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+		});
+
+		// 添加自定义接口
+		PortEntry.getAll().forEach((port) -> {
+			if (!key.equals(EtCreativeTabs.MACHINES.getKey())) {
+				return;
+			}
+			ItemStack stack = new ItemStack(port.getBlock().asItem());
 			event.accept(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 		});
 	}

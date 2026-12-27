@@ -43,7 +43,7 @@ public class EtPitKilnRecipeGen extends EtRecipeProvider {
 				.bedding(SizedIngredient.of(EtPotteryItems.STRAW_BUNDLE.get(), 4))
 				.fuel(SizedIngredient.of(ItemTags.LOGS, 4))
 				.igniter(Ingredient.of(EtTools.FIRE_DRILL.get(), Items.FLINT_AND_STEEL))
-				.duration(120 * 20)
+				.timeSeconds(120)
 				.peakTemperature(750)
 				.save(output, POTTERY);
 

@@ -91,6 +91,8 @@ neoForge {
 			client()
 
 			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+			// GuideME 实时预览: 直接读取源码里的指南页面
+			systemProperty 'guideme.erhiotech.guide.sources', file('src/main/resources/assets/erhiotech/guides/erhiotech/guide').absolutePath
 		}
 
 		server {

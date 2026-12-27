@@ -1,6 +1,7 @@
 package cn.erhio.erhiotech.api.register.builder.item;
 
 import cn.erhio.erhiotech.api.client.tooltip.TooltipsContext;
+import cn.erhio.erhiotech.event.handler.EtBurnTimeHandler;
 import cn.erhio.erhiotech.event.handler.EtTooltipHandler;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.builders.BuilderCallback;
@@ -140,6 +141,17 @@ public class EtItemBuilder<T extends Item, P> extends ItemBuilder<T, P> {
 	public @NotNull <D extends RegistrateProvider> EtItemBuilder<T, P> addMiscData(@NotNull ProviderType<? extends D> type, @NotNull NonNullConsumer<? extends D> cons) {
 		super.addMiscData(type, cons);
 		return this;
+	}
+
+	/**
+	 * 设置物品燃烧时间
+	 *
+	 * @param ticks 燃烧时长, 单位为刻
+	 */
+	public EtItemBuilder<T, P> burnTime(int ticks) {
+		return onRegister((item) -> {
+			EtBurnTimeHandler.addBurnTime(item, ticks);
+		});
 	}
 
 	public EtItemBuilder<T, P> tooltip(Consumer<TooltipsContext> tooltip) {

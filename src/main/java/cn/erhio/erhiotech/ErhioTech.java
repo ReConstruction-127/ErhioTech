@@ -33,6 +33,7 @@ public class ErhioTech {
 		EtBlocks.init();
 		EtBlockEntities.init();
 		EtItems.init();
+		EtFluids.init();
 		EtRecipeTypes.init();
 		EtConditionTypes.init(bus);
 		EtCreativeTabs.init(bus);

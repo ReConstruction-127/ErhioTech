@@ -1,5 +1,6 @@
 package cn.erhio.erhiotech.api.client.lang;
 
+import cn.erhio.erhiotech.api.register.builder.multiblock.MultiblockEntry;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -40,5 +41,14 @@ public interface ILangSugar {
 
 	default void addCreativeTab(DeferredHolder<CreativeModeTab, CreativeModeTab> tab, String name) {
 		add(tab.get().getDisplayName().getString(), name);
+	}
+
+	default void addMultiblock(MultiblockEntry multiblock, String name) {
+		// 获取 namespace:multiblock 后将 ":" 替换成 "." 从而实现 type.namespace.multiblock
+		String key = multiblock.getId().toString().replace(':', '.');
+
+		addBlock(multiblock.getController(), name);
+		add("machine.%s".formatted(key), name);
+		add("recipe_pool.%s".formatted(key), name);
 	}
 }

@@ -19,7 +19,7 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	public static void addTranslations(EnglishLangProvider provider) {
-		// 普通物品和方块的英文名由注册链上的 .lang() 提供
+		addMultiblock(provider);
 		addMachine(provider);
 		addCreativeTab(provider);
 		addTag(provider);
@@ -35,9 +35,16 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	private static void addMachine(EnglishLangProvider provider) {
-		provider.add(EtMultiblocks.COKE_OVEN.getId().toLanguageKey("machine"), "Coke Oven");
-		provider.addBlock(EtMultiblocks.COKE_OVEN.getController(), "Coke Oven Controller");
-		provider.add(EtPorts.COKE_OVEN_BUS.getBlockId().toLanguageKey("block"), "Coke Oven Item Input Bus");
+		provider.addBlock(EtPorts.COKE_OVEN_BUS.getBlock(), "Coke Oven Bus");
+	}
+
+	/**
+	 * 添加多方块机器与配方池名称
+	 *
+	 * @param provider 英文语言文件生成器
+	 */
+	private static void addMultiblock(EnglishLangProvider provider) {
+		provider.addMultiblock(EtMultiblocks.COKE_OVEN, "Coke Oven");
 	}
 
 	/**

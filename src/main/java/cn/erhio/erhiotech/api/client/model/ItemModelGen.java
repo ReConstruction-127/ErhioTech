@@ -1,10 +1,13 @@
 package cn.erhio.erhiotech.api.client.model;
 
+import cn.erhio.erhiotech.api.EtApis;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.client.model.generators.loaders.DynamicFluidContainerModelBuilder;
 
 public class ItemModelGen {
 	// 手柄位于底层, 工具头覆盖连接处
@@ -102,6 +105,19 @@ public class ItemModelGen {
 		return (context, provider) -> {
 			provider.withExistingParent(provider.name(context::getEntry), provider.modLoc("block/loose_stone"))
 					.texture("stone", texture);
+		};
+	}
+
+	/**
+	 * 生成动态流体桶模型, 流体取自桶物品自身
+	 *
+	 * @return 物品模型生成器
+	 */
+	public static <T extends BucketItem> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> fluidBucket() {
+		return (context, provider) -> {
+			provider.withExistingParent(context.getName(), EtApis.loadNeoForge("item/bucket"))
+					.customLoader(DynamicFluidContainerModelBuilder::begin)
+					.fluid(context.getEntry().content);
 		};
 	}
 }

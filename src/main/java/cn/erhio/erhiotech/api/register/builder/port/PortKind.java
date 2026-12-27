@@ -6,6 +6,7 @@ import cn.howxu.mmcr.internal.menu.ItemBusMenu;
 import cn.howxu.mmcr.internal.port.IOPortKind;
 import cn.howxu.mmcr.internal.port.ItemBusSize;
 import cn.howxu.mmcr.internal.port.PortFamilyDescriptor;
+import cn.howxu.mmcr.internal.port.PortFamilyIds;
 import cn.howxu.mmcr.internal.tile.ItemBusBlockEntity;
 import cn.howxu.mmcr.util.IOType;
 import net.minecraft.core.BlockPos;
@@ -60,7 +61,7 @@ public class PortKind implements IOPortKind {
 	 * @param id            端口 id
 	 * @param type        输入输出方向
 	 * @param size   总线档位
-	 * @param families      端口家族
+	 * @param families      端口家族, 留空时按总线档位补物品家族
 	 * @param entityFactory 方块实体工厂
 	 */
 	public PortKind(
@@ -73,7 +74,11 @@ public class PortKind implements IOPortKind {
 		this.id = id;
 		this.type = type;
 		this.size = size;
-		this.families = families;
+		if (families.isEmpty() && size != null) {
+			this.families = List.of(new PortFamilyDescriptor(PortFamilyIds.ITEM, type, size.ordinal(), List.of()));
+		} else {
+			this.families = List.copyOf(families);
+		}
 		this.entityFactory = entityFactory;
 		definition = PortDefinition.of(MMCR.id(id), List.of());
 	}

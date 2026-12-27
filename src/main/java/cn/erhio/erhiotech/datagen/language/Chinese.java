@@ -7,6 +7,7 @@ import cn.erhio.erhiotech.api.register.builder.block.ore.OreEntry;
 import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import cn.erhio.erhiotech.common.block.ore.OreBlock;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
+import cn.erhio.erhiotech.common.register.EtFluids;
 import cn.erhio.erhiotech.common.register.EtItems;
 import cn.erhio.erhiotech.common.register.block.ArchitectureBlocks;
 import cn.erhio.erhiotech.common.register.block.FunctionalBlocks;
@@ -34,6 +35,8 @@ public class Chinese {
 	public static void addTranslations(ChineseLangProvider provider) {
 		addItem(provider);
 		addBlock(provider);
+		addFluid(provider);
+		addMultiblock(provider);
 		addMachine(provider);
 		addCreativeTab(provider);
 		addTag(provider);
@@ -69,6 +72,7 @@ public class Chinese {
 		provider.addItem(EtItems.DEEPSLATE_PIECE, "深板岩碎块");
 		provider.addItem(EtItems.PLANT_FIBER, "植物纤维");
 		provider.addItem(EtItems.GRASS_ROPE, "草绳");
+		provider.addItem(EtItems.COKE_COAL, "焦煤");
 		provider.addItem(EtItems.FLINT_FLAKE, "燧石石片");
 		provider.addItem(EtItems.FLINT_CHIPS, "燧石碎屑");
 		provider.addItem(EtTools.FLINT_KNIFE, "燧石小刀");
@@ -102,6 +106,19 @@ public class Chinese {
 		provider.addBlock(FunctionalBlocks.DRYING_RACK, "晾晒架");
 		addOre(provider, OreBlocks.TIN, "锡");
 		addArchitecture(provider, ArchitectureBlocks.COKE_OVEN_BRICKS, "焦炉砖");
+	}
+
+	private static void addFluid(ChineseLangProvider provider) {
+		provider.addFluid(EtFluids.CREOSOTE, "杂酚油");
+	}
+
+	/**
+	 * 添加多方块机器与配方池名称
+	 *
+	 * @param provider 中文语言文件生成器
+	 */
+	private static void addMultiblock(ChineseLangProvider provider) {
+		provider.addMultiblock(EtMultiblocks.COKE_OVEN, "焦炉");
 	}
 
 	/**
@@ -168,9 +185,7 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addMachine(ChineseLangProvider provider) {
-		provider.add(EtMultiblocks.COKE_OVEN.getId().toLanguageKey("machine"), "焦炉");
-		provider.addBlock(EtMultiblocks.COKE_OVEN.getController(), "焦炉控制器");
-		provider.add(EtPorts.COKE_OVEN_BUS.getBlockId().toLanguageKey("block"), "焦炉物品输入总线");
+		provider.addBlock(EtPorts.COKE_OVEN_BUS.getBlock(), "焦炉总线");
 	}
 
 	/**

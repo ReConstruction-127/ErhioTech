@@ -39,7 +39,7 @@ public class EtCapabilites {
 	}
 
 	/**
-	 * 按端口 ID 查找 MMCR 方块实体类型并暴露物品处理器
+	 * 按端口 ID 查找 MMCR 方块实体类型并暴露物品和流体处理器
 	 *
 	 * @param event NeoForge 能力注册事件
 	 */
@@ -52,6 +52,12 @@ public class EtCapabilites {
 			event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, holder.get(), (entity, direction) -> {
 				if (entity instanceof EtPortBlockEntity port) {
 					return port.itemHandler();
+				}
+				return null;
+			});
+			event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, holder.get(), (entity, direction) -> {
+				if (entity instanceof EtPortBlockEntity port) {
+					return port.nativeFluidHandler();
 				}
 				return null;
 			});

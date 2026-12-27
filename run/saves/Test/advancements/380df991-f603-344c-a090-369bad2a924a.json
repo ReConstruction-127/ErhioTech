@@ -971,5 +971,23 @@
     },
     "done": true
   },
+  "erhiotech:recipes/misc/crafting/shaped/workbench/campfire": {
+    "criteria": {
+      "logs": "2026-12-27 18:11:50 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/spruce_wood": {
+    "criteria": {
+      "has_log": "2026-12-27 18:11:50 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/spruce_planks": {
+    "criteria": {
+      "has_logs": "2026-12-27 18:11:50 +0800"
+    },
+    "done": true
+  },
   "DataVersion": 3955
 }

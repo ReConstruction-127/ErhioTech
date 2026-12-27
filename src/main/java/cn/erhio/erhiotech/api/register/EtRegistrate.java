@@ -53,6 +53,8 @@ public class EtRegistrate extends AbstractRegistrate<EtRegistrate> {
 
 	@Override
 	protected void onData(GatherDataEvent event) {
+		// 先等注册表查询完成，避免 Registrate 标签提供者并发双跑
+		event.getLookupProvider().join();
 		DataGenerators.addRegistrateProviders(event);
 		super.onData(event);
 	}

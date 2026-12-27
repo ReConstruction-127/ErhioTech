@@ -28,4 +28,12 @@ public class EtApis {
 	public ResourceLocation loadMMCR(String path) {
 		return MMCR.id(path);
 	}
+
+	public ResourceLocation loadNeoForge(String path) {
+		return ResourceLocation.fromNamespaceAndPath("neoforge", path);
+	}
+
+	public ResourceLocation loadCommon(String path) {
+		return ResourceLocation.fromNamespaceAndPath("c", path);
+	}
 }

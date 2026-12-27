@@ -57,7 +57,7 @@ dependencies {
 	runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
 	// Jade
-	implementation("curse.maven:jade-324717:5813144")
+	implementation("curse.maven:jade-324717:8591319")
 
 	// Apple Skin
 	runtimeOnly("curse.maven:appleskin-248787:6616291")

@@ -68,6 +68,11 @@ public class EtItems {
 	 */
 	public static final ItemEntry<BasicItem> FLINT_CHIPS;
 
+	/**
+	 * 焦煤
+	 */
+	public static final ItemEntry<BasicItem> COKE_COAL;
+
 	static {
 		// 指南书
 		GUIDE_BOOK = EtApis.REGISTRATE.item("guide_book", GuideBookItem::new)
@@ -144,6 +149,14 @@ public class EtItems {
 				.model(ItemModelGen.materialModel())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.lang("Flint Chips")
+				.register();
+
+		// 焦煤
+		COKE_COAL = EtApis.REGISTRATE.item("coke_coal", BasicItem::new)
+				.model(ItemModelGen.generated("item/material/coke_coal"))
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.burnTime(200 * 16)
+				.lang("Coke Coal")
 				.register();
 	}
 

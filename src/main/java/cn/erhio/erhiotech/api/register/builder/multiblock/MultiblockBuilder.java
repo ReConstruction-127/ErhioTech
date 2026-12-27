@@ -69,15 +69,6 @@ public class MultiblockBuilder {
 	}
 
 	/**
-	 * 不把控制器加入任何物品栏
-	 *
-	 * @return 当前构建器
-	 */
-	public MultiblockBuilder tab() {
-		return this;
-	}
-
-	/**
 	 * 设置控制器所在物品栏
 	 *
 	 * @param tab 物品栏

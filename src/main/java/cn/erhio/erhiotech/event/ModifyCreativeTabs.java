@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
  * 添加创造模式物品栏
  */
 @EventBusSubscriber(modid = ErhioTech.MODID, value = Dist.CLIENT)
-public class AddCreativeTabs {
+public class ModifyCreativeTabs {
 	/**
 	 * 把机器控制器加入物品栏
 	 *

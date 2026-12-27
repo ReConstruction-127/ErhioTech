@@ -36,6 +36,6 @@ public class CokeOvenRecipes {
 	}
 
 	private static ResourceLocation loadCokeOven(String path) {
-		return EtApis.loadMachine("coke_oven/" + path);
+		return EtApis.loadResource("coke_oven/" + path);
 	}
 }

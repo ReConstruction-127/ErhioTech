@@ -9,4 +9,4 @@ navigation:
 
 Fire starters and campfire fuel.
 
-<SubPages icons={true} />
+<SubPages icons={true}></SubPages>

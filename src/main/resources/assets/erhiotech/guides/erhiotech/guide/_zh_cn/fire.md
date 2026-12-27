@@ -9,4 +9,4 @@ navigation:
 
 生火器具与营火的燃料。
 
-<SubPages icons={true} />
+<SubPages icons={true}></SubPages>

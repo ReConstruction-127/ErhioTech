@@ -9,4 +9,4 @@ navigation:
 
 开局所需的材料和第一张工作台。
 
-<SubPages icons={true} />
+<SubPages icons={true}></SubPages>

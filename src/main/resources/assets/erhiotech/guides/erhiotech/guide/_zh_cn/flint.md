@@ -9,4 +9,4 @@ navigation:
 
 燧石敲出的刀具和采矿工具。
 
-<SubPages icons={true} />
+<SubPages icons={true}></SubPages>

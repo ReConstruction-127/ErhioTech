@@ -9,4 +9,4 @@ navigation:
 
 Knife and mining tools made from flint.
 
-<SubPages icons={true} />
+<SubPages icons={true}></SubPages>

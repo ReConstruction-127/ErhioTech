@@ -9,4 +9,4 @@ navigation:
 
 Starting materials and the crafting table.
 
-<SubPages icons={true} />
+<SubPages icons={true}></SubPages>

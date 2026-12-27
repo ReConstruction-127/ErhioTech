@@ -9,4 +9,4 @@ navigation:
 
 晾晒架的工作方式与受潮产物。
 
-<SubPages icons={true} />
+<SubPages icons={true}></SubPages>

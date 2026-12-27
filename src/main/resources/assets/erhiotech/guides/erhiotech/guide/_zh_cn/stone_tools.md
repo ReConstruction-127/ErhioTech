@@ -9,4 +9,4 @@ navigation:
 
 石料打制成工具头，再装配成石器。
 
-<SubPages icons={true} />
+<SubPages icons={true}></SubPages>

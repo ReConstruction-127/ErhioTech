@@ -86,6 +86,7 @@ public class Chinese {
 		provider.addItem(EtFoods.COOKED_CHICKEN_SLICE, "烤鸡肉片");
 		provider.addItem(EtFoods.RABBIT_SLICE, "生兔肉片");
 		provider.addItem(EtFoods.COOKED_RABBIT_SLICE, "烤兔肉片");
+		provider.addItem(EtFoods.MONSOON_DELIGHT, "回南天特产");
 		provider.addItem(EtItems.GUIDE_BOOK, "指南书");
 	}
 
@@ -226,6 +227,7 @@ public class Chinese {
 		provider.add(EtTranKeys.TOOLTIP_BURN_REMAINING, "剩余燃烧时间：%s");
 		provider.add(EtTranKeys.TOOLTIP_BURN_AVAILABLE, "可燃烧时间：%s");
 		provider.add(EtTranKeys.TOOLTIP_DRYING_SECONDS, "%s 秒");
+		provider.add(EtTranKeys.TOOLTIP_DRYING_MOLDING, "发霉倒计时：%s");
 	}
 
 	/**

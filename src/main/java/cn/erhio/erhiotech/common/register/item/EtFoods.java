@@ -6,6 +6,8 @@ import cn.erhio.erhiotech.api.item.BasicItem;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
 
@@ -60,6 +62,11 @@ public class EtFoods {
 	 */
 	public static final ItemEntry<BasicItem> COOKED_RABBIT_SLICE;
 
+	/**
+	 * 受潮发霉的奇妙食物
+	 */
+	public static final ItemEntry<BasicItem> MONSOON_DELIGHT;
+
 	static {
 		MUTTON_SLICE = registerSlice("mutton_slice", Foods.MUTTON)
 				.lang("Raw Mutton Slice")
@@ -99,6 +106,19 @@ public class EtFoods {
 
 		COOKED_RABBIT_SLICE = registerSlice("cooked_rabbit_slice", Foods.COOKED_RABBIT)
 				.lang("Cooked Rabbit Slice")
+				.register();
+
+		MONSOON_DELIGHT = EtApis.REGISTRATE.item("monsoon_delight", BasicItem::new)
+				.model(ItemModelGen.generated("item/food/monsoon_delight"))
+				.properties((properties) -> {
+					return properties.food(new FoodProperties.Builder()
+							.nutrition(2)
+							.saturationModifier(0.1F)
+							.effect(new MobEffectInstance(MobEffects.POISON, 200), 1.0F)
+							.build());
+				})
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.lang("Monsoon Delight")
 				.register();
 	}
 

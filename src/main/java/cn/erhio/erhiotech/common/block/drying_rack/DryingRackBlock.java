@@ -39,12 +39,35 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 
+/**
+ * 可叠放两层的晾晒架方块
+ */
 public class DryingRackBlock extends BasicEntityBlock<DryingRackBlockEntity> {
+	/**
+	 * 晾晒架层数属性
+	 */
 	public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
+
+	/**
+	 * 晾晒架最大层数
+	 */
 	public static final int MAX_LAYERS = 2;
+
+	/**
+	 * 晾晒架单层形状
+	 */
 	private static final VoxelShape SHAPE_SINGLE = box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
+
+	/**
+	 * 晾晒架双层形状
+	 */
 	private static final VoxelShape SHAPE_DOUBLE = box(0.0, 0.0, 0.0, 16.0, 16.0, 16.0);
 
+	/**
+	 * 以橡木木板为基础创建默认单层的晾晒架
+	 *
+	 * @param properties 注册器传入的方块属性, 本类使用固定属性
+	 */
 	public DryingRackBlock(Properties properties) {
 		super(Properties.ofFullCopy(Blocks.OAK_PLANKS)
 				.sound(SoundType.BAMBOO)
@@ -52,38 +75,53 @@ public class DryingRackBlock extends BasicEntityBlock<DryingRackBlockEntity> {
 		registerDefaultState(defaultBlockState().setValue(LAYERS, 1));
 	}
 
-	// 所属的方块实体类型
+	/**
+	 * 获取注册的晾晒架方块实体类型
+	 *
+	 * @return 晾晒架方块实体类型
+	 */
 	@Override
 	public BlockEntityType<DryingRackBlockEntity> getBlockEntityType() {
 		return EtBlockEntities.DRYING_RACK.get();
 	}
 
-	// 所属的方块实体类
+	/**
+	 * 提供晾晒架的方块实体类
+	 *
+	 * @return 晾晒架方块实体的类对象
+	 */
 	@Override
 	public Class<DryingRackBlockEntity> getBlockEntityClass() {
 		return DryingRackBlockEntity.class;
 	}
 
 	/**
-	 * 我知道为什么会有人问这个方块可以含水
-	 * <p>
-	 * 问就是含水可以当做装饰, 好看
+	 * 允许晾晒架含水, 含水时由方块实体暂停晾晒
 	 *
-	 * @return
+	 * @return 返回 {@code true} 以启用含水属性
 	 */
 	@Override
 	protected boolean useWaterlogged() {
 		return true;
 	}
 
-	// 按层数叠加层数属性
+	/**
+	 * 在基础属性之外注册晾晒架层数
+	 *
+	 * @param builder 方块状态定义构建器
+	 */
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
 		builder.add(LAYERS);
 	}
 
-	// 层数未满时不潜行可叠到上面
+	/**
+	 * 叠放时增加层数, 新放置时按当前位置设置含水状态
+	 *
+	 * @param context 方块放置上下文
+	 * @return 放置后的晾晒架状态
+	 */
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
 		BlockState state = context.getLevel().getBlockState(context.getClickedPos());
@@ -96,7 +134,13 @@ public class DryingRackBlock extends BasicEntityBlock<DryingRackBlockEntity> {
 				.setValue(WATERLOGGED, fluid.is(FluidTags.WATER));
 	}
 
-	// 手持同类方块且层数未满时允许替换叠放
+	/**
+	 * 未潜行且手持同类方块时允许叠到未满的晾晒架上
+	 *
+	 * @param state   现有晾晒架的方块状态
+	 * @param context 方块放置上下文
+	 * @return 当前位置可由本次放置替换时返回 {@code true}
+	 */
 	@Override
 	protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
 		if (!context.isSecondaryUseActive() && context.getItemInHand().is(asItem()) && state.getValue(LAYERS) < MAX_LAYERS) {
@@ -108,37 +152,80 @@ public class DryingRackBlock extends BasicEntityBlock<DryingRackBlockEntity> {
 		return super.canBeReplaced(state, context);
 	}
 
-	// 单层八像素高, 双层占满整格
+	/**
+	 * 按层数选择方块轮廓
+	 *
+	 * @param state   方块状态
+	 * @param level   世界访问器
+	 * @param pos     方块坐标
+	 * @param context 碰撞上下文
+	 * @return 单层高 8 像素, 双层占满一格
+	 */
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return state.getValue(LAYERS) >= MAX_LAYERS ? SHAPE_DOUBLE : SHAPE_SINGLE;
 	}
 
-	// 碰撞箱与轮廓一致
+	/**
+	 * 让晾晒架的碰撞形状与选取轮廓一致
+	 *
+	 * @param state   方块状态
+	 * @param level   世界访问器
+	 * @param pos     方块坐标
+	 * @param context 碰撞上下文
+	 * @return 当前层数对应的碰撞形状
+	 */
 	@Override
 	protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return getShape(state, level, pos, context);
 	}
 
-	// 与玻璃一致, 不压暗周围亮度
+	/**
+	 * 为晾晒架使用完整的环境亮度
+	 *
+	 * @param state 方块状态
+	 * @param level 世界访问器
+	 * @param pos   方块坐标
+	 * @return 环境亮度系数 1.0
+	 */
 	@Override
 	protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
 		return 1.0F;
 	}
 
-	// 天空光可以直接穿过
+	/**
+	 * 允许天空光透过晾晒架向下传播
+	 *
+	 * @param state 方块状态
+	 * @param level 世界访问器
+	 * @param pos   方块坐标
+	 * @return 返回 {@code true} 以允许天空光通过
+	 */
 	@Override
 	protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
 		return true;
 	}
 
-	// 视线遮挡按玻璃的空形状处理
+	/**
+	 * 让晾晒架不遮挡视线
+	 *
+	 * @param state   方块状态
+	 * @param level   世界访问器
+	 * @param pos     方块坐标
+	 * @param context 碰撞上下文
+	 * @return 空的视觉遮挡形状
+	 */
 	@Override
 	protected VoxelShape getVisualShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return Shapes.empty();
 	}
 
-	// 右键放取晾晒架上的物品
+	/**
+	 * 优先取出物品, 取不到时尝试放入手持物品
+	 *
+	 * @param context 方块交互上下文
+	 * @return 本次取放的交互结果
+	 */
 	@Override
 	public InteractionResult useOn(UseContext context) {
 		DryingRackBlockEntity rack = getBlockEntity(context.getLevel(), context.getPos());
@@ -174,7 +261,13 @@ public class DryingRackBlock extends BasicEntityBlock<DryingRackBlockEntity> {
 		return InteractionResult.CONSUME;
 	}
 
-	// 潜行强取最后一格, 否则只取已完成的一格
+	/**
+	 * 潜行时找非空槽, 普通交互时只找晾晒完成的槽
+	 *
+	 * @param rack   晾晒架方块实体
+	 * @param player 交互玩家
+	 * @return 符合条件的最大槽位下标, 无匹配时为 -1
+	 */
 	private static int takeSlot(DryingRackBlockEntity rack, Player player) {
 		if (player.isShiftKeyDown()) {
 			return rack.lastSlot();
@@ -182,7 +275,13 @@ public class DryingRackBlock extends BasicEntityBlock<DryingRackBlockEntity> {
 		return rack.lastFinished();
 	}
 
-	// 先找瞄准层再退另一层的空位
+	/**
+	 * 优先找瞄准层的空槽, 该层已满时尝试另一层
+	 *
+	 * @param context 方块交互上下文
+	 * @param rack    晾晒架方块实体
+	 * @return 可放入物品的槽位下标, 无匹配时为 -1
+	 */
 	private static int insertSlot(UseContext context, DryingRackBlockEntity rack) {
 		ItemStack stack = context.getStack();
 
@@ -206,7 +305,15 @@ public class DryingRackBlock extends BasicEntityBlock<DryingRackBlockEntity> {
 		return -1;
 	}
 
-	// 方块被替换时掉出内部物品
+	/**
+	 * 方块被其他方块替换时掉出晾晒架内的物品
+	 *
+	 * @param state         原方块状态
+	 * @param level         世界
+	 * @param pos           方块坐标
+	 * @param newState      替换后的方块状态
+	 * @param movedByPiston 本次移除是否由活塞移动造成
+	 */
 	@Override
 	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
 		if (!state.is(newState.getBlock())) {
@@ -219,7 +326,12 @@ public class DryingRackBlock extends BasicEntityBlock<DryingRackBlockEntity> {
 		super.onRemove(state, level, pos, newState, movedByPiston);
 	}
 
-	// 按层数选择单层或双层模型
+	/**
+	 * 按层数分配单层或双层模型
+	 *
+	 * @param <T> 晾晒架方块类型
+	 * @return 方块状态生成回调
+	 */
 	public static <T extends DryingRackBlock> NonNullBiConsumer<DataGenContext<Block, T>, RegistrateBlockstateProvider> genBlockState() {
 		return (context, provider) -> {
 			ModelFile single = provider.models().getExistingFile(provider.modLoc("block/drying_rack/simple"));
@@ -233,7 +345,12 @@ public class DryingRackBlock extends BasicEntityBlock<DryingRackBlockEntity> {
 		};
 	}
 
-	// 双层掉两个, 单层掉一个
+	/**
+	 * 按原方块的层数生成晾晒架掉落数量
+	 *
+	 * @param <T> 晾晒架方块类型
+	 * @return 战利品表生成回调
+	 */
 	public static <T extends DryingRackBlock> NonNullBiConsumer<RegistrateBlockLootTables, T> genLoot() {
 		return (provider, block) -> {
 			provider.add(block, LootTable.lootTable()

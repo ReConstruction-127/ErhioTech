@@ -18,7 +18,8 @@ public class EtTranKeys {
 	public static final String
 			TOOLTIP_BURN_REMAINING,
 			TOOLTIP_BURN_AVAILABLE,
-			TOOLTIP_DRYING_SECONDS;
+			TOOLTIP_DRYING_SECONDS,
+			TOOLTIP_DRYING_MOLDING;
 
 	public static final String
 			MESSAGE_NEEDS_FUEL;
@@ -38,6 +39,7 @@ public class EtTranKeys {
 		TOOLTIP_BURN_REMAINING = langKey("tooltip", "burn_remaining");
 		TOOLTIP_BURN_AVAILABLE = langKey("tooltip", "burn_available");
 		TOOLTIP_DRYING_SECONDS = langKey("tooltip", "drying_seconds");
+		TOOLTIP_DRYING_MOLDING = langKey("tooltip", "drying_molding");
 
 		MESSAGE_NEEDS_FUEL = langKey("message", "needs_fuel");
 	}

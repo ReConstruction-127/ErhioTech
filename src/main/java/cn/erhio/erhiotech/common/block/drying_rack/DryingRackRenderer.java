@@ -11,8 +11,13 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+/**
+ * 将晾晒架的槽位物品平铺在对应层的台面上
+ */
 public class DryingRackRenderer implements BlockEntityRenderer<DryingRackBlockEntity> {
-	// 每层四格在台面上的偏移
+	/**
+	 * 每层四格在台面上的偏移
+	 */
 	private static final float[][] OFFSETS = {
 			{-0.2F, -0.2F},
 			{0.2F, -0.2F},
@@ -20,10 +25,24 @@ public class DryingRackRenderer implements BlockEntityRenderer<DryingRackBlockEn
 			{0.2F, 0.2F}
 	};
 
+	/**
+	 * 创建晾晒架的方块实体渲染器
+	 *
+	 * @param context 方块实体渲染器的创建上下文
+	 */
 	public DryingRackRenderer(BlockEntityRendererProvider.Context context) {
 	}
 
-	// 按层数与格位摆放内部物品
+	/**
+	 * 按层高和槽位偏移绘制物品, 跳过空槽
+	 *
+	 * @param entity        要渲染的晾晒架方块实体
+	 * @param partialTick   当前帧的刻内插值
+	 * @param pose          渲染变换栈
+	 * @param source        渲染缓冲区来源
+	 * @param packedLight   打包后的光照值
+	 * @param packedOverlay 打包后的覆盖纹理值
+	 */
 	@Override
 	public void render(DryingRackBlockEntity entity, float partialTick, PoseStack pose, MultiBufferSource source, int packedLight, int packedOverlay) {
 		Level level = entity.getLevel();

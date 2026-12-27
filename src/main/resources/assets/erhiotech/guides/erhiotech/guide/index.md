@@ -1,4 +1,4 @@
----
+﻿---
 navigation:
     title: "ErhioTech Guide"
     icon: erhiotech:guide_book
@@ -13,4 +13,4 @@ This guide is organized by item and block. Select an entry from the navigation t
 
 ## Basic progression
 
-Collect plant fiber and flint first, then make grass rope, flint tools and a crafting table. Stone tools require knapping their heads before assembly at the crafting table.
+Collect plant fiber and flint first, then make grass rope, flint tools and a crafting table. Stone tools require knapping their heads before assembly at the crafting table. Drying racks react to weather, and prolonged moisture can mold unfinished items.

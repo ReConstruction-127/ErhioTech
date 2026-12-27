@@ -34,6 +34,10 @@ public class DryingRackProvider implements IBlockComponentProvider {
 			return;
 		}
 		tooltip.remove(JadeIds.UNIVERSAL_ITEM_STORAGE);
+		if (rack.isWet(accessor.getLevel(), accessor.getPosition(), accessor.getBlockState())) {
+			int remaining = Math.max(0, rack.moldTicks(accessor.getBlockState()) - rack.wetTicks());
+			tooltip.add(Component.translatable(EtTranKeys.TOOLTIP_DRYING_MOLDING, seconds(remaining)));
+		}
 		int layers = rack.slotCount() / DryingRackBlockEntity.LAYER_SLOTS;
 
 		for (int layer = 0; layer < layers; layer++) {

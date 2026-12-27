@@ -5,6 +5,8 @@ import cn.erhio.erhiotech.api.client.model.ItemModelGen;
 import cn.erhio.erhiotech.api.item.BasicItem;
 import cn.erhio.erhiotech.common.item.GuideBookItem;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
+import cn.erhio.erhiotech.common.register.item.EtPieceItems;
+import cn.erhio.erhiotech.common.register.item.EtPotteryItems;
 import cn.erhio.erhiotech.common.register.item.EtToolHeads;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -113,10 +115,12 @@ public class EtItems {
 	}
 
 	/**
-	 * 初始化食物, 工具头和成品工具的注册
+	 * 初始化食物, 石材碎块, 陶坯, 工具头和成品工具的注册
 	 */
 	public static void init() {
 		EtFoods.init();
+		EtPieceItems.init();
+		EtPotteryItems.init();
 		EtToolHeads.init();
 		EtTools.init();
 	}

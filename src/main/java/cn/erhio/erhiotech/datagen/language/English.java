@@ -99,9 +99,9 @@ public class English {
 	 */
 	private static void addTooltip(EnglishLangProvider provider) {
 		provider.add(EtTranKeys.TOOLTIP_BURN_REMAINING, "Burn time remaining: %s");
-		provider.add(EtTranKeys.TOOLTIP_DRYING_MOLDING, "Molding in: %s");
 		provider.add(EtTranKeys.TOOLTIP_BURN_AVAILABLE, "Available burn time: %s");
 		provider.add(EtTranKeys.TOOLTIP_DRYING_SECONDS, "%s s");
+		provider.add(EtTranKeys.TOOLTIP_DRYING_MOLDING, "Molds in: %s");
 	}
 
 	/**

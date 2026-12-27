@@ -109,7 +109,7 @@ public class Chinese {
 	}
 
 	private static void addFluid(ChineseLangProvider provider) {
-		provider.addFluid(EtFluids.CREOSOTE, "杂酚油");
+		provider.addFluid(EtFluids.CREOSOTE, "杂酚油", "杂酚油桶");
 	}
 
 	/**

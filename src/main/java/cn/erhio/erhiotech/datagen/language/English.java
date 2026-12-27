@@ -4,6 +4,7 @@ import cn.erhio.erhiotech.api.EtTranKeys;
 import cn.erhio.erhiotech.api.client.lang.EnglishLangProvider;
 import cn.erhio.erhiotech.api.register.builder.item.ToolType;
 import cn.erhio.erhiotech.common.register.EtCreativeTabs;
+import cn.erhio.erhiotech.common.register.EtFluids;
 import cn.erhio.erhiotech.common.register.multiblock.EtMultiblocks;
 import cn.erhio.erhiotech.common.register.multiblock.EtPorts;
 import cn.erhio.erhiotech.tags.EtBlockTags;
@@ -19,6 +20,7 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	public static void addTranslations(EnglishLangProvider provider) {
+		addFluid(provider);
 		addMultiblock(provider);
 		addMachine(provider);
 		addCreativeTab(provider);
@@ -27,6 +29,15 @@ public class English {
 		addTooltip(provider);
 		addMessage(provider);
 		addKnapping(provider);
+	}
+
+	/**
+	 * 添加流体与流体桶名称
+	 *
+	 * @param provider 英文语言文件生成器
+	 */
+	private static void addFluid(EnglishLangProvider provider) {
+		provider.addFluid(EtFluids.CREOSOTE, "Creosote", "Creosote Bucket");
 	}
 
 	/**

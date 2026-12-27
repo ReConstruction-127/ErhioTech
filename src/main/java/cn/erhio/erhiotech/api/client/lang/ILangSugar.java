@@ -1,12 +1,15 @@
 package cn.erhio.erhiotech.api.client.lang;
 
 import cn.erhio.erhiotech.api.register.builder.multiblock.MultiblockEntry;
+import com.tterrag.registrate.util.entry.FluidEntry;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.registries.DeferredHolder;
+
+import java.util.Optional;
 
 public interface ILangSugar {
 	void add(String key, String value);
@@ -33,6 +36,15 @@ public interface ILangSugar {
 
 	default void addFluid(NonNullSupplier<? extends Fluid> fluid, String name) {
 		addFluid(fluid.get(), name);
+	}
+
+	default void addFluid(FluidEntry<?> fluid, String fluidName, String bucketName) {
+		addFluid(fluid.get(), fluidName);
+		Optional<Item> bucket = fluid.getBucket();
+
+		bucket.ifPresent((item) -> {
+			addItem(item, bucketName);
+		});
 	}
 
 	default void addCreativeTab(CreativeModeTab tab, String name) {

@@ -35,12 +35,10 @@ public class EtFluids {
 				})
 				.source(BaseFlowingFluid.Source::new)
 				.bucket()
-				.lang("Creosote Bucket")
 				.model(ItemModelGen.fluidBucket())
 				.tab(EtCreativeTabs.MAIN.getKey())
 				.build()
 				.tag(EtFluidTags.CREOSOTE)
-				.lang("Creosote")
 				.register();
 	}
 

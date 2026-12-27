@@ -15,6 +15,7 @@ import cn.erhio.erhiotech.common.register.block.OreBlocks;
 import cn.erhio.erhiotech.common.register.block.SurfaceBlocks;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
 import cn.erhio.erhiotech.common.register.item.EtPieceItems;
+import cn.erhio.erhiotech.common.register.item.EtPotteryItems;
 import cn.erhio.erhiotech.common.register.item.EtToolHeads;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import cn.erhio.erhiotech.common.register.multiblock.EtMultiblocks;
@@ -35,6 +36,7 @@ public class Chinese {
 	 */
 	public static void addTranslations(ChineseLangProvider provider) {
 		addItem(provider);
+		addPottery(provider);
 		addBlock(provider);
 		addFluid(provider);
 		addMultiblock(provider);
@@ -53,67 +55,84 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addItem(ChineseLangProvider provider) {
-		addFood(provider);
-		addPiece(provider);
-		addToolHead(provider);
-		addTool(provider);
-
 		provider.addItem(EtItems.PLANT_FIBER, "植物纤维");
 		provider.addItem(EtItems.GRASS_ROPE, "草绳");
 		provider.addItem(EtItems.COKE_COAL, "焦煤");
 		provider.addItem(EtItems.FLINT_FLAKE, "燧石石片");
 		provider.addItem(EtItems.FLINT_CHIPS, "燧石碎屑");
-		provider.addItem(EtItems.GUIDE_BOOK, "指南书");
-		provider.addItem(EtItems.CLAY_BRICK, "黏土砖");
-		provider.addItem(EtItems.COKE_OVEN_BRICK, "焦炉砖");
-	}
-
-	private static void addFood(ChineseLangProvider provider) {
-		provider.addItem(EtFoods.MUTTON_SLICE, "生羊肉片");
-		provider.addItem(EtFoods.COOKED_MUTTON_SLICE, "烤羊肉片");
-		provider.addItem(EtFoods.BEEF_SLICE, "生牛肉片");
-		provider.addItem(EtFoods.COOKED_BEEF_SLICE, "烤牛肉片");
-		provider.addItem(EtFoods.PORKCHOP_SLICE, "生猪肉片");
-		provider.addItem(EtFoods.COOKED_PORKCHOP_SLICE, "烤猪肉片");
-		provider.addItem(EtFoods.CHICKEN_SLICE, "生鸡肉片");
-		provider.addItem(EtFoods.COOKED_CHICKEN_SLICE, "烤鸡肉片");
-		provider.addItem(EtFoods.RABBIT_SLICE, "生兔肉片");
-		provider.addItem(EtFoods.COOKED_RABBIT_SLICE, "烤兔肉片");
-		provider.addItem(EtFoods.MONSOON_DELIGHT, "回南天特产");
-	}
-
-	private static void addPiece(ChineseLangProvider provider) {
 		provider.addItem(EtPieceItems.COBBLESTONE_PIECE, "圆石碎块");
 		provider.addItem(EtPieceItems.ANDESITE_PIECE, "安山岩碎块");
 		provider.addItem(EtPieceItems.BASALT_PIECE, "玄武岩碎块");
 		provider.addItem(EtPieceItems.DIORITE_PIECE, "闪长岩碎块");
 		provider.addItem(EtPieceItems.GRANITE_PIECE, "花岗岩碎块");
 		provider.addItem(EtPieceItems.DEEPSLATE_PIECE, "深板岩碎块");
-	}
-
-	private static void addToolHead(ChineseLangProvider provider) {
-		provider.addItem(EtToolHeads.STONE_HAMMER_HEAD, "石锤头");
 		provider.addItem(EtToolHeads.STONE_AXE_HEAD, "石斧头");
+		provider.addItem(EtToolHeads.STONE_HAMMER_HEAD, "石锤头");
+		provider.addItem(EtToolHeads.STONE_HOE_HEAD, "石锄头");
 		provider.addItem(EtToolHeads.STONE_PICKAXE_HEAD, "石镐头");
 		provider.addItem(EtToolHeads.STONE_SHOVEL_HEAD, "石铲头");
-		provider.addItem(EtToolHeads.STONE_HOE_HEAD, "石锄头");
 		provider.addItem(EtToolHeads.STONE_SWORD_HEAD, "石剑刃");
-	}
-
-	private static void addTool(ChineseLangProvider provider) {
-		provider.addItem(EtTools.FIRE_DRILL, "钻木取火器");
-
 		provider.addItem(EtTools.FLINT_KNIFE, "燧石小刀");
 		provider.addItem(EtTools.FLINT_AXE, "燧石斧");
 		provider.addItem(EtTools.FLINT_PICKAXE, "燧石镐");
 		provider.addItem(EtTools.FLINT_SHOVEL, "燧石铲");
-
-		provider.addItem(EtTools.STONE_HAMMER, "石锤");
+		provider.addItem(EtTools.FIRE_DRILL, "钻木取火器");
 		provider.addItem(EtTools.STONE_AXE, "石斧");
+		provider.addItem(EtTools.STONE_HAMMER, "石锤");
+		provider.addItem(EtTools.STONE_HOE, "石锄");
 		provider.addItem(EtTools.STONE_PICKAXE, "石镐");
 		provider.addItem(EtTools.STONE_SHOVEL, "石铲");
-		provider.addItem(EtTools.STONE_HOE, "石锄");
 		provider.addItem(EtTools.STONE_SWORD, "石剑");
+		provider.addItem(EtFoods.BEEF_SLICE, "生牛肉片");
+		provider.addItem(EtFoods.COOKED_BEEF_SLICE, "烤牛肉片");
+		provider.addItem(EtFoods.CHICKEN_SLICE, "生鸡肉片");
+		provider.addItem(EtFoods.COOKED_CHICKEN_SLICE, "烤鸡肉片");
+		provider.addItem(EtFoods.MUTTON_SLICE, "生羊肉片");
+		provider.addItem(EtFoods.COOKED_MUTTON_SLICE, "烤羊肉片");
+		provider.addItem(EtFoods.PORKCHOP_SLICE, "生猪肉片");
+		provider.addItem(EtFoods.COOKED_PORKCHOP_SLICE, "烤猪肉片");
+		provider.addItem(EtFoods.RABBIT_SLICE, "生兔肉片");
+		provider.addItem(EtFoods.COOKED_RABBIT_SLICE, "烤兔肉片");
+		provider.addItem(EtFoods.MONSOON_DELIGHT, "回南天特产");
+		provider.addItem(EtItems.GUIDE_BOOK, "指南书");
+		provider.addItem(EtItems.CLAY_BRICK, "黏土砖");
+		provider.addItem(EtItems.COKE_OVEN_BRICK, "焦炉砖");
+	}
+
+	/**
+	 * 添加湿坯、干坯和烧陶材料名称
+	 *
+	 * @param provider 中文语言文件生成器
+	 */
+	private static void addPottery(ChineseLangProvider provider) {
+		provider.addItem(EtPotteryItems.WET_POT, "湿陶罐坯");
+		provider.addItem(EtPotteryItems.DRY_POT, "干陶罐坯");
+		provider.addItem(EtPotteryItems.WET_CRUCIBLE, "湿陶坩埚坯");
+		provider.addItem(EtPotteryItems.DRY_CRUCIBLE, "干陶坩埚坯");
+		provider.addItem(EtPotteryItems.WET_TUYERE, "湿陶鼓风管坯");
+		provider.addItem(EtPotteryItems.DRY_TUYERE, "干陶鼓风管坯");
+		provider.addItem(EtPotteryItems.WET_MOLD_BLANK, "湿陶制通用模坯");
+		provider.addItem(EtPotteryItems.DRY_MOLD_BLANK, "干陶制通用模坯");
+		provider.addItem(EtPotteryItems.WET_INGOT_MOLD, "湿陶制锭模坯");
+		provider.addItem(EtPotteryItems.DRY_INGOT_MOLD, "干陶制锭模坯");
+		provider.addItem(EtPotteryItems.WET_PICKAXE_MOLD, "湿陶制镐头模坯");
+		provider.addItem(EtPotteryItems.DRY_PICKAXE_MOLD, "干陶制镐头模坯");
+		provider.addItem(EtPotteryItems.WET_AXE_MOLD, "湿陶制斧头模坯");
+		provider.addItem(EtPotteryItems.DRY_AXE_MOLD, "干陶制斧头模坯");
+		provider.addItem(EtPotteryItems.WET_HAMMER_MOLD, "湿陶制锤头模坯");
+		provider.addItem(EtPotteryItems.DRY_HAMMER_MOLD, "干陶制锤头模坯");
+		provider.addItem(EtPotteryItems.WET_SHOVEL_MOLD, "湿陶制铲头模坯");
+		provider.addItem(EtPotteryItems.DRY_SHOVEL_MOLD, "干陶制铲头模坯");
+		provider.addItem(EtPotteryItems.WET_HOE_MOLD, "湿陶制锄头模坯");
+		provider.addItem(EtPotteryItems.DRY_HOE_MOLD, "干陶制锄头模坯");
+		provider.addItem(EtPotteryItems.WET_SWORD_MOLD, "湿陶制剑刃模坯");
+		provider.addItem(EtPotteryItems.DRY_SWORD_MOLD, "干陶制剑刃模坯");
+		provider.addItem(EtPotteryItems.WET_SAW_MOLD, "湿陶制锯片模坯");
+		provider.addItem(EtPotteryItems.DRY_SAW_MOLD, "干陶制锯片模坯");
+		provider.addItem(EtPotteryItems.WET_FIREBRICK, "湿耐火泥砖坯");
+		provider.addItem(EtPotteryItems.DRY_FIREBRICK, "干耐火泥砖坯");
+		provider.addItem(EtPotteryItems.FIRE_CLAY_BALL, "耐火黏土球");
+		provider.addItem(EtPotteryItems.STRAW_BUNDLE, "干草束");
 	}
 
 	/**

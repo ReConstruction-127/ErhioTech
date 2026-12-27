@@ -6,9 +6,14 @@ navigation:
     position: 1
 item_ids:
     - erhiotech:drying_rack
+    - erhiotech:straw_bundle
 ---
 
 # Drying Rack
+
+Place four sticks in the corners and three grass ropes across the middle row. One plant fiber dries into a bundle of straw in 15 seconds. Wet clay pieces dry in 60 seconds. Press tool heads into mold blanks before drying them.
+
+<RecipeFor id="erhiotech:drying_rack"></RecipeFor>
 
 Each drying rack layer has four slots, and two layers can be stacked. Every slot dries independently.
 

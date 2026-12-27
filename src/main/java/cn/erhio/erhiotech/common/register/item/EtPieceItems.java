@@ -81,7 +81,9 @@ public class EtPieceItems {
 				.register();
 	}
 
+	/**
+	 * 触发六种石材碎块的注册
+	 */
 	public static void init() {
-		EtPieceItems.init();
 	}
 }

@@ -1,20 +1,27 @@
 package cn.erhio.erhiotech.datagen.recipe.type.vanilla;
 
+import cn.erhio.erhiotech.common.recipe.imprinting.ImprintingRecipe;
 import cn.erhio.erhiotech.common.register.EtItems;
+import cn.erhio.erhiotech.common.register.block.FunctionalBlocks;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
 import cn.erhio.erhiotech.common.register.item.EtPieceItems;
+import cn.erhio.erhiotech.common.register.item.EtPotteryItems;
 import cn.erhio.erhiotech.common.register.item.EtToolHeads;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import cn.erhio.erhiotech.datagen.recipe.EtRecipeProvider;
 import cn.erhio.erhiotech.tags.EtItemTags;
+import com.tterrag.registrate.util.entry.ItemEntry;
+import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
@@ -43,6 +50,114 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	public static void addRecipes(RecipeOutput output) {
 		addShaped(output);
 		addShapeless(output);
+		addPottery(output);
+	}
+
+	/**
+	 * 生成黏土塑形、工具模、耐火材料和晾晒架配方
+	 *
+	 * @param output 配方输出
+	 */
+	private static void addPottery(RecipeOutput output) {
+		// 湿陶罐坯
+		shapeClay(output, EtPotteryItems.WET_POT, 1, "C C", "CCC");
+
+		// 湿陶炉坯
+		shapeClay(output, EtPotteryItems.WET_CRUCIBLE, 1, "C C", "C C", "CCC");
+
+		// 湿陶鼓风管坯
+		shapeClay(output, EtPotteryItems.WET_TUYERE, 2, "CCC", "   ", "CCC");
+
+		// 湿陶制通用模坯
+		shapeClay(output, EtPotteryItems.WET_MOLD_BLANK, 1, "CCC", "CCC");
+
+		// 湿陶制锭模坯
+		shapeClay(output, EtPotteryItems.WET_INGOT_MOLD, 1, "CCC", "C C", "CCC");
+
+		// 湿镐头模坯
+		imprint(output, EtToolHeads.STONE_PICKAXE_HEAD, EtPotteryItems.WET_PICKAXE_MOLD);
+
+		// 湿斧头模坯
+		imprint(output, EtToolHeads.STONE_AXE_HEAD, EtPotteryItems.WET_AXE_MOLD);
+
+		// 湿锤头模坯
+		imprint(output, EtToolHeads.STONE_HAMMER_HEAD, EtPotteryItems.WET_HAMMER_MOLD);
+
+		// 湿铲头模坯
+		imprint(output, EtToolHeads.STONE_SHOVEL_HEAD, EtPotteryItems.WET_SHOVEL_MOLD);
+
+		// 湿锄头模坯
+		imprint(output, EtToolHeads.STONE_HOE_HEAD, EtPotteryItems.WET_HOE_MOLD);
+
+		// 湿剑刃模坯
+		imprint(output, EtToolHeads.STONE_SWORD_HEAD, EtPotteryItems.WET_SWORD_MOLD);
+
+		// 湿陶制锯片模坯
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtPotteryItems.WET_SAW_MOLD)
+				.requires(EtPotteryItems.WET_MOLD_BLANK)
+				.requires(EtTools.FLINT_KNIFE)
+				.unlockedBy("blank", has(EtPotteryItems.WET_MOLD_BLANK))
+				.save(output, save(SHAPELESS + "pottery/wet_saw_mold"));
+
+		// 耐火黏土球
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtPotteryItems.FIRE_CLAY_BALL, 4)
+				.requires(Items.CLAY_BALL, 2)
+				.requires(Items.GRAVEL)
+				.requires(Items.SAND)
+				.unlockedBy("clay", has(Items.CLAY_BALL))
+				.save(output, save(SHAPELESS + "pottery/fire_clay_ball"));
+
+		// 湿耐火泥砖坯
+		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, EtPotteryItems.WET_FIREBRICK, 2)
+				.pattern("CC")
+				.pattern("CC")
+				.define('C', EtPotteryItems.FIRE_CLAY_BALL)
+				.unlockedBy("fire_clay", has(EtPotteryItems.FIRE_CLAY_BALL))
+				.save(output, save(SHAPED + "pottery/wet_firebrick"));
+
+		// 晾晒架
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, FunctionalBlocks.DRYING_RACK)
+				.pattern("S S")
+				.pattern("RRR")
+				.pattern("S S")
+				.define('S', Items.STICK)
+				.define('R', EtItems.GRASS_ROPE)
+				.unlockedBy("rope", has(EtItems.GRASS_ROPE))
+				.save(output, save(SHAPED + "pottery/drying_rack"));
+	}
+
+	/**
+	 * 按指定图案将黏土球塑成湿坯
+	 *
+	 * @param output  配方输出
+	 * @param result  湿坯条目
+	 * @param count   产出数量
+	 * @param pattern 每行图案，C 表示黏土球
+	 */
+	private static void shapeClay(RecipeOutput output, ItemEntry<?> result, int count, String... pattern) {
+		ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(RecipeCategory.MISC, result, count);
+		for (String row : pattern) {
+			builder.pattern(row);
+		}
+		builder.define('C', Items.CLAY_BALL)
+				.unlockedBy("clay", has(Items.CLAY_BALL))
+				.save(output, save(SHAPED + "pottery/" + result.getId().getPath()));
+	}
+
+	/**
+	 * 取得通用模坯后解锁对应的工具头压印配方
+	 *
+	 * @param output 配方输出
+	 * @param sample 返还的石质样件
+	 * @param result 压印后的湿模坯
+	 */
+	private static void imprint(RecipeOutput output, ItemLike sample, ItemEntry<?> result) {
+		ResourceLocation id = save(SHAPELESS + "pottery/" + result.getId().getPath());
+		ImprintingRecipe recipe = new ImprintingRecipe(Ingredient.of(sample), result.asStack());
+		output.accept(id, recipe, output.advancement()
+				.addCriterion("blank", has(EtPotteryItems.WET_MOLD_BLANK))
+				.rewards(AdvancementRewards.Builder.recipe(id))
+				.build(id.withPrefix("recipes/misc/")));
 	}
 
 	/**
@@ -73,12 +188,22 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	 * @param output 配方输出
 	 */
 	private static void addTools(RecipeOutput output) {
-		// 使用工具头, 草绳和木棍组装石制工具
+		// 石锤
 		tool(output, EtTools.STONE_HAMMER, EtToolHeads.STONE_HAMMER_HEAD, "hammer");
+
+		// 石斧
 		tool(output, EtTools.STONE_AXE, EtToolHeads.STONE_AXE_HEAD, "axe");
+
+		// 石镐
 		tool(output, EtTools.STONE_PICKAXE, EtToolHeads.STONE_PICKAXE_HEAD, "pickaxe");
+
+		// 石铲
 		tool(output, EtTools.STONE_SHOVEL, EtToolHeads.STONE_SHOVEL_HEAD, "shovel");
+
+		// 石锄
 		tool(output, EtTools.STONE_HOE, EtToolHeads.STONE_HOE_HEAD, "hoe");
+
+		// 石剑
 		tool(output, EtTools.STONE_SWORD, EtToolHeads.STONE_SWORD_HEAD, "sword");
 
 		// 燧石斧
@@ -158,7 +283,7 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	 * @param output 配方输出
 	 */
 	private static void addMaterial(RecipeOutput output) {
-		// 植物纤维 -> 草绳
+		// 草绳
 		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, EtItems.GRASS_ROPE)
 				.pattern("AA")
 				.pattern("A ")
@@ -201,7 +326,7 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	 * @param output 配方输出
 	 */
 	private static void addPieces(RecipeOutput output) {
-		// 圆石 -> 4 个圆石碎块
+		// 圆石 + 石锤 -> 4 个圆石碎块
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtPieceItems.COBBLESTONE_PIECE, 4)
 				.requires(Items.COBBLESTONE)
 				.requires(EtTools.STONE_HAMMER)
@@ -214,7 +339,7 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 				.unlockedBy("piece", has(EtPieceItems.COBBLESTONE_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/cobblestone_from_pieces"));
 
-		// 安山岩 -> 4 个安山岩碎块
+		// 安山岩 + 石锤 -> 4 个安山岩碎块
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtPieceItems.ANDESITE_PIECE, 4)
 				.requires(Items.ANDESITE)
 				.requires(EtTools.STONE_HAMMER)
@@ -227,7 +352,7 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 				.unlockedBy("piece", has(EtPieceItems.ANDESITE_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/andesite_from_pieces"));
 
-		// 玄武岩 -> 4 个玄武岩碎块
+		// 玄武岩 + 石锤 -> 4 个玄武岩碎块
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtPieceItems.BASALT_PIECE, 4)
 				.requires(Items.BASALT)
 				.requires(EtTools.STONE_HAMMER)
@@ -240,7 +365,7 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 				.unlockedBy("piece", has(EtPieceItems.BASALT_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/basalt_from_pieces"));
 
-		// 闪长岩 -> 4 个闪长岩碎块
+		// 闪长岩 + 石锤 -> 4 个闪长岩碎块
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtPieceItems.DIORITE_PIECE, 4)
 				.requires(Items.DIORITE)
 				.requires(EtTools.STONE_HAMMER)
@@ -253,7 +378,7 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 				.unlockedBy("piece", has(EtPieceItems.DIORITE_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/diorite_from_pieces"));
 
-		// 花岗岩 -> 4 个花岗岩碎块
+		// 花岗岩 + 石锤 -> 4 个花岗岩碎块
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtPieceItems.GRANITE_PIECE, 4)
 				.requires(Items.GRANITE)
 				.requires(EtTools.STONE_HAMMER)
@@ -266,7 +391,7 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 				.unlockedBy("piece", has(EtPieceItems.GRANITE_PIECE))
 				.save(output, save(SHAPELESS + "material/piece/granite_from_pieces"));
 
-		// 深板岩圆石 -> 4 个深板岩碎块
+		// 深板岩圆石 + 石锤 -> 4 个深板岩碎块
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EtPieceItems.DEEPSLATE_PIECE, 4)
 				.requires(Items.COBBLED_DEEPSLATE)
 				.requires(EtTools.STONE_HAMMER)

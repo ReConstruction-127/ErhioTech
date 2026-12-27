@@ -6,9 +6,14 @@ navigation:
     position: 1
 item_ids:
     - erhiotech:drying_rack
+    - erhiotech:straw_bundle
 ---
 
 # 晾晒架
+
+用 4 根木棍作支架，中间横铺 3 根草绳。1 个植物纤维晾晒 15 秒可得 1 个干草束。湿坯晾晒 60 秒变为干坯。通用模坯要先压印，再晾晒。
+
+<RecipeFor id="erhiotech:drying_rack"></RecipeFor>
 
 晾晒架每层有 4 个槽位，最多叠放两层。每个槽位独立进行晾晒。
 

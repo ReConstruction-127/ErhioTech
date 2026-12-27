@@ -1,7 +1,7 @@
 package cn.erhio.erhiotech.common.multiblock;
 
 import cn.erhio.erhiotech.ErhioTech;
-import cn.erhio.erhiotech.common.register.multiblock.EtMultiblocks;
+import cn.erhio.erhiotech.api.register.builder.multiblock.MultiblockEntry;
 import cn.howxu.mmcr.publicapi.event.RegisterMachineDefinitionsEvent;
 import cn.howxu.mmcr.publicapi.event.RegisterMachineStructuresEvent;
 import cn.howxu.mmcr.publicapi.registration.MachineDefinitionProvider;
@@ -20,7 +20,7 @@ public class EtMultiblockProvider implements MachineDefinitionProvider {
 	 */
 	@Override
 	public void register(RegisterMachineDefinitionsEvent event) {
-		EtMultiblocks.getAll().forEach((entry) -> {
+		MultiblockEntry.getAll().forEach((entry) -> {
 			event.registerMachine(entry.getId(), entry::configureMachine);
 		});
 	}
@@ -32,7 +32,7 @@ public class EtMultiblockProvider implements MachineDefinitionProvider {
 	 */
 	@SubscribeEvent
 	public static void registerStructures(RegisterMachineStructuresEvent event) {
-		EtMultiblocks.getAll().forEach((entry) -> {
+		MultiblockEntry.getAll().forEach((entry) -> {
 			if (entry.getStructure() == null) {
 				return;
 			}

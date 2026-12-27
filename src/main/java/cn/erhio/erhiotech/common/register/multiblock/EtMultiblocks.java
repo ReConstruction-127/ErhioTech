@@ -10,8 +10,6 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WallSide;
 
-import java.util.List;
-
 /**
  * 多方块机器定义和结构的注册入口
  */
@@ -74,15 +72,6 @@ public class EtMultiblocks {
 	 * 触发焦炉控制器, 机器定义和结构的注册
 	 */
 	public static void init() {
-	}
-
-	/**
-	 * 提供 MMCR 注册事件所需的多方块机器条目
-	 *
-	 * @return 模组的多方块机器条目列表
-	 */
-	public static List<MultiblockEntry> getAll() {
-		return MultiblockEntry.all();
 	}
 
 	/**

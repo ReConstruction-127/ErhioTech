@@ -1,8 +1,8 @@
 package cn.erhio.erhiotech.event;
 
 import cn.erhio.erhiotech.ErhioTech;
+import cn.erhio.erhiotech.api.register.builder.multiblock.MultiblockEntry;
 import cn.erhio.erhiotech.common.register.item.EtTools;
-import cn.erhio.erhiotech.common.register.multiblock.EtMultiblocks;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -36,7 +36,7 @@ public class ModifyCreativeTabs {
 	private static void onMultiblock(BuildCreativeModeTabContentsEvent event) {
 		ResourceKey<CreativeModeTab> key = event.getTabKey();
 
-		EtMultiblocks.getAll().forEach((entry) -> {
+		MultiblockEntry.getAll().forEach((entry) -> {
 			if (!key.equals(entry.getTab())) {
 				return;
 			}

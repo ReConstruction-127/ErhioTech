@@ -74,7 +74,7 @@ public class MultiblockEntry {
 	 *
 	 * @return 机器列表
 	 */
-	public static List<MultiblockEntry> all() {
+	public static List<MultiblockEntry> getAll() {
 		return List.copyOf(ENTRIES);
 	}
 

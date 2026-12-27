@@ -7,6 +7,7 @@ import cn.erhio.erhiotech.common.recipe.drying.DryingRecipe;
 import cn.erhio.erhiotech.common.register.item.EtFoods;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -20,6 +21,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.neoforge.common.Tags;
 
 /**
  * 保存各槽物品和晾晒进度的晾晒架方块实体
@@ -51,6 +53,16 @@ public class DryingRackBlockEntity extends BasicBlockEntity implements ITickable
 	private static final int WATER_MOLD_TICKS = 600;
 
 	/**
+	 * 常规环境下的晾晒速度倍率
+	 */
+	private static final double NORMAL_SPEED = 1.0;
+
+	/**
+	 * 下界与干燥群系的晾晒速度倍率
+	 */
+	private static final double HOT_SPEED = 3.5;
+
+	/**
 	 * 每格的物品
 	 */
 	private final NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
@@ -58,7 +70,7 @@ public class DryingRackBlockEntity extends BasicBlockEntity implements ITickable
 	/**
 	 * 每格的物品晾晒进度
 	 */
-	private final int[] progress = new int[SLOTS];
+	private final double[] progress = new double[SLOTS];
 
 	/**
 	 * 每格的物品晾晒时长
@@ -145,7 +157,7 @@ public class DryingRackBlockEntity extends BasicBlockEntity implements ITickable
 		if (items.get(slot).isEmpty()) {
 			return 0;
 		}
-		return Math.max(0, time[slot] - progress[slot]);
+		return (int) Math.ceil(Math.max(0.0, time[slot] - progress[slot]));
 	}
 
 	/**
@@ -330,7 +342,28 @@ public class DryingRackBlockEntity extends BasicBlockEntity implements ITickable
 			return true;
 		}
 		BlockPos above = pos.above();
-		return level.getBiome(above).value().getPrecipitationAt(above) == Biome.Precipitation.NONE;
+		return level.getBiome(above)
+				.value()
+				.getPrecipitationAt(above) == Biome.Precipitation.NONE;
+	}
+
+	/**
+	 * 计算当前环境的晾晒速度倍率
+	 *
+	 * @param level 世界
+	 * @param pos   晾晒架坐标
+	 * @return 下界或沙漠恶地群系时为 3.5, 其余为 1.0
+	 */
+	private static double dryingSpeed(Level level, BlockPos pos) {
+		Holder<Biome> biome = level.getBiome(pos);
+
+		if (level.dimension() == Level.NETHER) {
+			return HOT_SPEED;
+		}
+		if (biome.is(Tags.Biomes.IS_DESERT) || biome.is(Tags.Biomes.IS_BADLANDS)) {
+			return HOT_SPEED;
+		}
+		return NORMAL_SPEED;
 	}
 
 	/**
@@ -356,6 +389,7 @@ public class DryingRackBlockEntity extends BasicBlockEntity implements ITickable
 	@Override
 	public void serverTick(Level level, BlockPos pos, BlockState state, DryingRackBlockEntity entity) {
 		boolean drying = canDrying(level, pos, state);
+		double speed = dryingSpeed(level, pos);
 		boolean wetting = !drying && !state.getValue(DryingRackBlock.WATERLOGGED) && isExposed(level, pos);
 		boolean waterlogged = state.getValue(DryingRackBlock.WATERLOGGED);
 		boolean changed = false;
@@ -390,7 +424,7 @@ public class DryingRackBlockEntity extends BasicBlockEntity implements ITickable
 				}
 				continue;
 			}
-			progress[slot]++;
+			progress[slot] += speed;
 			changed = true;
 
 			if (progress[slot] < time[slot]) {
@@ -453,7 +487,7 @@ public class DryingRackBlockEntity extends BasicBlockEntity implements ITickable
 			CompoundTag data = new CompoundTag();
 			data.putInt("slot", slot);
 			data.put("item", items.get(slot).save(provider));
-			data.putInt("progress", progress[slot]);
+			data.putDouble("progress", progress[slot]);
 			data.putInt("time", time[slot]);
 			list.add(data);
 		}
@@ -488,7 +522,7 @@ public class DryingRackBlockEntity extends BasicBlockEntity implements ITickable
 				continue;
 			}
 			items.set(slot, ItemStack.parseOptional(provider, data.getCompound("item")));
-			progress[slot] = data.getInt("progress");
+			progress[slot] = data.getDouble("progress");
 			time[slot] = data.getInt("time");
 		}
 		wetTicks = tag.getInt("wet_ticks");

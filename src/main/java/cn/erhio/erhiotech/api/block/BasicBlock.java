@@ -136,7 +136,6 @@ public class BasicBlock extends Block implements IFluidInteractable {
 		return RenderShape.MODEL;
 	}
 
-
 	/**
 	 * 定义该控制器使用的方向类型
 	 *

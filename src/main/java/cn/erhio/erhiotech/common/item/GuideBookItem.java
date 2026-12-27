@@ -19,7 +19,7 @@ public class GuideBookItem extends BasicItem {
 	 * @param properties 物品属性
 	 */
 	public GuideBookItem(Properties properties) {
-		super(properties);
+		super(properties.stacksTo(1));
 	}
 
 	/**

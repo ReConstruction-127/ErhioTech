@@ -19,7 +19,9 @@ Surface stone resources can be picked up by hand. A flint pickaxe can also mine 
 
 Cobblestone, andesite, basalt, diorite, granite and deepslate pieces share the same stone-piece material group. They can be mixed for knapping.
 
-![Loose stone pieces on the ground](/images/pieces.png "Loose stone pieces on the ground")
+<Image src="/images/pieces.png" title="Loose stone pieces on the ground" scale="0.5"></Image>
+
+<BlockImage id="erhiotech:loose_stone" scale="3"></BlockImage>
 
 <ItemGrid>
     <ItemIcon id="erhiotech:cobblestone_piece"></ItemIcon>

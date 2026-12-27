@@ -4,8 +4,10 @@ import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.register.*;
 import cn.erhio.erhiotech.common.register.multiblock.EtMultiblocks;
 import cn.erhio.erhiotech.common.register.multiblock.EtPorts;
+import cn.erhio.erhiotech.compat.guideme.image.ImageTagCompiler;
 import cn.erhio.erhiotech.config.CommonConfigs;
 import guideme.Guide;
+import guideme.compiler.TagCompiler;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -27,7 +29,9 @@ public class ErhioTech {
 	}
 
 	private static void register(IEventBus bus) {
-		Guide.builder(EtApis.loadResource("guide")).build();
+		Guide.builder(EtApis.loadResource("guide"))
+				.extension(TagCompiler.EXTENSION_POINT, new ImageTagCompiler())
+				.build();
 		EtPorts.init();
 		EtMultiblocks.init();
 		EtBlocks.init();

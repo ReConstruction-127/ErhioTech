@@ -1,0 +1,386 @@
+package cn.erhio.erhiotech.common.block.pit_kiln;
+
+import cn.erhio.erhiotech.api.block.entity.BasicBlockEntity;
+import cn.erhio.erhiotech.api.block.entity.ITickableBlockEntity;
+import cn.erhio.erhiotech.common.recipe.pit_kiln.PitKilnBatchRecipe;
+import cn.erhio.erhiotech.common.recipe.pit_kiln.PitKilnRecipe;
+import cn.erhio.erhiotech.common.register.EtRecipeTypes;
+import cn.erhio.erhiotech.event.StoneAgeEvent;
+import lombok.Getter;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * 坯位, 铺底材料, 燃料和预定成品分区保存
+ */
+public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlockEntity<PitKilnBlockEntity> {
+	public static final int CAPACITY = 4;
+	public static final int BEDDING = CAPACITY;
+	public static final int FUEL = BEDDING + PitKilnBatchRecipe.MAX_FUEL;
+	private static final int RESULTS = FUEL + PitKilnBatchRecipe.MAX_FUEL;
+	private final NonNullList<ItemStack> items = NonNullList.withSize(RESULTS + CAPACITY, ItemStack.EMPTY);
+	@Getter
+	private int remaining;
+	@Getter
+	private boolean finished;
+	private ResourceLocation batchId;
+	private int duration;
+	private int peakTemperature;
+	private int beddingSize;
+	private int fuelSize;
+
+	/**
+	 * 将任意用量按装填比例分配至四片草层或四根柴的位置
+	 */
+	public ItemStack displayStack(int start, int index) {
+		int size = start == BEDDING ? beddingSize : fuelSize;
+		int offset = index * Math.max(1, size) / CAPACITY;
+		return items.get(start + offset);
+	}
+
+	/**
+	 * 初始化空窑
+	 */
+	public PitKilnBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		super(type, pos, state);
+	}
+
+	/**
+	 * 已装坯时只匹配同一方案, 重叠的配方按 ID 稳定选择
+	 */
+	@Nullable
+	public static PitKilnRecipe find(Level level, ItemStack stack, @Nullable ResourceLocation batchId) {
+		SingleRecipeInput input = new SingleRecipeInput(stack.copyWithCount(1));
+		RecipeHolder<PitKilnRecipe> selected = null;
+		for (RecipeHolder<PitKilnRecipe> holder : level.getRecipeManager().getAllRecipesFor(EtRecipeTypes.PIT_KILN.getRecipeType())) {
+			PitKilnRecipe recipe = holder.value();
+			if (batchId != null && !batchId.equals(recipe.getBatch())) {
+				continue;
+			}
+			if (recipe.matches(input, level) && PitKilnBatchRecipe.find(level, recipe.getBatch()) != null
+					&& (selected == null || holder.id().compareTo(selected.id()) < 0)) {
+				selected = holder;
+			}
+		}
+		return selected == null ? null : selected.value();
+	}
+
+	/**
+	 * 未点火时读取当前数据包的整窑规则
+	 */
+	@Nullable
+	public PitKilnBatchRecipe batch() {
+		if (level == null || batchId == null) {
+			return null;
+		}
+		return PitKilnBatchRecipe.find(level, batchId);
+	}
+
+	/**
+	 * 按本次点火时保存的峰值和总时长计算升温进度
+	 */
+	public int temperature() {
+		if (duration <= 0) {
+			return 0;
+		}
+		int heatTicks = Math.max(1, duration - 20);
+		return Math.round(peakTemperature * Math.min(1.0F, (float) (duration - remaining) / heatTicks));
+	}
+
+	/**
+	 * 读取渲染所需的实际物品
+	 */
+	public ItemStack stack(int slot) {
+		return items.get(slot);
+	}
+
+	/**
+	 * 各组槽位按顺序填充, 逆序撤回
+	 */
+	public int count(int start) {
+		int size = 0;
+		int limit = start == 0 ? CAPACITY : PitKilnBatchRecipe.MAX_FUEL;
+		while (size < limit && !items.get(start + size).isEmpty()) {
+			size++;
+		}
+		return size;
+	}
+
+	/**
+	 * 点火后锁住整窑, 烧完只能逐件领取
+	 */
+	public void use(Player player, InteractionHand hand) {
+		if (remaining > 0) {
+			return;
+		}
+		ItemStack held = player.getItemInHand(hand);
+		int clay = count(0);
+		int straw = count(BEDDING);
+		int logs = count(FUEL);
+		if (held.isEmpty()) {
+			if (finished || player.isShiftKeyDown()) {
+				int end = logs > 0 ? FUEL + logs : straw > 0 ? BEDDING + straw : clay;
+				if (end > 0) {
+					StoneAgeEvent.give(player, items.set(end - 1, ItemStack.EMPTY));
+				}
+				if (count(0) == 0) {
+					level.removeBlock(worldPosition, false);
+					return;
+				}
+				refresh();
+			}
+			return;
+		}
+		if (finished) {
+			return;
+		}
+		PitKilnBatchRecipe batch = batch();
+		int slot;
+		if (batch != null && batch.matches(new SingleRecipeInput(held), level)) {
+			if (ignite(batch)) {
+				held.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+				sound(SoundEvents.FLINTANDSTEEL_USE);
+				refresh();
+			}
+			return;
+		}
+		if (batch != null && logs == 0 && straw < batch.getBedding().count() && batch.getBedding().ingredient().test(held)) {
+			slot = BEDDING + straw;
+		} else if (batch != null && straw == batch.getBedding().count() && logs < batch.getFuel().count() && batch.getFuel().ingredient().test(held)) {
+			slot = FUEL + logs;
+		} else if (straw == 0 && logs == 0 && clay < CAPACITY) {
+			PitKilnRecipe recipe = find(level, held, batchId);
+			if (recipe == null) {
+				return;
+			}
+			batchId = recipe.getBatch();
+			slot = clay;
+		} else {
+			return;
+		}
+		if (batch != null) {
+			beddingSize = batch.getBedding().count();
+			fuelSize = batch.getFuel().count();
+		}
+		items.set(slot, held.copyWithCount(1));
+		held.consume(1, player);
+		sound(slot >= FUEL ? SoundEvents.WOOD_PLACE : slot >= BEDDING ? SoundEvents.GRASS_PLACE : SoundEvents.STONE_PLACE);
+		refresh();
+	}
+
+	/**
+	 * 重载可能改变材料标签或数量, 点火时再次逐件核对
+	 */
+	private boolean matchesFuel(int start, SizedIngredient material) {
+		if (count(start) != material.count()) {
+			return false;
+		}
+		for (int i = 0; i < material.count(); i++) {
+			if (!material.ingredient().test(items.get(start + i))) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * 解析全部坯位的产物, 点火与界面提示共用同一校验
+	 */
+	@Nullable
+	private NonNullList<ItemStack> resolve(PitKilnBatchRecipe batch) {
+		int clay = count(0);
+		if (clay == 0 || !matchesFuel(BEDDING, batch.getBedding()) || !matchesFuel(FUEL, batch.getFuel())) {
+			return null;
+		}
+		NonNullList<ItemStack> results = NonNullList.withSize(clay, ItemStack.EMPTY);
+		for (int i = 0; i < clay; i++) {
+			PitKilnRecipe recipe = find(level, items.get(i), batchId);
+			if (recipe == null) {
+				return null;
+			}
+			results.set(i, recipe.assemble(new SingleRecipeInput(items.get(i)), level.registryAccess()));
+		}
+		return results;
+	}
+
+	/**
+	 * 配方失效时不再提示可以点火
+	 */
+	public boolean canIgnite(PitKilnBatchRecipe batch) {
+		return resolve(batch) != null;
+	}
+
+	/**
+	 * 点火时一次锁定整窑参数和成品
+	 */
+	private boolean ignite(PitKilnBatchRecipe batch) {
+		NonNullList<ItemStack> results = resolve(batch);
+		if (results == null) {
+			return false;
+		}
+		for (int i = 0; i < results.size(); i++) {
+			items.set(RESULTS + i, results.get(i));
+		}
+		beddingSize = batch.getBedding().count();
+		fuelSize = batch.getFuel().count();
+		duration = batch.getDuration();
+		peakTemperature = batch.getPeakTemperature();
+		remaining = duration;
+		return true;
+	}
+
+	/**
+	 * 每秒同步一次倒计时, 到期后原位替换干坯并清空燃料
+	 */
+	@Override
+	public void serverTick(Level world, BlockPos pos, BlockState state, PitKilnBlockEntity entity) {
+		if (remaining <= 0) {
+			return;
+		}
+		remaining--;
+		if (remaining == 0) {
+			int clay = count(0);
+			for (int i = 0; i < clay; i++) {
+				items.set(i, items.get(RESULTS + i));
+			}
+			for (int i = BEDDING; i < items.size(); i++) {
+				items.set(i, ItemStack.EMPTY);
+			}
+			finished = true;
+			sound(SoundEvents.FIRE_EXTINGUISH);
+			refresh();
+		} else if (remaining % 20 == 0) {
+			markDirtyAndUpdate();
+		} else {
+			markDirty();
+		}
+	}
+
+	/**
+	 * 粒子只在客户端生成, 不放置会蔓延的火焰方块
+	 */
+	@Override
+	public void clientTick(Level world, BlockPos pos, BlockState state, PitKilnBlockEntity entity) {
+		if (!state.getValue(PitKilnBlock.LIT)) {
+			return;
+		}
+		double x = pos.getX() + 0.1 + world.random.nextDouble() * 0.8;
+		double z = pos.getZ() + 0.1 + world.random.nextDouble() * 0.8;
+		world.addParticle(ParticleTypes.FLAME, x, pos.getY() + 0.78, z, 0, 0.025, 0);
+		if (world.random.nextInt(4) == 0) {
+			world.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, pos.getY() + 0.9, z, 0, 0.07, 0);
+		}
+	}
+
+	/**
+	 * 点火后燃料只用于渲染, 拆除时不返还预定成品
+	 */
+	public void dropContents() {
+		int limit = remaining > 0 ? BEDDING : RESULTS;
+		for (int i = 0; i < limit; i++) {
+			if (!items.get(i).isEmpty()) {
+				Block.popResource(level, worldPosition, items.set(i, ItemStack.EMPTY));
+			}
+		}
+	}
+
+	/**
+	 * 更新轮廓, 光照和客户端库存
+	 */
+	private void refresh() {
+		int stage = count(FUEL) > 0 ? 2 : count(BEDDING) > 0 ? 1 : 0;
+		BlockState state = getBlockState().setValue(PitKilnBlock.STAGE, stage).setValue(PitKilnBlock.LIT, remaining > 0);
+		if (state != getBlockState()) {
+			level.setBlockAndUpdate(worldPosition, state);
+		}
+		markDirtyAndUpdate();
+	}
+
+	/**
+	 * 向附近玩家播放操作音效
+	 */
+	private void sound(SoundEvent event) {
+		level.playSound(null, worldPosition, event, SoundSource.BLOCKS, 0.8F, 1.0F);
+	}
+
+	/**
+	 * 区块读写使用传入的注册表, 此时实体可能尚未关联世界
+	 */
+	@Override
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+		super.saveAdditional(tag, provider);
+		ContainerHelper.saveAllItems(tag, items, provider);
+		if (batchId != null) {
+			tag.putString("batch", batchId.toString());
+		}
+		tag.putInt("bedding_size", beddingSize);
+		tag.putInt("fuel_size", fuelSize);
+		tag.putInt("duration", duration);
+		tag.putInt("peak_temperature", peakTemperature);
+		tag.putInt("remaining", remaining);
+		tag.putBoolean("finished", finished);
+	}
+
+	/**
+	 * 加载前清空旧槽位, 避免取走的物品继续显示
+	 */
+	@Override
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+		super.loadAdditional(tag, provider);
+		items.clear();
+		ContainerHelper.loadAllItems(tag, items, provider);
+		batchId = tag.contains("batch") ? ResourceLocation.tryParse(tag.getString("batch")) : null;
+		beddingSize = Math.clamp(tag.getInt("bedding_size"), 1, PitKilnBatchRecipe.MAX_FUEL);
+		fuelSize = Math.clamp(tag.getInt("fuel_size"), 1, PitKilnBatchRecipe.MAX_FUEL);
+		duration = tag.getInt("duration");
+		peakTemperature = tag.getInt("peak_temperature");
+		remaining = tag.getInt("remaining");
+		finished = tag.getBoolean("finished");
+	}
+
+	/**
+	 * 首次跟踪区块和后续更新共用存档格式
+	 */
+	@Override
+	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+		return saveWithoutMetadata(provider);
+	}
+
+	/**
+	 * 同步区块初始数据
+	 */
+	@Override
+	public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider provider) {
+		loadAdditional(tag, provider);
+	}
+
+	/**
+	 * 同步单次操作和烧制倒计时
+	 */
+	@Override
+	public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider provider) {
+		handleUpdateTag(packet.getTag(), provider);
+	}
+}

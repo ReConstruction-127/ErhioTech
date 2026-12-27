@@ -1,0 +1,48 @@
+package cn.erhio.erhiotech.compat.jade.provider;
+
+import cn.erhio.erhiotech.api.EtApis;
+import cn.erhio.erhiotech.api.EtTranKeys;
+import cn.erhio.erhiotech.common.block.pit_kiln.PitKilnBlockEntity;
+import cn.erhio.erhiotech.common.recipe.pit_kiln.PitKilnBatchRecipe;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import snownee.jade.api.BlockAccessor;
+import snownee.jade.api.IBlockComponentProvider;
+import snownee.jade.api.ITooltip;
+import snownee.jade.api.config.IPluginConfig;
+
+/** 显示坑窑装填数量, 点火条件和剩余时间 */
+public class PitKilnProvider implements IBlockComponentProvider {
+	/** 只读取服务端同步的坑窑状态 */
+	@Override
+	public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+		if (!(accessor.getBlockEntity() instanceof PitKilnBlockEntity kiln)) {
+			return;
+		}
+		if (kiln.isFinished()) {
+			tooltip.add(Component.translatable(EtTranKeys.langKey("pit_kiln", "finished"), kiln.count(0)));
+		} else if (kiln.getRemaining() > 0) {
+			long seconds = (kiln.getRemaining() + 19L) / 20;
+			tooltip.add(Component.literal(kiln.temperature() + " °C"));
+			tooltip.add(Component.translatable(EtTranKeys.TOOLTIP_BURN_REMAINING, String.format("%d:%02d", seconds / 60, seconds % 60)));
+		} else {
+			PitKilnBatchRecipe batch = kiln.batch();
+			if (batch == null) {
+				tooltip.add(Component.translatable(EtTranKeys.langKey("pit_kiln", "missing")));
+				return;
+			}
+			int logs = kiln.count(PitKilnBlockEntity.FUEL);
+			tooltip.add(Component.translatable(EtTranKeys.langKey("pit_kiln", "contents"), kiln.count(0), PitKilnBlockEntity.CAPACITY,
+					kiln.count(PitKilnBlockEntity.BEDDING), batch.getBedding().count(), logs, batch.getFuel().count()));
+			if (kiln.canIgnite(batch)) {
+				tooltip.add(Component.translatable(EtTranKeys.langKey("pit_kiln", "ready")));
+			}
+		}
+	}
+
+	/** 坑窑提示配置项 */
+	@Override
+	public ResourceLocation getUid() {
+		return EtApis.loadResource("pit_kiln");
+	}
+}

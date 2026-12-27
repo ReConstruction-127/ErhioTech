@@ -49,7 +49,8 @@ public class StoneAgeEvent {
 		BlockPos pos = event.getPos();
 		ItemStack stack = event.getItemStack();
 		BlockState state = level.getBlockState(pos);
-		if (state.getBlock() instanceof PitKilnBlock || (event.getFace() == Direction.UP && PitKilnBlock.canStart(level, pos, stack))) {
+		if (state.getBlock() instanceof PitKilnBlock
+				|| (player.isShiftKeyDown() && event.getFace() == Direction.UP && PitKilnBlock.canStart(level, pos, stack))) {
 			PitKilnBlock.interact(level, pos, player, event.getHand());
 		} else if (event.getHand() == InteractionHand.MAIN_HAND && player.isShiftKeyDown()
 				&& event.getFace() == Direction.UP && canKnap(state)

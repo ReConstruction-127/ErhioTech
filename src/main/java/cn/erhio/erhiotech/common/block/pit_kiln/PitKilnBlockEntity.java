@@ -32,6 +32,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * 坯位, 铺底材料, 燃料和预定成品分区保存
  */
@@ -74,7 +78,8 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	public static PitKilnRecipe find(Level level, ItemStack stack, @Nullable ResourceLocation batchId) {
 		SingleRecipeInput input = new SingleRecipeInput(stack.copyWithCount(1));
 		RecipeHolder<PitKilnRecipe> selected = null;
-		for (RecipeHolder<PitKilnRecipe> holder : level.getRecipeManager().getAllRecipesFor(EtRecipeTypes.PIT_KILN.getRecipeType())) {
+		for (RecipeHolder<PitKilnRecipe> holder : level.getRecipeManager()
+				.getAllRecipesFor(EtRecipeTypes.PIT_KILN.getRecipeType())) {
 			PitKilnRecipe recipe = holder.value();
 			if (batchId != null && !batchId.equals(recipe.getBatch())) {
 				continue;
@@ -129,6 +134,28 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	}
 
 	/**
+	 * 根据草束和原木数量选择对应的分阶段模型
+	 */
+	private int stage() {
+		int logs = Math.min(PitKilnBlock.LAYERS, getCount(FUEL));
+		if (logs > 0) {
+			return PitKilnBlock.LAYERS + logs;
+		}
+		return Math.min(PitKilnBlock.LAYERS, getCount(BEDDING));
+	}
+
+	/**
+	 * 区块加载后恢复方块状态与库存阶段一致
+	 */
+	@Override
+	protected void onLoaded() {
+		super.onLoaded();
+		if (isServer() && getBlockState().getValue(PitKilnBlock.STAGE) != stage()) {
+			refresh();
+		}
+	}
+
+	/**
 	 * 点火后锁住整窑, 烧完只能逐件领取
 	 */
 	public void use(Player player, InteractionHand hand) {
@@ -159,16 +186,21 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		PitKilnBatchRecipe batch = getBatch();
 		int slot;
 		if (batch != null && batch.matches(new SingleRecipeInput(held), level)) {
-			if (ignite(batch)) {
-				held.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+			int ignited = igniteNearby(held, batch);
+			if (ignited > 0) {
+				held.hurtAndBreak(ignited, player, LivingEntity.getSlotForHand(hand));
 				sound(SoundEvents.FLINTANDSTEEL_USE);
-				refresh();
 			}
 			return;
 		}
-		if (batch != null && logs == 0 && straw < batch.getBedding().count() && batch.getBedding().ingredient().test(held)) {
+		if (!player.isShiftKeyDown()) {
+			return;
+		}
+		if (batch != null && logs == 0 && straw < batch.getBedding().count()
+				&& batch.getBedding().ingredient().test(held)) {
 			slot = BEDDING + straw;
-		} else if (batch != null && straw == batch.getBedding().count() && logs < batch.getFuel().count() && batch.getFuel().ingredient().test(held)) {
+		} else if (batch != null && straw == batch.getBedding().count() && logs < batch.getFuel().count()
+				&& batch.getFuel().ingredient().test(held)) {
 			slot = FUEL + logs;
 		} else if (straw == 0 && logs == 0 && clay < CAPACITY) {
 			PitKilnRecipe recipe = find(level, held, batchId);
@@ -186,12 +218,53 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		}
 		items.set(slot, held.copyWithCount(1));
 		held.consume(1, player);
-		sound(slot >= FUEL ? SoundEvents.WOOD_PLACE : slot >= BEDDING ? SoundEvents.GRASS_PLACE : SoundEvents.STONE_PLACE);
+		sound(slot >= FUEL ? SoundEvents.WOOD_PLACE
+				: slot >= BEDDING ? SoundEvents.GRASS_PLACE : SoundEvents.STONE_PLACE);
 		refresh();
 	}
 
 	/**
-	 * 重载可能改变材料标签或数量, 点火时再次逐件核对
+	 * 点燃这个和附近的坑窑.
+	 */
+	private int igniteNearby(ItemStack igniter, PitKilnBatchRecipe batch) {
+		int limit = Math.max(0, igniter.getMaxDamage() - igniter.getDamageValue());
+		if (limit <= 0 || !ignite(batch)) {
+			return 0;
+		}
+		int ignited = 1;
+		ArrayDeque<BlockPos> pending = new ArrayDeque<>();
+		Set<BlockPos> checked = new HashSet<>();
+		pending.add(worldPosition);
+		while (!pending.isEmpty() && ignited < limit) {
+			BlockPos source = pending.removeFirst();
+			for (int x = -1; x <= 1 && ignited < limit; x++) {
+				for (int z = -1; z <= 1 && ignited < limit; z++) {
+					if (x == 0 && z == 0) {
+						continue;
+					}
+					BlockPos targetPos = source.offset(x, 0, z);
+					if (!checked.add(targetPos)
+							|| !(level.getBlockEntity(targetPos) instanceof PitKilnBlockEntity kiln)
+							|| kiln.remaining > 0 || kiln.finished) {
+						continue;
+					}
+					PitKilnBatchRecipe nearbyBatch = kiln.getBatch();
+					if (nearbyBatch != null && kiln.ignite(nearbyBatch)) {
+						kiln.refresh();
+						pending.addLast(targetPos);
+						ignited++;
+					}
+				}
+			}
+		}
+		if (ignited > 0) {
+			refresh();
+		}
+		return ignited;
+	}
+
+	/**
+	 * Revalidates fuel and material against the batch.
 	 */
 	private boolean matchesFuel(int start, SizedIngredient material) {
 		if (getCount(start) != material.count()) {
@@ -288,9 +361,9 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		}
 		double x = pos.getX() + 0.1 + world.random.nextDouble() * 0.8;
 		double z = pos.getZ() + 0.1 + world.random.nextDouble() * 0.8;
-		world.addParticle(ParticleTypes.FLAME, x, pos.getY() + 0.78, z, 0, 0.025, 0);
+		world.addParticle(ParticleTypes.FLAME, x, pos.getY() + 1.02, z, 0, 0.025, 0);
 		if (world.random.nextInt(4) == 0) {
-			world.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, pos.getY() + 0.9, z, 0, 0.07, 0);
+			world.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, pos.getY() + 1.05, z, 0, 0.07, 0);
 		}
 	}
 
@@ -310,8 +383,8 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 * 更新轮廓, 光照和客户端库存
 	 */
 	private void refresh() {
-		int stage = getCount(FUEL) > 0 ? 2 : getCount(BEDDING) > 0 ? 1 : 0;
-		BlockState state = getBlockState().setValue(PitKilnBlock.STAGE, stage).setValue(PitKilnBlock.LIT, remaining > 0);
+		BlockState state = getBlockState().setValue(PitKilnBlock.STAGE, stage()).setValue(PitKilnBlock.LIT,
+				remaining > 0);
 		if (state != getBlockState()) {
 			level.setBlockAndUpdate(worldPosition, state);
 		}
@@ -380,7 +453,8 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 * 同步单次操作和烧制倒计时
 	 */
 	@Override
-	public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider provider) {
+	public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet,
+							 HolderLookup.Provider provider) {
 		handleUpdateTag(packet.getTag(), provider);
 	}
 }

@@ -25,10 +25,7 @@ public class FunctionalBlocks {
 	static {
 		// 坑窑
 		PIT_KILN = EtApis.REGISTRATE.block("pit_kiln", PitKilnBlock::new)
-				.blockstate((context, provider) -> {
-					provider.simpleBlock(context.get(), provider.models().getBuilder("pit_kiln")
-							.texture("particle", provider.mcLoc("block/dirt")));
-				})
+				.blockstate(PitKilnBlock.genBlockState())
 				.loot((tables, block) -> {
 					// 拆窑只返还库存物品
 				})

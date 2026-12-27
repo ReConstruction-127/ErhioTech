@@ -8,6 +8,10 @@ import cn.erhio.erhiotech.common.recipe.imprinting.ImprintingRecipe;
 import cn.erhio.erhiotech.common.recipe.imprinting.ImprintingSerializer;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingSerializer;
+import cn.erhio.erhiotech.common.recipe.pit_kiln.PitKilnBatchRecipe;
+import cn.erhio.erhiotech.common.recipe.pit_kiln.PitKilnBatchSerializer;
+import cn.erhio.erhiotech.common.recipe.pit_kiln.PitKilnRecipe;
+import cn.erhio.erhiotech.common.recipe.pit_kiln.PitKilnSerializer;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -27,11 +31,23 @@ public class EtRecipeTypes {
 	public static final RecipeEntry<DryingRecipe> DRYING;
 
 	/**
-	 * 压印沿用原版合成类型，只注册序列化器
+	 * 压印沿用原版合成类型, 只注册序列化器
 	 */
 	public static final RegistryEntry<RecipeSerializer<?>, RecipeSerializer<ImprintingRecipe>> IMPRINTING;
 
+	/**
+	 * 坑窑的单件烧制配方
+	 */
+	public static final RecipeEntry<PitKilnRecipe> PIT_KILN;
+
+	/**
+	 * 整窑方案由单件配方按 ID 引用
+	 */
+	public static final RecipeEntry<PitKilnBatchRecipe> PIT_KILN_BATCH;
+
 	static {
+		PIT_KILN_BATCH = EtApis.REGISTRATE.recipe("pit_kiln_batch", PitKilnBatchSerializer::new).register();
+		PIT_KILN = EtApis.REGISTRATE.recipe("pit_kiln", PitKilnSerializer::new).register();
 		IMPRINTING = EtApis.REGISTRATE
 				.<RecipeSerializer<?>, RecipeSerializer<ImprintingRecipe>>generic("imprinting", Registries.RECIPE_SERIALIZER, ImprintingSerializer::new)
 				.register();
@@ -42,7 +58,7 @@ public class EtRecipeTypes {
 	}
 
 	/**
-	 * 触发石器打制, 压印与晾晒配方类型及序列化器的注册
+	 * 触发石器打制, 压印, 晾晒与坑窑配方类型及序列化器的注册
 	 */
 	public static void init() {
 	}

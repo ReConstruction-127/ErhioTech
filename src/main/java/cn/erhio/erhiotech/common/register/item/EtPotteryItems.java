@@ -7,7 +7,7 @@ import cn.erhio.erhiotech.common.register.EtCreativeTabs;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
 /**
- * 黏土塑形、晾晒和烧陶材料的注册入口
+ * 黏土塑形, 晾晒和烧陶材料的注册入口
  */
 public class EtPotteryItems {
 	/**
@@ -150,6 +150,66 @@ public class EtPotteryItems {
 	 */
 	public static final ItemEntry<BasicItem> STRAW_BUNDLE;
 
+	/**
+	 * 陶罐
+	 */
+	public static final ItemEntry<BasicItem> FIRED_POT;
+
+	/**
+	 * 陶坩埚
+	 */
+	public static final ItemEntry<BasicItem> FIRED_CRUCIBLE;
+
+	/**
+	 * 陶鼓风管
+	 */
+	public static final ItemEntry<BasicItem> FIRED_TUYERE;
+
+	/**
+	 * 陶制锭模
+	 */
+	public static final ItemEntry<BasicItem> FIRED_INGOT_MOLD;
+
+	/**
+	 * 陶制镐头模
+	 */
+	public static final ItemEntry<BasicItem> FIRED_PICKAXE_MOLD;
+
+	/**
+	 * 陶制斧头模
+	 */
+	public static final ItemEntry<BasicItem> FIRED_AXE_MOLD;
+
+	/**
+	 * 陶制锤头模
+	 */
+	public static final ItemEntry<BasicItem> FIRED_HAMMER_MOLD;
+
+	/**
+	 * 陶制铲头模
+	 */
+	public static final ItemEntry<BasicItem> FIRED_SHOVEL_MOLD;
+
+	/**
+	 * 陶制锄头模
+	 */
+	public static final ItemEntry<BasicItem> FIRED_HOE_MOLD;
+
+	/**
+	 * 陶制剑刃模
+	 */
+	public static final ItemEntry<BasicItem> FIRED_SWORD_MOLD;
+
+	/**
+	 * 陶制锯片模
+	 */
+	public static final ItemEntry<BasicItem> FIRED_SAW_MOLD;
+
+	/**
+	 * 耐火泥砖
+	 */
+	public static final ItemEntry<BasicItem> FIRED_FIREBRICK;
+
 	static {
 		WET_POT = register("wet_pot", "Wet Clay Pot");
 		DRY_POT = register("dry_pot", "Dry Clay Pot");
@@ -192,6 +252,19 @@ public class EtPotteryItems {
 
 		FIRE_CLAY_BALL = register("fire_clay_ball", "Fire Clay Ball");
 		STRAW_BUNDLE = register("straw_bundle", "Bundle of Straw");
+
+		FIRED_POT = fired("ceramic_pot", "Ceramic Pot", DRY_POT);
+		FIRED_CRUCIBLE = fired("ceramic_crucible", "Ceramic Crucible", DRY_CRUCIBLE);
+		FIRED_TUYERE = fired("ceramic_tuyere", "Ceramic Tuyere", DRY_TUYERE);
+		FIRED_INGOT_MOLD = fired("ceramic_ingot_mold", "Ceramic Ingot Mold", DRY_INGOT_MOLD);
+		FIRED_PICKAXE_MOLD = fired("ceramic_pickaxe_mold", "Ceramic Pickaxe Head Mold", DRY_PICKAXE_MOLD);
+		FIRED_AXE_MOLD = fired("ceramic_axe_mold", "Ceramic Axe Head Mold", DRY_AXE_MOLD);
+		FIRED_HAMMER_MOLD = fired("ceramic_hammer_mold", "Ceramic Hammer Head Mold", DRY_HAMMER_MOLD);
+		FIRED_SHOVEL_MOLD = fired("ceramic_shovel_mold", "Ceramic Shovel Head Mold", DRY_SHOVEL_MOLD);
+		FIRED_HOE_MOLD = fired("ceramic_hoe_mold", "Ceramic Hoe Head Mold", DRY_HOE_MOLD);
+		FIRED_SWORD_MOLD = fired("ceramic_sword_mold", "Ceramic Sword Blade Mold", DRY_SWORD_MOLD);
+		FIRED_SAW_MOLD = fired("ceramic_saw_mold", "Ceramic Saw Blade Mold", DRY_SAW_MOLD);
+		FIRED_FIREBRICK = fired("firebrick", "Firebrick", DRY_FIREBRICK);
 	}
 
 	/**
@@ -209,6 +282,27 @@ public class EtPotteryItems {
 				.register();
 	}
 
+	/**
+	 * 沿用干坯轮廓, 以赤陶色区分烧成品
+	 */
+	private static ItemEntry<BasicItem> fired(String path, String name, ItemEntry<BasicItem> dry) {
+		return EtApis.REGISTRATE.item(path, BasicItem::new)
+				.model(ItemModelGen.generated("item/pottery/" + dry.getId().getPath()))
+				.color(() -> {
+					return () -> {
+						return (stack, layer) -> {
+							return 0xFFFF9672;
+						};
+					};
+				})
+				.tab(EtCreativeTabs.MAIN.getKey())
+				.lang(name)
+				.register();
+	}
+
+	/**
+	 * 触发陶器物品注册
+	 */
 	public static void init() {
 	}
 }

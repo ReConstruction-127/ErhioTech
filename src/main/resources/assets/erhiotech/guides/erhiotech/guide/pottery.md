@@ -25,6 +25,8 @@ Mix two clay balls with one gravel and one sand for four fire clay balls. Arrang
 
 Each wet piece takes 60 seconds to dry on a drying rack.
 
+Fire the shaped dry pieces in a [pit kiln](pit_kiln.md).
+
 <Row>
     <RecipeFor id="erhiotech:wet_pot"></RecipeFor>
     <RecipeFor id="erhiotech:wet_crucible"></RecipeFor>

@@ -70,7 +70,7 @@ public class KnappingPayload implements CustomPacketPayload {
 	private final int session;
 
 	/**
-	 * 非负值为敲击格索引(行号 × 网格宽度 + 列号), 负值为操作码
+	 * 非负值为敲击格索引(行号 * 网格宽度 + 列号), 负值为操作码
 	 */
 	private final int action;
 

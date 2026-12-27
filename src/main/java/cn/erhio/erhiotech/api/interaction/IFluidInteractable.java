@@ -124,8 +124,8 @@ public interface IFluidInteractable {
 	 * 默认逻辑:
 	 * </p>
 	 * <ul>
-	 *     <li>{@link #useFluidInteraction()} 为 true → 允许</li>
-	 *     <li>玩家为创造模式 且 {@link #creativeUseFluidInteraction()} 为 true → 允许</li>
+	 *     <li>{@link #useFluidInteraction()} 为 true -> 允许</li>
+	 *     <li>玩家为创造模式 且 {@link #creativeUseFluidInteraction()} 为 true -> 允许</li>
 	 * </ul>
 	 *
 	 * @param player 玩家
@@ -195,7 +195,7 @@ public interface IFluidInteractable {
 	 *
 	 * <p>
 	 * 与 {@link #canUseFluidInteraction(Player)} 不同, 此方法提供了完整的上下文信息,
-	 * 实现类可以基于以下条件进行更精细的控制：
+	 * 实现类可以基于以下条件进行更精细的控制:
 	 * </p>
 	 * <ul>
 	 *     <li>玩家状态(如是否潜行, 是否持有特定物品)</li>

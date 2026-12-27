@@ -2,6 +2,7 @@ package cn.erhio.erhiotech.compat.jei.api;
 
 import cn.erhio.erhiotech.common.recipe.drying.DryingRecipe;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
+import cn.erhio.erhiotech.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.erhiotech.common.register.EtRecipeTypes;
 import lombok.experimental.UtilityClass;
 import mezz.jei.api.recipe.RecipeType;
@@ -15,10 +16,12 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 public class JeiRecipeType {
 	public final RecipeType<RecipeHolder<KnappingRecipe>> KNAPPING;
 	public final RecipeType<RecipeHolder<DryingRecipe>> DRYING;
+	public final RecipeType<RecipeHolder<PitKilnRecipe>> PIT_KILN;
 
 	static {
 		KNAPPING = addType(EtRecipeTypes.KNAPPING.getRecipeType());
 		DRYING = addType(EtRecipeTypes.DRYING.getRecipeType());
+		PIT_KILN = addType(EtRecipeTypes.PIT_KILN.getRecipeType());
 	}
 
 	/**

@@ -12,7 +12,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 
 /**
- * 仅在压印时返还样件，装配工具仍消耗工具头
+ * 仅在压印时返还样件, 装配工具仍消耗工具头
  */
 @Getter
 public class ImprintingRecipe extends ShapelessRecipe {
@@ -33,7 +33,7 @@ public class ImprintingRecipe extends ShapelessRecipe {
 	}
 
 	/**
-	 * 在样件原槽位返还一件，保留物品组件
+	 * 在样件原槽位返还一件, 保留物品组件
 	 *
 	 * @param input 实际合成网格
 	 * @return 与网格一一对应的剩余物品
@@ -52,7 +52,7 @@ public class ImprintingRecipe extends ShapelessRecipe {
 	}
 
 	/**
-	 * 获取压印序列化器，继续使用原版工作台配方类型
+	 * 获取压印序列化器, 继续使用原版工作台配方类型
 	 *
 	 * @return 压印配方的序列化器
 	 */

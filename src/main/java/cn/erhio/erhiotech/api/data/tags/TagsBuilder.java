@@ -68,7 +68,7 @@ import net.minecraft.world.level.material.Fluid;
  * }</pre>
  *
  * <p>
- * 调用流程语义为：
+ * 调用流程语义为:
  * </p>
  *
  * <ol>

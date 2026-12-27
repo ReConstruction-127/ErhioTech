@@ -246,7 +246,7 @@ public class KnappingScreen extends ModularUIScreen {
 	}
 
 	/**
-	 * 绘制石板底、木框和装饰铆钉
+	 * 绘制石板底, 木框和装饰铆钉
 	 *
 	 * @param graphics 界面绘制上下文
 	 * @param x        面板左上角横坐标

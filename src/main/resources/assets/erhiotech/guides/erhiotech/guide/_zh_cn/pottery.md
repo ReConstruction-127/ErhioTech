@@ -25,6 +25,8 @@ item_ids:
 
 每件湿坯都要在晾晒架上晾晒 60 秒。
 
+晾干后，将成形的干坯放进[坑窑](pit_kiln.md)烧制。
+
 <Row>
     <RecipeFor id="erhiotech:wet_pot"></RecipeFor>
     <RecipeFor id="erhiotech:wet_crucible"></RecipeFor>

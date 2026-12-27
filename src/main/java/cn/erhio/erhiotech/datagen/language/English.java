@@ -27,10 +27,11 @@ public class English {
 		addTooltip(provider);
 		addMessage(provider);
 		addKnapping(provider);
+		addPitKiln(provider);
 	}
 
 	/**
-	 * 添加多方块机器、控制器和端口名称
+	 * 添加多方块机器, 控制器和端口名称
 	 *
 	 * @param provider 英文语言文件生成器
 	 */
@@ -87,6 +88,7 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	private static void addJade(EnglishLangProvider provider) {
+		provider.add(EtTranKeys.JADE_PLUGIN + ".pit_kiln", "Pit Kiln");
 		provider.add(EtTranKeys.JADE_PLUGIN, "Erhio Tech");
 		provider.add(EtTranKeys.JADE_CAMPFIRE_TIME, "Campfire Burn Time");
 		provider.add(EtTranKeys.JADE_DRYING_RACK, "Drying Rack");
@@ -129,5 +131,14 @@ public class English {
 		provider.add(EtTranKeys.langKey("knapping", "crack"), "Cracked! Hit gold again and the blank breaks.");
 		provider.add(EtTranKeys.langKey("knapping", "broken"), "The blank broke. Strike only the gray cells.");
 		provider.add(EtTranKeys.langKey("knapping", "jei"), "Sneak + right-click rock top");
+	}
+
+	/** 添加坑窑状态与整窑用料提示 */
+	private static void addPitKiln(EnglishLangProvider provider) {
+		provider.add(EtTranKeys.langKey("pit_kiln", "contents"), "Pieces %s/%s  Bedding %s/%s  Fuel %s/%s");
+		provider.add(EtTranKeys.langKey("pit_kiln", "missing"), "Missing batch. Sneak and right-click empty-handed to unload.");
+		provider.add(EtTranKeys.langKey("pit_kiln", "ready"), "Ready to light");
+		provider.add(EtTranKeys.langKey("pit_kiln", "finished"), "%s fired. Right-click with an empty hand.");
+		provider.add(EtTranKeys.langKey("pit_kiln", "batch"), "1–%s · %s s · %s °C");
 	}
 }

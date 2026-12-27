@@ -3,9 +3,13 @@ package cn.erhio.erhiotech.compat.jei;
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.recipe.drying.DryingRecipe;
 import cn.erhio.erhiotech.common.recipe.knapping.KnappingRecipe;
+import cn.erhio.erhiotech.common.recipe.pit_kiln.PitKilnBatchRecipe;
+import cn.erhio.erhiotech.common.recipe.pit_kiln.PitKilnRecipe;
+import cn.erhio.erhiotech.common.register.EtRecipeTypes;
 import cn.erhio.erhiotech.common.register.block.FunctionalBlocks;
 import cn.erhio.erhiotech.compat.jei.api.JeiRecipeType;
 import cn.erhio.erhiotech.compat.jei.category.DryingCategory;
+import cn.erhio.erhiotech.compat.jei.category.PitKilnCategory;
 import cn.erhio.erhiotech.compat.jei.category.knapping.KnappingCategory;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -16,7 +20,12 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * JEI 兼容插件
@@ -34,7 +43,7 @@ public class EtJeiPlugin implements IModPlugin {
 	}
 
 	/**
-	 * 注册石器打制和晾晒的配方分类
+	 * 注册石器打制, 晾晒和坑窑的配方分类
 	 *
 	 * @param registration JEI 配方分类注册器
 	 */
@@ -45,10 +54,11 @@ public class EtJeiPlugin implements IModPlugin {
 
 		registration.addRecipeCategories(new KnappingCategory(helper));
 		registration.addRecipeCategories(new DryingCategory(helper));
+		registration.addRecipeCategories(new PitKilnCategory(helper));
 	}
 
 	/**
-	 * 从客户端当前世界读取打制和晾晒配方
+	 * 从客户端当前世界读取打制, 晾晒和坑窑配方
 	 *
 	 * @param registration JEI 配方注册器
 	 */
@@ -60,15 +70,31 @@ public class EtJeiPlugin implements IModPlugin {
 		}
 		registration.addRecipes(JeiRecipeType.KNAPPING, KnappingRecipe.all(level));
 		registration.addRecipes(JeiRecipeType.DRYING, DryingRecipe.all(level));
+		List<RecipeHolder<PitKilnRecipe>> recipes = new ArrayList<>();
+		for (RecipeHolder<PitKilnRecipe> recipe : level.getRecipeManager().getAllRecipesFor(EtRecipeTypes.PIT_KILN.getRecipeType())) {
+			if (PitKilnBatchRecipe.find(level, recipe.value().getBatch()) != null) {
+				recipes.add(recipe);
+			}
+		}
+		registration.addRecipes(JeiRecipeType.PIT_KILN, recipes);
 	}
 
 	/**
-	 * 将晾晒架登记为晾晒分类的配方查询入口
+	 * 登记晾晒架与各方案的坑窑点火工具
 	 *
 	 * @param registration JEI 配方催化剂注册器
 	 */
 	@Override
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		registration.addRecipeCatalyst(FunctionalBlocks.DRYING_RACK.asStack(), JeiRecipeType.DRYING);
+		Level level = Minecraft.getInstance().level;
+		if (level == null) {
+			return;
+		}
+		for (RecipeHolder<PitKilnBatchRecipe> holder : level.getRecipeManager().getAllRecipesFor(EtRecipeTypes.PIT_KILN_BATCH.getRecipeType())) {
+			for (ItemStack igniter : holder.value().getIgniter().getItems()) {
+				registration.addRecipeCatalyst(igniter, JeiRecipeType.PIT_KILN);
+			}
+		}
 	}
 }

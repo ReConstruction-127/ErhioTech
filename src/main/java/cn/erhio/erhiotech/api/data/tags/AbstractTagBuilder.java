@@ -45,10 +45,10 @@ import net.minecraft.tags.TagKey;
  * <h3>核心设计理念</h3>
  *
  * <ul>
- *     <li><b>路径优先</b> —— 先定义标签路径(name)</li>
- *     <li><b>命名空间终态</b> —— namespace 方法即最终结果</li>
- *     <li><b>无状态污染</b> —— 不存储 namespace, 不支持覆盖行为</li>
- *     <li><b>语义对齐</b> —— TagKey 本质即 namespace + path</li>
+ *     <li><b>路径优先</b> -- 先定义标签路径(name)</li>
+ *     <li><b>命名空间终态</b> -- namespace 方法即最终结果</li>
+ *     <li><b>无状态污染</b> -- 不存储 namespace, 不支持覆盖行为</li>
+ *     <li><b>语义对齐</b> -- TagKey 本质即 namespace + path</li>
  * </ul>
  *
  * <p>

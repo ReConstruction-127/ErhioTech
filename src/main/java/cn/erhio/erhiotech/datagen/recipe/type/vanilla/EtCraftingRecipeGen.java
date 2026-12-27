@@ -54,7 +54,7 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	}
 
 	/**
-	 * 生成黏土塑形、工具模、耐火材料和晾晒架配方
+	 * 生成黏土塑形, 工具模, 耐火材料和晾晒架配方
 	 *
 	 * @param output 配方输出
 	 */
@@ -132,7 +132,7 @@ public class EtCraftingRecipeGen extends EtRecipeProvider {
 	 * @param output  配方输出
 	 * @param result  湿坯条目
 	 * @param count   产出数量
-	 * @param pattern 每行图案，C 表示黏土球
+	 * @param pattern 每行图案, C 表示黏土球
 	 */
 	private static void shapeClay(RecipeOutput output, ItemEntry<?> result, int count, String... pattern) {
 		ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(RecipeCategory.MISC, result, count);

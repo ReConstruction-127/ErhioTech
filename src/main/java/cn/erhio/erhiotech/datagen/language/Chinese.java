@@ -47,6 +47,7 @@ public class Chinese {
 		addTooltip(provider);
 		addMessage(provider);
 		addKnapping(provider);
+		addPitKiln(provider);
 	}
 
 	/**
@@ -100,7 +101,7 @@ public class Chinese {
 	}
 
 	/**
-	 * 添加湿坯、干坯和烧陶材料名称
+	 * 添加陶坯, 烧成品和烧陶材料名称
 	 *
 	 * @param provider 中文语言文件生成器
 	 */
@@ -133,6 +134,18 @@ public class Chinese {
 		provider.addItem(EtPotteryItems.DRY_FIREBRICK, "干耐火泥砖坯");
 		provider.addItem(EtPotteryItems.FIRE_CLAY_BALL, "耐火黏土球");
 		provider.addItem(EtPotteryItems.STRAW_BUNDLE, "干草束");
+		provider.addItem(EtPotteryItems.FIRED_POT, "陶罐");
+		provider.addItem(EtPotteryItems.FIRED_CRUCIBLE, "陶坩埚");
+		provider.addItem(EtPotteryItems.FIRED_TUYERE, "陶鼓风管");
+		provider.addItem(EtPotteryItems.FIRED_INGOT_MOLD, "陶制锭模");
+		provider.addItem(EtPotteryItems.FIRED_PICKAXE_MOLD, "陶制镐头模");
+		provider.addItem(EtPotteryItems.FIRED_AXE_MOLD, "陶制斧头模");
+		provider.addItem(EtPotteryItems.FIRED_HAMMER_MOLD, "陶制锤头模");
+		provider.addItem(EtPotteryItems.FIRED_SHOVEL_MOLD, "陶制铲头模");
+		provider.addItem(EtPotteryItems.FIRED_HOE_MOLD, "陶制锄头模");
+		provider.addItem(EtPotteryItems.FIRED_SWORD_MOLD, "陶制剑刃模");
+		provider.addItem(EtPotteryItems.FIRED_SAW_MOLD, "陶制锯片模");
+		provider.addItem(EtPotteryItems.FIRED_FIREBRICK, "耐火砖");
 	}
 
 	/**
@@ -145,6 +158,7 @@ public class Chinese {
 		provider.addBlock(SurfaceBlocks.ROCK_FLINT, "地表燧石");
 		provider.addBlock(SurfaceBlocks.LOOSE_STONE, "地表石块");
 		provider.addBlock(FunctionalBlocks.DRYING_RACK, "晾晒架");
+		provider.addBlock(FunctionalBlocks.PIT_KILN, "坑窑");
 		addOre(provider, OreBlocks.TIN, "锡");
 		addArchitecture(provider, ArchitectureBlocks.COKE_OVEN_BRICKS, "焦炉砖");
 	}
@@ -221,7 +235,7 @@ public class Chinese {
 	}
 
 	/**
-	 * 添加多方块机器、控制器和端口名称
+	 * 添加多方块机器, 控制器和端口名称
 	 *
 	 * @param provider 中文语言文件生成器
 	 */
@@ -269,6 +283,7 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addJade(ChineseLangProvider provider) {
+		provider.add(EtTranKeys.JADE_PLUGIN + ".pit_kiln", "坑窑");
 		provider.add(EtTranKeys.JADE_PLUGIN, "洱海科技");
 		provider.add(EtTranKeys.JADE_CAMPFIRE_TIME, "营火燃烧时间");
 		provider.add(EtTranKeys.JADE_DRYING_RACK, "晾晒架");
@@ -311,5 +326,16 @@ public class Chinese {
 		provider.add(EtTranKeys.langKey("knapping", "crack"), "石坯已开裂！再敲到金色区域就会碎。");
 		provider.add(EtTranKeys.langKey("knapping", "broken"), "石坯已破碎。请只敲击灰色格子。");
 		provider.add(EtTranKeys.langKey("knapping", "jei"), "手持工具，潜行右击岩石顶面");
+	}
+
+	/**
+	 * 添加坑窑状态与整窑用料提示
+	 */
+	private static void addPitKiln(ChineseLangProvider provider) {
+		provider.add(EtTranKeys.langKey("pit_kiln", "contents"), "坯位 %s/%s  铺底 %s/%s  燃料 %s/%s");
+		provider.add(EtTranKeys.langKey("pit_kiln", "missing"), "方案失效，潜行空手右击取回材料");
+		provider.add(EtTranKeys.langKey("pit_kiln", "ready"), "已备好，可以点火");
+		provider.add(EtTranKeys.langKey("pit_kiln", "finished"), "已烧成 %s 件，空手右击领取");
+		provider.add(EtTranKeys.langKey("pit_kiln", "batch"), "每窑 1～%s 件 · %s 秒 · %s °C");
 	}
 }

@@ -32,6 +32,8 @@ Craft a wet blank with a stone pickaxe head, axe head, hammer head, shovel head,
 
 A flint knife cuts a saw blade mold at the cost of one durability point. Shape the mold before drying it for 60 seconds. A dry blank no longer takes an impression.
 
+Dry mold blanks cannot be fired. Fire the shaped dry pieces in a [pit kiln](pit_kiln.md).
+
 <Row>
     <RecipeFor id="erhiotech:wet_mold_blank"></RecipeFor>
     <RecipeFor id="erhiotech:wet_ingot_mold"></RecipeFor>

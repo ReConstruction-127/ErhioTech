@@ -9,7 +9,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
 /**
- * 压印配方只记录样件和产物，通用模坯由配方补入
+ * 压印配方只记录样件和产物, 通用模坯由配方补入
  */
 public class ImprintingSerializer implements RecipeSerializer<ImprintingRecipe> {
 	private static final MapCodec<ImprintingRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> {

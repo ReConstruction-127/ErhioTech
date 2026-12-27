@@ -1,6 +1,7 @@
 package cn.erhio.erhiotech.event;
 
 import cn.erhio.erhiotech.ErhioTech;
+import cn.erhio.erhiotech.common.block.pit_kiln.PitKilnBlock;
 import cn.erhio.erhiotech.common.gameplay.CampfireFuel;
 import cn.erhio.erhiotech.common.gameplay.KnappingSession;
 import cn.erhio.erhiotech.common.register.EtItems;
@@ -33,7 +34,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 @EventBusSubscriber(modid = ErhioTech.MODID)
 public class StoneAgeEvent {
 	/**
-	 * 处理燧石打制, 点火与营火续燃
+	 * 处理坑窑, 燧石打制, 点火与营火续燃
 	 *
 	 * @param event 玩家右键方块事件
 	 */
@@ -48,7 +49,9 @@ public class StoneAgeEvent {
 		BlockPos pos = event.getPos();
 		ItemStack stack = event.getItemStack();
 		BlockState state = level.getBlockState(pos);
-		if (event.getHand() == InteractionHand.MAIN_HAND && player.isShiftKeyDown()
+		if (state.getBlock() instanceof PitKilnBlock || (event.getFace() == Direction.UP && PitKilnBlock.canStart(level, pos, stack))) {
+			PitKilnBlock.interact(level, pos, player, event.getHand());
+		} else if (event.getHand() == InteractionHand.MAIN_HAND && player.isShiftKeyDown()
 				&& event.getFace() == Direction.UP && canKnap(state)
 				&& (EtItems.FLINT_FLAKE.isIn(stack) || EtTools.STONE_HAMMER.isIn(stack))) {
 			if (player instanceof ServerPlayer serverPlayer) {

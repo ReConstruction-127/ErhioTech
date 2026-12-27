@@ -3,6 +3,7 @@ package cn.erhio.erhiotech.datagen.recipe;
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.datagen.recipe.type.erhiotech.EtDryingRecipeGen;
 import cn.erhio.erhiotech.datagen.recipe.type.erhiotech.EtKnappingRecipeGen;
+import cn.erhio.erhiotech.datagen.recipe.type.erhiotech.EtPitKilnRecipeGen;
 import cn.erhio.erhiotech.datagen.recipe.type.vanilla.EtCookingRecipeGen;
 import cn.erhio.erhiotech.datagen.recipe.type.vanilla.EtCraftingRecipeGen;
 import net.minecraft.core.HolderLookup;
@@ -23,6 +24,8 @@ public class EtRecipeProvider extends RecipeProvider {
 	protected static final String COOKING = "cooking/campfire/";
 	protected static final String KNAPPING = "knapping/";
 	protected static final String DRYING = "drying/";
+	protected static final String PIT_KILN = "pit_kiln/";
+	protected static final String PIT_KILN_BATCH = "pit_kiln_batch/";
 
 	/**
 	 * 初始化配方生成器
@@ -55,5 +58,6 @@ public class EtRecipeProvider extends RecipeProvider {
 		EtCookingRecipeGen.addRecipes(output);
 		EtKnappingRecipeGen.addRecipes(output);
 		EtDryingRecipeGen.addRecipes(output);
+		EtPitKilnRecipeGen.addRecipes(output);
 	}
 }

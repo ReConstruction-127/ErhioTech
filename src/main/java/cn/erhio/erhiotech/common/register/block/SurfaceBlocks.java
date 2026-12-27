@@ -2,7 +2,7 @@ package cn.erhio.erhiotech.common.register.block;
 
 import cn.erhio.erhiotech.api.EtApis;
 import cn.erhio.erhiotech.common.block.SurfaceBlock;
-import cn.erhio.erhiotech.common.register.EtItems;
+import cn.erhio.erhiotech.common.register.item.EtPieceItems;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.world.item.Items;
@@ -44,7 +44,7 @@ public class SurfaceBlocks {
 				.register();
 
 		// 地表石块
-		LOOSE_STONE = surfaceResource("loose_stone", EtItems.COBBLESTONE_PIECE, SoundType.STONE)
+		LOOSE_STONE = surfaceResource("loose_stone", EtPieceItems.COBBLESTONE_PIECE, SoundType.STONE)
 				.blockstate(SurfaceBlock.genBlockState("loose_stone"))
 				.loot(SurfaceBlock.genLoot())
 				.lang("Loose Stone")

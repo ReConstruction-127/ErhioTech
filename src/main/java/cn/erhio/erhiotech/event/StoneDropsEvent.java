@@ -2,7 +2,7 @@ package cn.erhio.erhiotech.event;
 
 import cn.erhio.erhiotech.ErhioTech;
 import cn.erhio.erhiotech.api.item.BasicItem;
-import cn.erhio.erhiotech.common.register.EtItems;
+import cn.erhio.erhiotech.common.register.item.EtPieceItems;
 import cn.erhio.erhiotech.common.register.item.EtTools;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.server.level.ServerLevel;
@@ -38,12 +38,12 @@ public class StoneDropsEvent {
 	 * 可拆分的普通掉落物及其对应碎块
 	 */
 	private static final Map<Block, ItemEntry<BasicItem>> PIECES = Map.of(
-			Blocks.COBBLESTONE, EtItems.COBBLESTONE_PIECE,
-			Blocks.ANDESITE, EtItems.ANDESITE_PIECE,
-			Blocks.BASALT, EtItems.BASALT_PIECE,
-			Blocks.DIORITE, EtItems.DIORITE_PIECE,
-			Blocks.GRANITE, EtItems.GRANITE_PIECE,
-			Blocks.COBBLED_DEEPSLATE, EtItems.DEEPSLATE_PIECE
+			Blocks.COBBLESTONE, EtPieceItems.COBBLESTONE_PIECE,
+			Blocks.ANDESITE, EtPieceItems.ANDESITE_PIECE,
+			Blocks.BASALT, EtPieceItems.BASALT_PIECE,
+			Blocks.DIORITE, EtPieceItems.DIORITE_PIECE,
+			Blocks.GRANITE, EtPieceItems.GRANITE_PIECE,
+			Blocks.COBBLED_DEEPSLATE, EtPieceItems.DEEPSLATE_PIECE
 	);
 
 	/**

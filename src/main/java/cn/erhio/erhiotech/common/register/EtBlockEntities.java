@@ -11,12 +11,12 @@ import com.tterrag.registrate.util.entry.BlockEntityEntry;
  */
 public class EtBlockEntities {
 	/**
-	 * 与晾晒架方块绑定的方块实体注册项
+	 * 晾晒架
 	 */
 	public static final BlockEntityEntry<DryingRackBlockEntity> DRYING_RACK;
 
 	static {
-		// 飒晒架
+		// 晾晒架
 		DRYING_RACK = EtApis.REGISTRATE.blockEntity("drying_rack", DryingRackBlockEntity::new)
 				.renderer(() -> {
 					return DryingRackRenderer::new;

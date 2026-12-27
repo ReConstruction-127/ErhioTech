@@ -58,6 +58,6 @@ public class ImprintingRecipe extends ShapelessRecipe {
 	 */
 	@Override
 	public RecipeSerializer<?> getSerializer() {
-		return EtRecipeTypes.IMPRINTING.getSerializer();
+		return EtRecipeTypes.IMPRINTING.get();
 	}
 }

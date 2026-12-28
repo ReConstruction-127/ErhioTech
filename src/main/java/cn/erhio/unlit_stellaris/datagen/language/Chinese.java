@@ -179,6 +179,7 @@ public class Chinese {
 	 */
 	private static void addMultiblock(ChineseLangProvider provider) {
 		provider.addMultiblock(StMultiblocks.COKE_OVEN, "焦炉");
+		provider.addMultiblock(StMultiblocks.EARTH_KILN, "土窑");
 	}
 
 	/**
@@ -245,7 +246,8 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addMachine(ChineseLangProvider provider) {
-		provider.addBlock(StPorts.COKE_OVEN_BUS.getBlock(), "焦炉总线");
+		provider.addBlock(StPorts.COKE_OVEN_BUS.getBlock(), "焦炉仓");
+		provider.addBlock(StPorts.EARTH_KILN_BUS.getBlock(), "土窑仓");
 	}
 
 	/**

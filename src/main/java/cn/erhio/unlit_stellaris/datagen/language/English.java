@@ -38,7 +38,8 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	private static void addMachine(EnglishLangProvider provider) {
-		provider.addBlock(StPorts.COKE_OVEN_BUS.getBlock(), "Coke Oven Bus");
+		provider.addBlock(StPorts.COKE_OVEN_BUS.getBlock(), "Coke Oven Bin");
+		provider.addBlock(StPorts.EARTH_KILN_BUS.getBlock(), "Earth Kiln Bin");
 	}
 
 	/**

@@ -32,7 +32,7 @@ public class PitKilnCategory implements IRecipeCategory<RecipeHolder<PitKilnReci
 
 	/** 坑窑没有方块物品, 使用陶罐作图标 */
 	public PitKilnCategory(IGuiHelper helper) {
-		icon = helper.createDrawableItemStack(StPotteryItems.FIRED_POT.asStack());
+		icon = helper.createDrawableItemStack(StPotteryItems.CERAMIC_POT.asStack());
 	}
 
 	/** 坑窑配方分类 */

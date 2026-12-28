@@ -6,7 +6,6 @@ import cn.erhio.unlit_stellaris.api.item.BasicItem;
 import cn.erhio.unlit_stellaris.common.item.tool.CeramicPotItem;
 import cn.erhio.unlit_stellaris.common.register.StCreativeTabs;
 import com.tterrag.registrate.util.entry.ItemEntry;
-import net.minecraft.world.level.material.Fluids;
 
 /**
  * 黏土塑形, 晾晒和烧陶材料的注册入口
@@ -155,7 +154,7 @@ public class StPotteryItems {
 	/**
 	 * 陶罐
 	 */
-	public static final ItemEntry<CeramicPotItem> FIRED_POT;
+	public static final ItemEntry<CeramicPotItem> CERAMIC_POT;
 
 	/**
 	 * 陶坩埚
@@ -255,8 +254,8 @@ public class StPotteryItems {
 		FIRE_CLAY_BALL = register("fire_clay_ball", "Fire Clay Ball");
 		STRAW_BUNDLE = register("straw_bundle", "Bundle of Straw");
 
-		FIRED_POT = StApis.REGISTRATE.item("ceramic_pot", CeramicPotItem::new)
-				.model(ItemModelGen.fluidContainer(Fluids.WATER))
+		CERAMIC_POT = StApis.REGISTRATE.item("ceramic_pot", CeramicPotItem::new)
+				.model(ItemModelGen.generated("item/pottery/dry_pot"))
 				.tab(StCreativeTabs.MAIN.getKey())
 				.lang("Ceramic Pot")
 				.register();

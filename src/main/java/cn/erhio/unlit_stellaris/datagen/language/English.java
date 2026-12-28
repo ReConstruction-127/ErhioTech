@@ -106,6 +106,7 @@ public class English {
 		provider.add(StTranKeys.TOOLTIP_BURN_AVAILABLE, "Available burn time: %s");
 		provider.add(StTranKeys.TOOLTIP_DRYING_SECONDS, "%s s");
 		provider.add(StTranKeys.TOOLTIP_DRYING_MOLDING, "Molds in: %s");
+		provider.add(StTranKeys.TOOLTIP_MAX_TEMPERATURE, "Maximum Temperature Resistance: %s K");
 	}
 
 	/**

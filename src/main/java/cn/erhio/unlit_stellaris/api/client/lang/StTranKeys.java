@@ -25,6 +25,9 @@ public class StTranKeys {
 			MESSAGE_NEEDS_FUEL,
 			MESSAGE_TOO_HOT;
 
+	public static final String
+			TOOLTIP_MAX_TEMPERATURE;
+
 	static {
 		MAIN_TAB = setCreativeTabKey("main");
 		TOOLS_TAB = setCreativeTabKey("tools");
@@ -43,6 +46,8 @@ public class StTranKeys {
 
 		MESSAGE_NEEDS_FUEL = langKey("message", "needs_fuel");
 		MESSAGE_TOO_HOT = langKey("message", "too_hot");
+
+		TOOLTIP_MAX_TEMPERATURE = langKey("tooltip", "maxTemperature");
 	}
 
 	/**
@@ -55,6 +60,7 @@ public class StTranKeys {
 	public static String langKey(String type, String key) {
 		return String.format("%s.%s.%s", type, UnlitStellaris.MODID, key);
 	}
+
 	/**
 	 * 返回创造模式标签页的语言键
 	 *

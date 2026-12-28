@@ -48,7 +48,7 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 
 		charcoal(output);
 
-		fire(output, StPotteryItems.DRY_POT, StPotteryItems.FIRED_POT);
+		fire(output, StPotteryItems.DRY_POT, StPotteryItems.CERAMIC_POT);
 		fire(output, StPotteryItems.DRY_CRUCIBLE, StPotteryItems.FIRED_CRUCIBLE);
 		fire(output, StPotteryItems.DRY_TUYERE, StPotteryItems.FIRED_TUYERE);
 		fire(output, StPotteryItems.DRY_INGOT_MOLD, StPotteryItems.FIRED_INGOT_MOLD);

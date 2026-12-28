@@ -131,7 +131,7 @@ public class StFoods {
 							.effect(new MobEffectInstance(MobEffects.POISON, 200), 1.0F)
 							.build());
 				})
-				.tab(StCreativeTabs.MAIN.getKey())
+				.tab(StCreativeTabs.FOOD.getKey())
 				.lang("Monsoon Delight")
 				.register();
 	}
@@ -159,7 +159,7 @@ public class StFoods {
 				.properties((properties) -> {
 					return properties.food(slice);
 				})
-				.tab(StCreativeTabs.MAIN.getKey());
+				.tab(StCreativeTabs.FOOD.getKey());
 	}
 
 	/**

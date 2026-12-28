@@ -59,6 +59,7 @@ public class English {
 		provider.addCreativeTab(StCreativeTabs.MAIN, "To the Unlit Stellaris");
 		provider.addCreativeTab(StCreativeTabs.TOOLS, "To the Unlit Stellaris - Tools");
 		provider.addCreativeTab(StCreativeTabs.ARCHITECTURES, "To the Unlit Stellaris - Building Blocks");
+		provider.addCreativeTab(StCreativeTabs.FOOD, "To the Unlit Stellaris - Food");
 		provider.addCreativeTab(StCreativeTabs.FUNCTIONAL, "To the Unlit Stellaris - Functional Blocks");
 		provider.addCreativeTab(StCreativeTabs.MACHINES, "To the Unlit Stellaris - Machines");
 	}
@@ -139,7 +140,9 @@ public class English {
 		provider.add(StTranKeys.langKey("knapping", "jei"), "Sneak + right-click rock top");
 	}
 
-	/** 添加坑窑状态与整窑用料提示 */
+	/**
+	 * 添加坑窑状态与整窑用料提示
+	 */
 	private static void addPitKiln(EnglishLangProvider provider) {
 		provider.add(StTranKeys.langKey("pit_kiln", "contents"), "Pieces %s/%s  Bedding %s/%s  Fuel %s/%s");
 		provider.add(StTranKeys.langKey("pit_kiln", "missing"), "Missing batch. Sneak and right-click empty-handed to unload.");

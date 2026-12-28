@@ -10,6 +10,16 @@ group = mod_group_id
 
 repositories {
 	mavenLocal()
+	exclusiveContent {
+		forRepository {
+			maven {
+				url = "https://api.modrinth.com/maven"
+			}
+		}
+		filter {
+			includeModule("maven.modrinth", "geckolib")
+		}
+	}
 	maven {
 		url = "https://maven.firstdark.dev/snapshots"
 	}
@@ -46,6 +56,9 @@ dependencies {
 	// GuideME
 	compileOnly("org.appliedenergistics:guideme:${guideme_version}:api")
 	runtimeOnly("org.appliedenergistics:guideme:${guideme_version}")
+
+	// GeckoLib
+	implementation("maven.modrinth:geckolib:${geckolib_version}")
 
 	// LDLib2
 	implementation("com.lowdragmc.ldlib2:ldlib2-neoforge-${minecraft_version}:${ldlib2_version}:all")

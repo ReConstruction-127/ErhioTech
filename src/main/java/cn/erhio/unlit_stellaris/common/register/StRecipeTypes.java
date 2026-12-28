@@ -8,6 +8,8 @@ import cn.erhio.unlit_stellaris.common.recipe.imprinting.ImprintingRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.imprinting.ImprintingSerializer;
 import cn.erhio.unlit_stellaris.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.knapping.KnappingSerializer;
+import cn.erhio.unlit_stellaris.common.recipe.milling.MillingRecipe;
+import cn.erhio.unlit_stellaris.common.recipe.milling.MillingSerializer;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnSerializer;
 import com.tterrag.registrate.util.entry.RegistryEntry;
@@ -38,6 +40,11 @@ public class StRecipeTypes {
 	 */
 	public static final RecipeEntry<PitKilnRecipe> PIT_KILN;
 
+	/**
+	 * 手推石磨配方
+	 */
+	public static final RecipeEntry<MillingRecipe> MILLING;
+
 	static {
 		PIT_KILN = StApis.REGISTRATE.recipe("pit_kiln", PitKilnSerializer::new).register();
 		IMPRINTING = StApis.REGISTRATE
@@ -46,6 +53,8 @@ public class StRecipeTypes {
 		KNAPPING = StApis.REGISTRATE.recipe("knapping", KnappingSerializer::new)
 				.register();
 		DRYING = StApis.REGISTRATE.recipe("drying", DryingSerializer::new)
+				.register();
+		MILLING = StApis.REGISTRATE.recipe("milling", MillingSerializer::new)
 				.register();
 	}
 

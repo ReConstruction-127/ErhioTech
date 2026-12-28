@@ -2,6 +2,7 @@ package cn.erhio.unlit_stellaris.event;
 
 import cn.erhio.unlit_stellaris.UnlitStellaris;
 import cn.erhio.unlit_stellaris.common.block.pit_kiln.PitKilnBlock;
+import cn.erhio.unlit_stellaris.common.block.stone_mill.StoneMillBlockEntity;
 import cn.erhio.unlit_stellaris.common.gameplay.CampfireFuel;
 import cn.erhio.unlit_stellaris.common.gameplay.KnappingSession;
 import cn.erhio.unlit_stellaris.common.register.StItems;
@@ -61,7 +62,7 @@ public class StoneAgeEvent {
 	}
 
 	/**
-	 * 处理坑窑, 燧石打制, 点火与营火续燃
+	 * 处理石磨取料, 坑窑, 燧石打制, 点火与营火续燃
 	 *
 	 * @param event 玩家右键方块事件
 	 */
@@ -76,7 +77,14 @@ public class StoneAgeEvent {
 		BlockPos pos = event.getPos();
 		ItemStack stack = event.getItemStack();
 		BlockState state = level.getBlockState(pos);
-		if (state.getBlock() instanceof PitKilnBlock
+		if (player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof StoneMillBlockEntity mill) {
+			if (!level.mayInteract(player, pos) || mill.getInput().isEmpty()) {
+				return;
+			}
+			if (!level.isClientSide()) {
+				give(player, mill.takeInput());
+			}
+		} else if (state.getBlock() instanceof PitKilnBlock
 				|| (player.isShiftKeyDown() && event.getFace() == Direction.UP && PitKilnBlock.canStart(level, pos, stack))) {
 			PitKilnBlock.interact(level, pos, player, event.getHand());
 		} else if (FlintsMakeFire.hasFlints(player)) {

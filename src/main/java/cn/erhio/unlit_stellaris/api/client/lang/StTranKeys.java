@@ -7,6 +7,7 @@ public class StTranKeys {
 			MAIN_TAB,
 			TOOLS_TAB,
 			ARCHITECTURE_TAB,
+			FOOD_TAB,
 			FUNCTIONAL_TAB,
 			MACHINE_TAB;
 
@@ -32,6 +33,7 @@ public class StTranKeys {
 		MAIN_TAB = setCreativeTabKey("main");
 		TOOLS_TAB = setCreativeTabKey("tools");
 		ARCHITECTURE_TAB = setCreativeTabKey("architecture");
+		FOOD_TAB = setCreativeTabKey("food");
 		FUNCTIONAL_TAB = setCreativeTabKey("functional");
 		MACHINE_TAB = setCreativeTabKey("machines");
 

@@ -7,6 +7,6 @@ navigation:
 
 # Machines
 
-Multiblock machines and how to build them.
+How to use the stone mill and build multiblock machines.
 
 <SubPages icons={true}></SubPages>

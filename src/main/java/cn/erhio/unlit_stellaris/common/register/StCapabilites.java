@@ -19,13 +19,14 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 @EventBusSubscriber(modid = UnlitStellaris.MODID)
 public class StCapabilites {
 	/**
-	 * 为晾晒架和模组机器端口注册物品处理能力
+	 * 为晾晒架, 石磨和模组机器端口注册物品处理能力
 	 *
 	 * @param event NeoForge 能力注册事件
 	 */
 	@SubscribeEvent
 	public static void register(RegisterCapabilitiesEvent event) {
 		addDryingRack(event);
+		addStoneMill(event);
 		addPorts(event);
 		addThermalContainers(event);
 	}
@@ -49,6 +50,15 @@ public class StCapabilites {
 	private static void addDryingRack(RegisterCapabilitiesEvent event) {
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, StBlockEntities.DRYING_RACK.get(), (entity, direction) -> {
 			return entity.getItemHandler();
+		});
+	}
+
+    /**
+     * 将石磨方块实体的物品处理器提供给自动化设备
+     */
+	private static void addStoneMill(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, StBlockEntities.STONE_MILL.get(), (entity, direction) -> {
+			return entity;
 		});
 	}
 

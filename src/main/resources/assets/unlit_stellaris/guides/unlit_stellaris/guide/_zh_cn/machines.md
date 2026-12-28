@@ -7,6 +7,6 @@ navigation:
 
 # 机器
 
-多方块机器与搭建方式。
+手推石磨的使用方法和多方块机器的搭建方式。
 
 <SubPages icons={true}></SubPages>

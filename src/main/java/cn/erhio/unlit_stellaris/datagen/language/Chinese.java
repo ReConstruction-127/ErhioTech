@@ -103,6 +103,7 @@ public class Chinese {
 		provider.addItem(StItems.GUIDE_BOOK, "指南书");
 		provider.addItem(StItems.CLAY_BRICK, "黏土砖");
 		provider.addItem(StItems.COKE_OVEN_BRICK, "焦炉砖");
+		provider.addItem(StItems.WHEAT_FLOUR, "小麦粉");
 	}
 
 	/**
@@ -163,6 +164,7 @@ public class Chinese {
 		provider.addBlock(SurfaceBlocks.ROCK_FLINT, "地表燧石");
 		provider.addBlock(SurfaceBlocks.LOOSE_STONE, "地表石块");
 		provider.addBlock(FunctionalBlocks.DRYING_RACK, "晾晒架");
+		provider.addBlock(FunctionalBlocks.STONE_MILL, "手推石磨");
 		provider.addBlock(FunctionalBlocks.PIT_KILN, "坑窑");
 		addOre(provider, OreBlocks.TIN, "锡");
 		addArchitecture(provider, ArchitectureBlocks.COKE_OVEN_BRICKS, "焦炉砖");
@@ -257,6 +259,7 @@ public class Chinese {
 		provider.addCreativeTab(StCreativeTabs.MAIN, "致尚未点燃的群星");
 		provider.addCreativeTab(StCreativeTabs.TOOLS, "致尚未点燃的群星 - 工具");
 		provider.addCreativeTab(StCreativeTabs.ARCHITECTURES, "致尚未点燃的群星 - 建筑方块");
+		provider.addCreativeTab(StCreativeTabs.FOOD, "致尚未点燃的群星 - 食物");
 		provider.addCreativeTab(StCreativeTabs.FUNCTIONAL, "致尚未点燃的群星 - 功能方块");
 		provider.addCreativeTab(StCreativeTabs.MACHINES, "致尚未点燃的群星 - 机器");
 	}

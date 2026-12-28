@@ -5,6 +5,8 @@ import cn.erhio.unlit_stellaris.common.block.drying_rack.DryingRackBlockEntity;
 import cn.erhio.unlit_stellaris.common.block.drying_rack.DryingRackRenderer;
 import cn.erhio.unlit_stellaris.common.block.pit_kiln.PitKilnBlockEntity;
 import cn.erhio.unlit_stellaris.common.block.pit_kiln.PitKilnRenderer;
+import cn.erhio.unlit_stellaris.common.block.stone_mill.StoneMillBlockEntity;
+import cn.erhio.unlit_stellaris.common.block.stone_mill.StoneMillRenderer;
 import cn.erhio.unlit_stellaris.common.register.block.FunctionalBlocks;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
@@ -22,6 +24,11 @@ public class StBlockEntities {
 	 */
 	public static final BlockEntityEntry<PitKilnBlockEntity> PIT_KILN;
 
+	/**
+	 * 手推石磨库存和研磨进度
+	 */
+	public static final BlockEntityEntry<StoneMillBlockEntity> STONE_MILL;
+
 	static {
 		// 坑窑
 		PIT_KILN = StApis.REGISTRATE.blockEntity("pit_kiln", PitKilnBlockEntity::new)
@@ -37,6 +44,14 @@ public class StBlockEntities {
 					return DryingRackRenderer::new;
 				})
 				.validBlock(FunctionalBlocks.DRYING_RACK)
+				.register();
+
+		// 手推石磨
+		STONE_MILL = StApis.REGISTRATE.blockEntity("stone_mill", StoneMillBlockEntity::new)
+				.renderer(() -> {
+					return StoneMillRenderer::new;
+				})
+				.validBlock(FunctionalBlocks.STONE_MILL)
 				.register();
 	}
 

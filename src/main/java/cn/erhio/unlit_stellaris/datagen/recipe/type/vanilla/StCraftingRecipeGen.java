@@ -179,6 +179,24 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 		addTools(output);
 		addMaterial(output);
 		addWorkbench(output);
+		addStoneMill(output);
+	}
+
+	/**
+	 * 生成手推石磨配方
+	 *
+	 * @param output 配方输出
+	 */
+	private static void addStoneMill(RecipeOutput output) {
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, FunctionalBlocks.STONE_MILL)
+				.pattern(" S ")
+				.pattern("CPC")
+				.pattern("PPP")
+				.define('S', StPieceItems.COBBLESTONE_PIECE)
+				.define('C', Items.COBBLESTONE)
+				.define('P', ItemTags.PLANKS)
+				.unlockedBy("stone", has(Items.COBBLESTONE))
+				.save(output, save(SHAPED + "workbench/stone_mill"));
 	}
 
 	/**

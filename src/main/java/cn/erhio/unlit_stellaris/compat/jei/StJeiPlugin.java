@@ -3,6 +3,7 @@ package cn.erhio.unlit_stellaris.compat.jei;
 import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.common.recipe.drying.DryingRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.knapping.KnappingRecipe;
+import cn.erhio.unlit_stellaris.common.recipe.milling.MillingRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnBatchRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.unlit_stellaris.common.register.StRecipeTypes;
@@ -10,6 +11,7 @@ import cn.erhio.unlit_stellaris.common.register.block.FunctionalBlocks;
 import cn.erhio.unlit_stellaris.compat.jei.api.JeiRecipeType;
 import cn.erhio.unlit_stellaris.compat.jei.category.DryingCategory;
 import cn.erhio.unlit_stellaris.compat.jei.category.PitKilnCategory;
+import cn.erhio.unlit_stellaris.compat.jei.category.MillingCategory;
 import cn.erhio.unlit_stellaris.compat.jei.category.knapping.KnappingCategory;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -59,6 +61,7 @@ public class StJeiPlugin implements IModPlugin {
 		registration.addRecipeCategories(new KnappingCategory(helper));
 		registration.addRecipeCategories(new DryingCategory(helper));
 		registration.addRecipeCategories(new PitKilnCategory(helper));
+		registration.addRecipeCategories(new MillingCategory(helper));
 	}
 
 	/**
@@ -81,6 +84,7 @@ public class StJeiPlugin implements IModPlugin {
 			}
 		}
 		registration.addRecipes(JeiRecipeType.PIT_KILN, recipes);
+		registration.addRecipes(JeiRecipeType.MILLING, level.getRecipeManager().getAllRecipesFor(StRecipeTypes.MILLING.getRecipeType()));
 	}
 
 	/**
@@ -92,6 +96,7 @@ public class StJeiPlugin implements IModPlugin {
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		registration.addRecipeCatalyst(FunctionalBlocks.DRYING_RACK.asStack(), JeiRecipeType.DRYING);
 		pitKilnCatalysts(registration);
+		registration.addRecipeCatalyst(FunctionalBlocks.STONE_MILL.asStack(), JeiRecipeType.MILLING);
 	}
 
 	private void pitKilnCatalysts(IRecipeCatalystRegistration registration) {

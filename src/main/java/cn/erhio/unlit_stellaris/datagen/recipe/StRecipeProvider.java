@@ -4,6 +4,7 @@ import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StDryingRecipeGen;
 import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StKnappingRecipeGen;
 import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StPitKilnRecipeGen;
+import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StMillingRecipeGen;
 import cn.erhio.unlit_stellaris.datagen.recipe.type.vanilla.StCookingRecipeGen;
 import cn.erhio.unlit_stellaris.datagen.recipe.type.vanilla.StCraftingRecipeGen;
 import net.minecraft.core.HolderLookup;
@@ -24,6 +25,7 @@ public class StRecipeProvider extends RecipeProvider {
 	protected static final String COOKING = "cooking/campfire/";
 	protected static final String KNAPPING = "knapping/";
 	protected static final String DRYING = "drying/";
+	protected static final String MILLING = "milling/";
 	protected static final String PIT_KILN = "pit_kiln/";
 
 	/**
@@ -47,7 +49,7 @@ public class StRecipeProvider extends RecipeProvider {
 	}
 
 	/**
-	 * 生成工作台, 烹饪, 打制, 晾晒和坑窑配方
+	 * 生成工作台, 烹饪, 打制, 晾晒, 坑窑和研磨配方
 	 *
 	 * @param output 配方输出
 	 */
@@ -58,5 +60,6 @@ public class StRecipeProvider extends RecipeProvider {
 		StKnappingRecipeGen.addRecipes(output);
 		StDryingRecipeGen.addRecipes(output);
 		StPitKilnRecipeGen.addRecipes(output);
+		StMillingRecipeGen.addRecipes(output);
 	}
 }

@@ -24,10 +24,11 @@ public class StCreativeTabs {
 	private static final DeferredRegister<CreativeModeTab> TABS;
 
 	/**
-	 * 主分页, 工具, 建筑方块, 功能方块和机器的注册项
+	 * 主分页, 食物, 工具, 建筑方块, 功能方块和机器的注册项
 	 */
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab>
 			MAIN,
+			FOOD,
 			TOOLS,
 			ARCHITECTURES,
 			FUNCTIONAL,
@@ -41,6 +42,14 @@ public class StCreativeTabs {
 			return CreativeModeTab.builder()
 					.title(Component.translatable(StTranKeys.MAIN_TAB))
 					.icon(Items.FLINT::getDefaultInstance)
+					.build();
+		});
+
+		// 食物与加工原料分页
+		FOOD = TABS.register("food", () -> {
+			return CreativeModeTab.builder()
+					.title(Component.translatable(StTranKeys.FOOD_TAB))
+					.icon(StItems.WHEAT_FLOUR::asStack)
 					.build();
 		});
 

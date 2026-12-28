@@ -20,12 +20,15 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * JEI 兼容插件
@@ -72,7 +75,7 @@ public class StJeiPlugin implements IModPlugin {
 		registration.addRecipes(JeiRecipeType.DRYING, DryingRecipe.all(level));
 		List<RecipeHolder<PitKilnRecipe>> recipes = new ArrayList<>();
 		for (RecipeHolder<PitKilnRecipe> recipe : level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
-			if (PitKilnBatchRecipe.find(level, recipe.value().getBatch()) != null) {
+			if (!recipe.value().isBatch() && PitKilnBatchRecipe.find(level, recipe.value().getBatchId()) != null) {
 				recipes.add(recipe);
 			}
 		}
@@ -91,9 +94,16 @@ public class StJeiPlugin implements IModPlugin {
 		if (level == null) {
 			return;
 		}
-		for (RecipeHolder<PitKilnBatchRecipe> holder : level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PIT_KILN_BATCH.getRecipeType())) {
-			for (ItemStack igniter : holder.value().getIgniter().getItems()) {
-				registration.addRecipeCatalyst(igniter, JeiRecipeType.PIT_KILN);
+		Set<Item> registeredIgniters = new HashSet<>();
+		for (RecipeHolder<PitKilnRecipe> holder : level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
+			PitKilnBatchRecipe rules = holder.value().getRules();
+			if (rules == null) {
+				continue;
+			}
+			for (ItemStack igniter : rules.getIgniter().getItems()) {
+				if (registeredIgniters.add(igniter.getItem())) {
+					registration.addRecipeCatalyst(igniter, JeiRecipeType.PIT_KILN);
+				}
 			}
 		}
 	}

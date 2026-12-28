@@ -1,5 +1,6 @@
 package cn.erhio.unlit_stellaris.datagen.recipe.type.vanilla;
 
+import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.common.register.item.StFoods;
 import cn.erhio.unlit_stellaris.datagen.recipe.StRecipeProvider;
 import net.minecraft.core.HolderLookup;
@@ -7,7 +8,12 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.neoforged.neoforge.common.conditions.FalseCondition;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -31,9 +37,15 @@ public class StCookingRecipeGen extends StRecipeProvider {
 	}
 
 	/**
-	 * 生成全部营火烹饪配方
+	 * 禁用原版熔炉制炭并生成营火烹饪配方
 	 */
 	public static void addRecipes(RecipeOutput output) {
+		// 同 ID 覆盖原版制炭配方, 重载数据包时也跳过加载
+		output.accept(StApis.loadVanilla("charcoal"), new SmeltingRecipe(
+				"", CookingBookCategory.MISC, Ingredient.of(ItemTags.LOGS_THAT_BURN),
+				Items.CHARCOAL.getDefaultInstance(), 0.15F, 200
+		), null, FalseCondition.INSTANCE);
+
 		// 牛肉->熟牛排
 		SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(StFoods.BEEF_SLICE), RecipeCategory.FOOD, StFoods.COOKED_BEEF_SLICE, 0.15F, COOKING_TIME)
 				.unlockedBy("slice", has(StFoods.BEEF_SLICE))

@@ -8,8 +8,6 @@ import cn.erhio.unlit_stellaris.common.recipe.imprinting.ImprintingRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.imprinting.ImprintingSerializer;
 import cn.erhio.unlit_stellaris.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.knapping.KnappingSerializer;
-import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnBatchRecipe;
-import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnBatchSerializer;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnSerializer;
 import com.tterrag.registrate.util.entry.RegistryEntry;
@@ -36,17 +34,11 @@ public class StRecipeTypes {
 	public static final RegistryEntry<RecipeSerializer<?>, RecipeSerializer<ImprintingRecipe>> IMPRINTING;
 
 	/**
-	 * 坑窑的单件烧制配方
+	 * 坑窑单件配方和整窑方案共享的类型和序列化器
 	 */
 	public static final RecipeEntry<PitKilnRecipe> PIT_KILN;
 
-	/**
-	 * 整窑方案由单件配方按 ID 引用
-	 */
-	public static final RecipeEntry<PitKilnBatchRecipe> PIT_KILN_BATCH;
-
 	static {
-		PIT_KILN_BATCH = StApis.REGISTRATE.recipe("pit_kiln_batch", PitKilnBatchSerializer::new).register();
 		PIT_KILN = StApis.REGISTRATE.recipe("pit_kiln", PitKilnSerializer::new).register();
 		IMPRINTING = StApis.REGISTRATE
 				.<RecipeSerializer<?>, RecipeSerializer<ImprintingRecipe>>generic("imprinting", Registries.RECIPE_SERIALIZER, ImprintingSerializer::new)

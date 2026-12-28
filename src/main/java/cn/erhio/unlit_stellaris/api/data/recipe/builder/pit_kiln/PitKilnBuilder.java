@@ -2,10 +2,14 @@ package cn.erhio.unlit_stellaris.api.data.recipe.builder.pit_kiln;
 
 import cn.erhio.unlit_stellaris.api.data.recipe.builder.IRecipeBuilderSugar;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
+import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
 /**
@@ -32,12 +36,28 @@ public class PitKilnBuilder implements IRecipeBuilderSugar<PitKilnBuilder> {
 		return new PitKilnBuilder(result);
 	}
 
+	public static PitKilnBuilder create(Item result) {
+		return create(result.getDefaultInstance());
+	}
+
+	public static PitKilnBuilder create(NonNullSupplier<? extends Item> result) {
+		return create(result.get());
+	}
+
 	/**
 	 * 指定单件干坯或标签
 	 */
 	public PitKilnBuilder ingredient(Ingredient ingredient) {
 		this.ingredient = ingredient;
 		return this;
+	}
+
+	public PitKilnBuilder ingredient(ItemLike item) {
+		return ingredient(Ingredient.of(item));
+	}
+
+	public PitKilnBuilder ingredient(TagKey<Item> tag) {
+		return ingredient(Ingredient.of(tag));
 	}
 
 	/**

@@ -47,6 +47,8 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 				.peakTemperature(750)
 				.save(output, POTTERY);
 
+		basic(output);
+
 		fire(output, StPotteryItems.DRY_POT, StPotteryItems.FIRED_POT);
 		fire(output, StPotteryItems.DRY_CRUCIBLE, StPotteryItems.FIRED_CRUCIBLE);
 		fire(output, StPotteryItems.DRY_TUYERE, StPotteryItems.FIRED_TUYERE);
@@ -61,11 +63,19 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 		fire(output, StPotteryItems.DRY_FIREBRICK, StPotteryItems.FIRED_FIREBRICK);
 	}
 
+	private static void basic(RecipeOutput output) {
+		// 木炭
+		PitKilnBuilder.create(Items.CHARCOAL)
+				.ingredient(ItemTags.LOGS)
+				.batch(POTTERY)
+				.save(output, save(PIT_KILN + "charcoal_from_log"));
+	}
+
 	/**
 	 * 一件干坯对应一件烧成品
 	 */
 	private static void fire(RecipeOutput output, ItemEntry<?> dry, ItemEntry<?> result) {
-		PitKilnBuilder.create(result.asStack())
+		PitKilnBuilder.create(result)
 				.ingredient(Ingredient.of(dry.get()))
 				.batch(POTTERY)
 				.save(output, save(PIT_KILN + result.getId().getPath()));

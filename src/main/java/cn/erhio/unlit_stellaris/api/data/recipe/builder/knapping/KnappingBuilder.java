@@ -37,7 +37,7 @@ public class KnappingBuilder implements IRecipeBuilderSugar<KnappingBuilder> {
 	}
 
 	public static KnappingBuilder create(NonNullSupplier<? extends Item> result) {
-		return create(result.get().getDefaultInstance());
+		return create(result.get());
 	}
 
 	// 设置配方的加载条件

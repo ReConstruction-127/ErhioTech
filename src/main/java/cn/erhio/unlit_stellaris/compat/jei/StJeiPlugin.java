@@ -23,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
@@ -90,12 +91,17 @@ public class StJeiPlugin implements IModPlugin {
 	@Override
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		registration.addRecipeCatalyst(FunctionalBlocks.DRYING_RACK.asStack(), JeiRecipeType.DRYING);
+		pitKilnCatalysts(registration);
+	}
+
+	private void pitKilnCatalysts(IRecipeCatalystRegistration registration) {
 		Level level = Minecraft.getInstance().level;
 		if (level == null) {
 			return;
 		}
+		RecipeManager manager = level.getRecipeManager();
 		Set<Item> registeredIgniters = new HashSet<>();
-		for (RecipeHolder<PitKilnRecipe> holder : level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
+		for (RecipeHolder<PitKilnRecipe> holder : manager.getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
 			PitKilnBatchRecipe rules = holder.value().getRules();
 			if (rules == null) {
 				continue;

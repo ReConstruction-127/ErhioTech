@@ -112,6 +112,8 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	private static void addMessage(EnglishLangProvider provider) {
+		provider.add(StTranKeys.langKey("campfire", "ash"), "Wood ash %s/%s");
+		provider.add(StTranKeys.langKey("campfire", "collect"), "Sneak and right-click with an empty hand to collect");
 		provider.add(StTranKeys.MESSAGE_NEEDS_FUEL, "Add fuel before relighting the campfire.");
 	}
 

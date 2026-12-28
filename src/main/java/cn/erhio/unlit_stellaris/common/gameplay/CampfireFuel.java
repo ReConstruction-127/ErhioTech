@@ -10,9 +10,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Arrays;
 
 /**
  * 普通营火的燃料计时与点燃状态管理
@@ -27,6 +30,10 @@ public class CampfireFuel {
 	 * 最大燃烧时长为一个完整的游戏昼夜
 	 */
 	private static final int LIMIT = 24_000;
+	public static final int ASH_LIMIT = 16;
+	private static final int ASH_TICKS = 1_800;
+	private static final String QUEUE = StApis.loadResource("campfire_queue").toString();
+	public static final String ASH = StApis.loadResource("campfire_ash_ticks").toString();
 
 	/**
 	 * 计算一件燃料可提供的燃烧时间
@@ -79,20 +86,108 @@ public class CampfireFuel {
 	}
 
 	/**
-	 * 添加燃料并按容量上限截断, 熄灭时保存待燃时长
-	 *
-	 * @param fire    营火方块实体
-	 * @param seconds 单件燃料提供的燃烧秒数
-	 * @return 燃料被接受时返回 {@code true}, 由调用方扣除物品
+	 * 正数为产灰燃料, 负数为只供热的燃料, 相邻同类合并
 	 */
-	public static boolean add(CampfireBlockEntity fire, int seconds) {
-		long ticks = remaining(fire);
-		if (ticks >= LIMIT || seconds <= 0) {
+	public static boolean add(CampfireBlockEntity fire, ItemStack stack) {
+		int ticks = (int) Math.min(LIMIT, remaining(fire));
+		int accepted = Math.min(LIMIT - ticks, seconds(stack) * 20);
+		if (accepted <= 0) {
 			return false;
 		}
-		ticks = Math.min(LIMIT, ticks + seconds * 20L);
+		settle(fire, ticks);
+		CompoundTag data = fire.getPersistentData();
+		int[] queue = data.getIntArray(QUEUE);
+		// 初始火种和旧存档中无法追溯来源的燃料只供热
+		if (queue.length == 0 && ticks > 0) {
+			queue = new int[]{-ticks};
+		}
+		boolean organic = StItems.PLANT_FIBER.isIn(stack) || stack.is(Items.STICK)
+				|| stack.is(ItemTags.PLANKS) || stack.is(ItemTags.LOGS);
+		if (queue.length == 0 || (queue[queue.length - 1] > 0) != organic) {
+			queue = Arrays.copyOf(queue, queue.length + 1);
+		}
+		queue[queue.length - 1] += organic ? accepted : -accepted;
+		data.putIntArray(QUEUE, queue);
+		ticks += accepted;
 		save(fire, fire.getBlockState().getValue(CampfireBlock.LIT) ? fire.getLevel().getGameTime() + ticks : -ticks);
 		return true;
+	}
+
+	/**
+	 * 按剩余时长从队首扣除已烧掉的部分, 满灰后仍消耗燃料
+	 */
+	private static void settle(CampfireBlockEntity fire, long remaining) {
+		CompoundTag data = fire.getPersistentData();
+		int[] queue = data.getIntArray(QUEUE);
+		long spent = -remaining;
+		for (int segment : queue) {
+			spent += Math.abs(segment);
+		}
+		if (spent <= 0) {
+			return;
+		}
+		int ash = data.getInt(ASH);
+		int index = 0;
+		while (spent > 0 && index < queue.length) {
+			int segment = queue[index];
+			int burned = (int) Math.min(spent, Math.abs(segment));
+			if (segment > 0) {
+				ash = Math.min(ASH_LIMIT * ASH_TICKS, ash + burned);
+			}
+			spent -= burned;
+			queue[index] -= Integer.signum(segment) * burned;
+			if (queue[index] == 0) {
+				index++;
+			}
+		}
+		if (index == queue.length) {
+			data.remove(QUEUE);
+		} else if (index > 0) {
+			data.putIntArray(QUEUE, Arrays.copyOfRange(queue, index, queue.length));
+		} else {
+			data.putIntArray(QUEUE, queue);
+		}
+		data.putInt(ASH, ash);
+		fire.setChanged();
+	}
+
+	/**
+	 * 返回已结算的整份草木灰
+	 */
+	public static int ashCount(CampfireBlockEntity fire) {
+		return fire.getPersistentData().getInt(ASH) / ASH_TICKS;
+	}
+
+	/**
+	 * 先扣除整份再交付, 保留不足一份的进度
+	 */
+	public static int collect(CampfireBlockEntity fire) {
+		if (fire.getBlockState().getValue(CampfireBlock.LIT) || remaining(fire) != 0) {
+			return 0;
+		}
+		settle(fire, 0);
+		int count = ashCount(fire);
+		if (count > 0) {
+			CompoundTag data = fire.getPersistentData();
+			data.putInt(ASH, data.getInt(ASH) % ASH_TICKS);
+			save(fire, 0);
+		}
+		return count;
+	}
+
+	/**
+	 * 拆除时只掉落已烧成的整份灰
+	 */
+	public static void dropAsh(CampfireBlockEntity fire) {
+		settle(fire, remaining(fire));
+		int count = ashCount(fire);
+		CompoundTag data = fire.getPersistentData();
+		data.remove(QUEUE);
+		data.remove(ASH);
+		data.remove(TIMER);
+		if (count > 0) {
+			Block.popResource(fire.getLevel(), fire.getBlockPos(), StItems.WOOD_ASH.asStack(count));
+		}
 	}
 
 	/**
@@ -123,6 +218,15 @@ public class CampfireFuel {
 	public static boolean tick(CampfireBlockEntity fire) {
 		Level level = fire.getLevel();
 		long ticks = remaining(fire);
+		// 每秒更新灰量, 添料, 暂停和拆除时另行结算到当前刻
+		if (ticks % 20 == 0) {
+			int before = ashCount(fire);
+			settle(fire, ticks);
+			if (ticks > 0 && ashCount(fire) != before) {
+				BlockState state = fire.getBlockState();
+				level.sendBlockUpdated(fire.getBlockPos(), state, state, 2);
+			}
+		}
 		if (ticks == 0) {
 			BlockState state = fire.getBlockState();
 			CampfireBlock.dowse(null, level, fire.getBlockPos(), state);
@@ -143,7 +247,9 @@ public class CampfireFuel {
 	 */
 	public static void pause(CampfireBlockEntity fire) {
 		if (fire.getPersistentData().getLong(TIMER) > 0) {
-			save(fire, -remaining(fire));
+			long ticks = remaining(fire);
+			settle(fire, ticks);
+			save(fire, -ticks);
 		}
 	}
 

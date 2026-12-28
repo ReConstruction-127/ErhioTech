@@ -39,6 +39,11 @@ public class CampfireTimeProvider implements IBlockComponentProvider {
 		MutableComponent time = Component.literal(CampfireFuel.formatRemaining(fire))
 				.withStyle(lit ? ChatFormatting.GOLD : ChatFormatting.GRAY);
 		tooltip.add(Component.translatable(key, time));
+		int count = CampfireFuel.ashCount(fire);
+		tooltip.add(Component.translatable(StTranKeys.langKey("campfire", "ash"), count, CampfireFuel.ASH_LIMIT));
+		if (!lit && count > 0 && CampfireFuel.remaining(fire) == 0 && !state.getValue(CampfireBlock.WATERLOGGED)) {
+			tooltip.add(Component.translatable(StTranKeys.langKey("campfire", "collect")).withStyle(ChatFormatting.GREEN));
+		}
 	}
 
 	/**

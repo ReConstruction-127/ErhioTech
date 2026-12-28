@@ -49,7 +49,7 @@ public abstract class CampfireBlockEntityMixin {
 	}
 
 	/**
-	 * 只将燃烧计时附加到原版烹饪物品同步包
+	 * 同步燃烧计时与灰量, 燃料队列留在服务端
 	 *
 	 * @param registries 注册表
 	 * @param callback   更新数据
@@ -64,6 +64,7 @@ public abstract class CampfireBlockEntityMixin {
 			if (fire.getPersistentData().contains(CampfireFuel.TIMER)) {
 				data.putLong(CampfireFuel.TIMER, fire.getPersistentData().getLong(CampfireFuel.TIMER));
 			}
+			data.putInt(CampfireFuel.ASH, fire.getPersistentData().getInt(CampfireFuel.ASH));
 			tag.put("NeoForgeData", data);
 		}
 	}

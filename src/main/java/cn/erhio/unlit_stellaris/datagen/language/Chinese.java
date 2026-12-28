@@ -57,6 +57,8 @@ public class Chinese {
 	 */
 	private static void addItem(ChineseLangProvider provider) {
 		provider.addItem(StItems.PLANT_FIBER, "植物纤维");
+		provider.addItem(StItems.WOOD_ASH, "草木灰");
+		provider.addItem(StItems.RAW_HIDE, "生兽皮");
 		provider.addItem(StItems.GRASS_ROPE, "草绳");
 		provider.addItem(StItems.COKE_COAL, "焦煤");
 		provider.addItem(StItems.FLINT_FLAKE, "燧石石片");
@@ -307,6 +309,8 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addMessage(ChineseLangProvider provider) {
+		provider.add(StTranKeys.langKey("campfire", "ash"), "草木灰 %s/%s");
+		provider.add(StTranKeys.langKey("campfire", "collect"), "潜行空手右击收灰");
 		provider.add(StTranKeys.MESSAGE_NEEDS_FUEL, "请先给营火添加燃料。");
 	}
 

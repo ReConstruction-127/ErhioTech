@@ -1,12 +1,17 @@
 package cn.erhio.unlit_stellaris.mixin.vanilla;
 
+import cn.erhio.unlit_stellaris.common.gameplay.CampfireFuel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
@@ -25,6 +30,17 @@ public abstract class CampfireBlockMixin {
 		BlockState state = callback.getReturnValue();
 		if (state != null && state.is(Blocks.CAMPFIRE)) {
 			callback.setReturnValue(state.setValue(CampfireBlock.LIT, false));
+		}
+	}
+
+	/**
+	 * 仅在普通营火被替换时结算灰床
+	 */
+	@Inject(method = "onRemove", at = @At("HEAD"))
+	private void unlit_stellaris$dropAsh(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved, CallbackInfo callback) {
+		if (!level.isClientSide() && state.is(Blocks.CAMPFIRE) && !next.is(Blocks.CAMPFIRE)
+				&& level.getBlockEntity(pos) instanceof CampfireBlockEntity fire) {
+			CampfireFuel.dropAsh(fire);
 		}
 	}
 }

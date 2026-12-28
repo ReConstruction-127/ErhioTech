@@ -39,5 +39,5 @@ STONE_PICKAXE = StApis.REGISTRATE.pickaxe("stone_pickaxe", StToolTiers.STONE_PIC
 ```
 
 - `.builder()` 返回 Registrate 原生物品构建器，可继续追加属性、标签等配置。中文名在 `Chinese.addItem` 维护。
-- 新工具类型需要在 `ToolType` 指定标签和单件图标的缩放、偏移。石器的打制轮廓、用料、工具头与成品在 `KnappingPattern` 关联，装配配方、手记与 JEI 共用该定义。
+- 新工具类型需要在 `ToolType` 指定标签和单件图标的缩放、偏移。石器的打制轮廓、用料、工具头与成品在 `KnappingPattern` 关联，装配配方、GuideME 指南与 JEI 共用该定义。
 - 修改注册、模型、标签或配方后运行 DataGen，再检查生成资源。

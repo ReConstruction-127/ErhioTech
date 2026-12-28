@@ -16,7 +16,12 @@ import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.hoglin.Hoglin;
+import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -26,13 +31,35 @@ import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+
+import java.util.Set;
 
 /**
  * 石器时代事件
  */
 @EventBusSubscriber(modid = UnlitStellaris.MODID)
 public class StoneAgeEvent {
+	private static final Set<Item> LEATHER_GOODS = Set.of(
+			Items.LEATHER, Items.LEATHER_HELMET, Items.LEATHER_CHESTPLATE, Items.LEATHER_LEGGINGS,
+			Items.LEATHER_BOOTS, Items.LEATHER_HORSE_ARMOR, Items.SADDLE
+	);
+
+	/**
+	 * 打开交易前按出售物过滤新旧报价, 保留村民的皮革收购
+	 */
+	@SubscribeEvent
+	public static void onMerchantInteract(PlayerInteractEvent.EntityInteract event) {
+		if (event.getLevel().isClientSide() || !(event.getTarget() instanceof AbstractVillager merchant)
+				|| merchant.isBaby() || merchant.isTrading() || event.getEntity().isSpectator()) {
+			return;
+		}
+		merchant.getOffers().removeIf((offer) -> {
+			return LEATHER_GOODS.contains(offer.getResult().getItem());
+		});
+	}
+
 	/**
 	 * 处理坑窑, 燧石打制, 点火与营火续燃
 	 *
@@ -81,9 +108,16 @@ public class StoneAgeEvent {
 			}
 		} else if (state.is(Blocks.CAMPFIRE) && !state.getValue(CampfireBlock.WATERLOGGED)
 				&& level.getBlockEntity(pos) instanceof CampfireBlockEntity fire) {
-			int fuel = CampfireFuel.seconds(stack);
-			if (fuel > 0) {
-				if (!level.isClientSide() && CampfireFuel.add(fire, fuel)) {
+			if (stack.isEmpty() && player.isShiftKeyDown() && !state.getValue(CampfireBlock.LIT)
+					&& CampfireFuel.remaining(fire) == 0) {
+				if (!level.isClientSide() && level.mayInteract(player, pos)) {
+					int count = CampfireFuel.collect(fire);
+					if (count > 0) {
+						give(player, StItems.WOOD_ASH.asStack(count));
+					}
+				}
+			} else if (CampfireFuel.seconds(stack) > 0) {
+				if (!level.isClientSide() && CampfireFuel.add(fire, stack)) {
 					stack.consume(1, player);
 					level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1);
 				}
@@ -104,6 +138,23 @@ public class StoneAgeEvent {
 	}
 
 	/**
+	 * 只替换动物战利品中的皮革, 沿用原版掉落数和抢夺加成
+	 */
+	@SubscribeEvent
+	public static void onAnimalDrops(LivingDropsEvent event) {
+		LivingEntity animal = event.getEntity();
+		if (!(animal instanceof Animal || animal instanceof Hoglin) || animal.level().isClientSide()) {
+			return;
+		}
+		for (ItemEntity drop : event.getDrops()) {
+			ItemStack stack = drop.getItem();
+			if (stack.is(Items.LEATHER)) {
+				drop.setItem(StItems.RAW_HIDE.asStack(stack.getCount()));
+			}
+		}
+	}
+
+	/**
 	 * 判断方块能否用于敲燧石或打开石器打制界面
 	 *
 	 * @param state 方块状态
@@ -120,7 +171,8 @@ public class StoneAgeEvent {
 	 * @param stack  产物
 	 */
 	public static void give(Player player, ItemStack stack) {
-		if (!player.addItem(stack)) {
+		player.addItem(stack);
+		if (!stack.isEmpty()) {
 			player.drop(stack, false);
 		}
 	}

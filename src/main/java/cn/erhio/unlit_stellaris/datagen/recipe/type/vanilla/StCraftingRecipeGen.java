@@ -1,5 +1,6 @@
 package cn.erhio.unlit_stellaris.datagen.recipe.type.vanilla;
 
+import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.common.recipe.imprinting.ImprintingRecipe;
 import cn.erhio.unlit_stellaris.common.register.StItems;
 import cn.erhio.unlit_stellaris.common.register.block.FunctionalBlocks;
@@ -25,6 +26,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.conditions.FalseCondition;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -48,6 +50,14 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	 * @param output 配方输出
 	 */
 	public static void addRecipes(RecipeOutput output) {
+		// 覆盖兔子皮直合皮革的原版配方
+		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.LEATHER)
+				.pattern("HH")
+				.pattern("HH")
+				.define('H', Items.RABBIT_HIDE)
+				.unlockedBy("has_rabbit_hide", has(Items.RABBIT_HIDE))
+				.save(output.withConditions(FalseCondition.INSTANCE), StApis.loadVanilla("leather"));
+
 		addShaped(output);
 		addShapeless(output);
 		addPottery(output);

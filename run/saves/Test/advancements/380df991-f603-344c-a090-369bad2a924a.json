@@ -815,15 +815,15 @@
     },
     "done": true
   },
-  "unlit_stellaris:recipes/building_blocks/coke_oven_bricks_slab_from_coke_oven_bricks_stonecutting": {
-    "criteria": {
-      "has_coke_oven_bricks": "2026-12-28 15:40:35 +0800"
-    },
-    "done": true
-  },
   "unlit_stellaris:recipes/misc/crafting/shaped/workbench/campfire": {
     "criteria": {
       "logs": "2026-12-28 15:39:20 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/building_blocks/coke_oven_bricks_slab_from_coke_oven_bricks_stonecutting": {
+    "criteria": {
+      "has_coke_oven_bricks": "2026-12-28 15:40:35 +0800"
     },
     "done": true
   },
@@ -854,6 +854,54 @@
   "unlit_stellaris:recipes/building_blocks/coke_oven_bricks_wall_from_coke_oven_bricks_stonecutting": {
     "criteria": {
       "has_coke_oven_bricks": "2026-12-28 15:40:35 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/food/crafting/shapeless/food/slice/beef_slice": {
+    "criteria": {
+      "beef": "2026-12-28 17:47:06 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/tools/crafting/shaped/tools/flint/knife": {
+    "criteria": {
+      "flint": "2026-12-28 17:37:08 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/tools/crafting/shaped/tools/flint/shovel": {
+    "criteria": {
+      "flint": "2026-12-28 17:37:08 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/food/crafting/shapeless/food/slice/cooked_beef_slice": {
+    "criteria": {
+      "cooked_beef": "2026-12-28 17:47:14 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shaped/material/grass_rope": {
+    "criteria": {
+      "fiber": "2026-12-28 17:35:40 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/building_blocks/crafting/shapeless/material/piece/cobblestone_from_pieces": {
+    "criteria": {
+      "piece": "2026-12-28 17:36:42 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/tools/crafting/shaped/tools/flint/axe": {
+    "criteria": {
+      "flint": "2026-12-28 17:37:08 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/tools/crafting/shaped/tools/flint/pickaxe": {
+    "criteria": {
+      "flint": "2026-12-28 17:37:08 +0800"
     },
     "done": true
   },

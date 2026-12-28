@@ -26,6 +26,16 @@ public class StItems {
 	public static final ItemEntry<BasicItem> PLANT_FIBER;
 
 	/**
+	 * 草木灰
+	 */
+	public static final ItemEntry<BasicItem> WOOD_ASH;
+
+	/**
+	 * 生兽皮
+	 */
+	public static final ItemEntry<BasicItem> RAW_HIDE;
+
+	/**
 	 * 草绳
 	 */
 	public static final ItemEntry<BasicItem> GRASS_ROPE;
@@ -68,6 +78,20 @@ public class StItems {
 				.model(ItemModelGen.materialModel())
 				.tab(StCreativeTabs.MAIN.getKey())
 				.lang("Plant Fiber")
+				.register();
+
+		// 草木灰
+		WOOD_ASH = StApis.REGISTRATE.item("wood_ash", BasicItem::new)
+				.model(ItemModelGen.materialModel())
+				.tab(StCreativeTabs.MAIN.getKey())
+				.lang("Wood Ash")
+				.register();
+
+		// 生兽皮
+		RAW_HIDE = StApis.REGISTRATE.item("raw_hide", BasicItem::new)
+				.model(ItemModelGen.materialModel())
+				.tab(StCreativeTabs.MAIN.getKey())
+				.lang("Raw Hide")
 				.register();
 
 		// 草绳

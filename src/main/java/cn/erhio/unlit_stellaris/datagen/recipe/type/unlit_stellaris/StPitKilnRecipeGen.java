@@ -2,6 +2,7 @@ package cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris;
 
 import cn.erhio.unlit_stellaris.api.data.recipe.builder.pit_kiln.PitKilnBatchBuilder;
 import cn.erhio.unlit_stellaris.api.data.recipe.builder.pit_kiln.PitKilnBuilder;
+import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.unlit_stellaris.common.register.item.StPotteryItems;
 import cn.erhio.unlit_stellaris.common.register.item.StTools;
 import cn.erhio.unlit_stellaris.datagen.recipe.StRecipeProvider;
@@ -21,8 +22,6 @@ import java.util.concurrent.CompletableFuture;
  * 坑窑配方生成器
  */
 public class StPitKilnRecipeGen extends StRecipeProvider {
-	private static final ResourceLocation POTTERY = save(PIT_KILN_BATCH + "pottery");
-
 	/**
 	 * 初始化坑窑配方生成器
 	 *
@@ -45,9 +44,9 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 				.igniter(Ingredient.of(StTools.FIRE_DRILL.get(), Items.FLINT_AND_STEEL))
 				.timeSeconds(120)
 				.peakTemperature(750)
-				.save(output, POTTERY);
+				.save(output, PitKilnRecipe.DEFAULT_BATCH);
 
-		basic(output);
+		charcoal(output);
 
 		fire(output, StPotteryItems.DRY_POT, StPotteryItems.FIRED_POT);
 		fire(output, StPotteryItems.DRY_CRUCIBLE, StPotteryItems.FIRED_CRUCIBLE);
@@ -63,11 +62,22 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 		fire(output, StPotteryItems.DRY_FIREBRICK, StPotteryItems.FIRED_FIREBRICK);
 	}
 
-	private static void basic(RecipeOutput output) {
-		// 木炭
+	/**
+	 * 铺草前的可燃原木逐根制炭, 铺草后的两根只作燃料
+	 */
+	private static void charcoal(RecipeOutput output) {
+		ResourceLocation batchId = save("pit_kiln_batch/charcoal");
+		PitKilnBatchBuilder.create()
+				.bedding(SizedIngredient.of(StPotteryItems.STRAW_BUNDLE.get(), 4))
+				.fuel(SizedIngredient.of(ItemTags.LOGS_THAT_BURN, 2))
+				.igniter(Ingredient.of(StTools.FIRE_DRILL.get(), Items.FLINT_AND_STEEL))
+				.timeSeconds(150)
+				.peakTemperature(500)
+				.save(output, batchId);
+
 		PitKilnBuilder.create(Items.CHARCOAL)
-				.ingredient(ItemTags.LOGS)
-				.batch(POTTERY)
+				.ingredient(ItemTags.LOGS_THAT_BURN)
+				.batchId(batchId)
 				.save(output, save(PIT_KILN + "charcoal_from_log"));
 	}
 
@@ -76,8 +86,7 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 	 */
 	private static void fire(RecipeOutput output, ItemEntry<?> dry, ItemEntry<?> result) {
 		PitKilnBuilder.create(result)
-				.ingredient(Ingredient.of(dry.get()))
-				.batch(POTTERY)
+				.ingredient(dry.get())
 				.save(output, save(PIT_KILN + result.getId().getPath()));
 	}
 }

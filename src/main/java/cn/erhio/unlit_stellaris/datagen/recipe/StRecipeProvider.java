@@ -25,7 +25,6 @@ public class StRecipeProvider extends RecipeProvider {
 	protected static final String KNAPPING = "knapping/";
 	protected static final String DRYING = "drying/";
 	protected static final String PIT_KILN = "pit_kiln/";
-	protected static final String PIT_KILN_BATCH = "pit_kiln_batch/";
 
 	/**
 	 * 初始化配方生成器
@@ -48,7 +47,7 @@ public class StRecipeProvider extends RecipeProvider {
 	}
 
 	/**
-	 * 调用合成, 营火烹饪, 打制和晾晒配方生成器
+	 * 生成工作台, 烹饪, 打制, 晾晒和坑窑配方
 	 *
 	 * @param output 配方输出
 	 */

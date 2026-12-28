@@ -18,7 +18,7 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 public class PitKilnBuilder implements IRecipeBuilderSugar<PitKilnBuilder> {
 	private ICondition condition;
 	private Ingredient ingredient;
-	private ResourceLocation batch;
+	private ResourceLocation batchId = PitKilnRecipe.DEFAULT_BATCH;
 
 	private final ItemStack result;
 
@@ -30,32 +30,36 @@ public class PitKilnBuilder implements IRecipeBuilderSugar<PitKilnBuilder> {
 	}
 
 	/**
-	 * 创建单件烧制配方
+	 * 创建单件烧制配方, 默认使用陶器方案
 	 */
 	public static PitKilnBuilder create(ItemStack result) {
 		return new PitKilnBuilder(result);
 	}
 
+	/** 根据成品物品创建单件配方 */
 	public static PitKilnBuilder create(Item result) {
 		return create(result.getDefaultInstance());
 	}
 
+	/** 从注册条目读取成品 */
 	public static PitKilnBuilder create(NonNullSupplier<? extends Item> result) {
 		return create(result.get());
 	}
 
 	/**
-	 * 指定单件干坯或标签
+	 * 指定可入窑的物品或标签
 	 */
 	public PitKilnBuilder ingredient(Ingredient ingredient) {
 		this.ingredient = ingredient;
 		return this;
 	}
 
+	/** 使用指定物品作为原料 */
 	public PitKilnBuilder ingredient(ItemLike item) {
 		return ingredient(Ingredient.of(item));
 	}
 
+	/** 接受标签内的任意原料 */
 	public PitKilnBuilder ingredient(TagKey<Item> tag) {
 		return ingredient(Ingredient.of(tag));
 	}
@@ -63,8 +67,8 @@ public class PitKilnBuilder implements IRecipeBuilderSugar<PitKilnBuilder> {
 	/**
 	 * 指定允许混烧的整窑方案
 	 */
-	public PitKilnBuilder batch(ResourceLocation batch) {
-		this.batch = batch;
+	public PitKilnBuilder batchId(ResourceLocation batchId) {
+		this.batchId = batchId;
 		return this;
 	}
 
@@ -83,11 +87,11 @@ public class PitKilnBuilder implements IRecipeBuilderSugar<PitKilnBuilder> {
 	@Override
 	public void save(RecipeOutput output, ResourceLocation id) {
 		requireNonNull(ingredient, "ingredient", id);
-		requireNonNull(batch, "batch", id);
+		requireNonNull(batchId, "batch_id", id);
 		if (result.isEmpty()) {
 			throw new IllegalArgumentException("Missing pit kiln result " + id);
 		}
-		PitKilnRecipe recipe = new PitKilnRecipe(ingredient, result, batch);
+		PitKilnRecipe recipe = new PitKilnRecipe(ingredient, result, batchId);
 		if (condition == null) {
 			output.accept(id, recipe, null);
 		} else {

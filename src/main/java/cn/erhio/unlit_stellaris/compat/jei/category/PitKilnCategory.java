@@ -63,7 +63,7 @@ public class PitKilnCategory implements IRecipeCategory<RecipeHolder<PitKilnReci
 	@Nullable
 	private PitKilnBatchRecipe batch(RecipeHolder<PitKilnRecipe> holder) {
 		Level level = Minecraft.getInstance().level;
-		return level == null ? null : PitKilnBatchRecipe.find(level, holder.value().getBatch());
+		return level == null ? null : PitKilnBatchRecipe.find(level, holder.value().getBatchId());
 	}
 
 	/** 铺底材料, 燃料和点火工具均按方案轮换显示 */

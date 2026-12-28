@@ -81,10 +81,10 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		for (RecipeHolder<PitKilnRecipe> holder : level.getRecipeManager()
 				.getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
 			PitKilnRecipe recipe = holder.value();
-			if (batchId != null && !batchId.equals(recipe.getBatch())) {
+			if (recipe.isBatch() || (batchId != null && !batchId.equals(recipe.getBatchId()))) {
 				continue;
 			}
-			if (recipe.matches(input, level) && PitKilnBatchRecipe.find(level, recipe.getBatch()) != null
+			if (recipe.matches(input, level) && PitKilnBatchRecipe.find(level, recipe.getBatchId()) != null
 					&& (selected == null || holder.id().compareTo(selected.id()) < 0)) {
 				selected = holder;
 			}
@@ -185,7 +185,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		}
 		PitKilnBatchRecipe batch = getBatch();
 		int slot;
-		if (batch != null && batch.matches(new SingleRecipeInput(held), level)) {
+		if (batch != null && batch.getIgniter().test(held)) {
 			int ignited = igniteNearby(held, batch);
 			if (ignited > 0) {
 				held.hurtAndBreak(ignited, player, LivingEntity.getSlotForHand(hand));
@@ -207,7 +207,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 			if (recipe == null) {
 				return;
 			}
-			batchId = recipe.getBatch();
+			batchId = recipe.getBatchId();
 			slot = clay;
 		} else {
 			return;
@@ -249,7 +249,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 						continue;
 					}
 					PitKilnBatchRecipe nearbyBatch = kiln.getBatch();
-					if (nearbyBatch != null && kiln.ignite(nearbyBatch)) {
+					if (nearbyBatch != null && nearbyBatch.getIgniter().test(igniter) && kiln.ignite(nearbyBatch)) {
 						kiln.refresh();
 						pending.addLast(targetPos);
 						ignited++;

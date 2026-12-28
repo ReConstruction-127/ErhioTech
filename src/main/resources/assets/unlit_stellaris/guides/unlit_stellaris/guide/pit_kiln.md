@@ -16,24 +16,33 @@ item_ids:
     - unlit_stellaris:ceramic_sword_mold
     - unlit_stellaris:ceramic_saw_mold
     - unlit_stellaris:firebrick
+    - minecraft:charcoal
 ---
 
 # Pit Kiln
 
 ## Load the pit
 
-Dig a one-block pit with dirt or another dirt-type block below and on all four sides. Right-click the floor with a dry piece, then right-click the kiln to add more. Fire up to four different pieces together. Wet clay and unshaped dry mold blanks cannot be fired.
+Dig a one-block pit with dirt or another dirt-type block below and on all four sides. Sneak and right-click the floor with the first item to choose what to fire. Keep sneaking and right-click to add more. Finish loading before you lay down the straw.
 
-## Cover the clay
+## Make charcoal
 
-Right-click to add four bundles of straw, then four logs, one at a time. You can mix wood types. Even one piece needs the full batch of fuel.
+Load one to four burnable logs. You can mix wood types, but you cannot add pottery. Sneak and right-click to lay down four bundles of straw, then add two more burnable logs as fuel.
 
-Once the straw is down, you cannot add clay. Before lighting, sneak and right-click with an empty hand to take back the last log, bundle or piece you placed.
+After about 2 minutes and 30 seconds, each log under the straw yields one charcoal. The two logs on top burn away. A full kiln uses six logs and yields four charcoal. Furnaces can no longer make charcoal.
 
-## Fire and unload
+## Fire pottery
 
-Right-click with a fire drill or flint and steel. The fire goes out after about two minutes. Right-click with an empty hand to collect one item at a time. The empty pit can be reused.
+Load one to four dry pieces. Different shapes can share a kiln. Wet clay and unshaped dry mold blanks cannot be fired. Sneak and right-click to add four bundles of straw, then four logs. Firing takes about two minutes.
 
-Rain and snow do not interrupt firing. Breaking the kiln, floor or any side wall during firing returns the dry pieces but costs all the fuel.
+## Light and unload
+
+Before lighting, sneak and right-click with an empty hand to take back the last item you placed.
+
+Right-click with a fire drill or flint and steel. Fire spreads through ready kilns on the same level, including diagonals. The number of kilns lit cannot exceed the tool’s remaining durability. Standing on a burning kiln hurts.
+
+Once the fire goes out, right-click with an empty hand to collect one item at a time. The empty pit can be reused.
+
+Rain and snow do not interrupt firing. Breaking the kiln, floor or any side wall during firing returns the items under the straw but costs all the fuel.
 
 You can fire pots, crucibles, tuyeres, firebricks and molds for ingots, pickaxe heads, axe heads, hammer heads, shovel heads, hoe heads, sword blades and saw blades.

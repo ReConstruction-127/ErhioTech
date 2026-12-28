@@ -30,21 +30,11 @@ public class FlintsMakeFire {
 		InteractionHand hand = event.getHand();
 		ItemStack stack = event.getItemStack();
 
-		if (checkItem(player)) {
-			BlockHitResult result = new BlockHitResult(
-					player.position(),
-					face,
-					pos,
-					false
-			);
+		ItemStack flintAndSteel = Items.FLINT_AND_STEEL.getDefaultInstance();
 
-			UseOnContext context = new UseOnContext(
-					level,
-					player,
-					hand,
-					Items.FLINT_AND_STEEL.getDefaultInstance(),
-					result
-			);
+		if (checkItem(player)) {
+			BlockHitResult result = new BlockHitResult(player.position(), face, pos, false);
+			UseOnContext context = new UseOnContext(level, player, hand, flintAndSteel, result);
 
 			player.swing(hand);
 			level.playSound(

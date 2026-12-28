@@ -33,6 +33,8 @@ public class StMaterials {
 				.ingot()
 				.plate()
 				.nugget()
+				.rawOre()
+				.rawBlock()
 				.block()
 				.molten();
 	}

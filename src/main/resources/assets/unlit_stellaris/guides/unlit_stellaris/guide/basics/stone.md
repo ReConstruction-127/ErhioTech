@@ -19,7 +19,7 @@ Surface stone resources can be picked up by hand. A flint pickaxe can also mine 
 
 Cobblestone, andesite, basalt, diorite, granite and deepslate pieces share the same stone-piece material group. They can be mixed for knapping.
 
-<Image src="/images/pieces.png" title="Loose stone pieces on the ground" scale="0.5"></Image>
+<Image src="/images/pieces.png" title="Loose stone pieces on the ground"></Image>
 
 <BlockImage id="unlit_stellaris:loose_stone" scale="3"></BlockImage>
 

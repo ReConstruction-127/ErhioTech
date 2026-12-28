@@ -1,0 +1,37 @@
+package cn.erhio.unlit_stellaris.compat.jei.api;
+
+import cn.erhio.unlit_stellaris.common.recipe.drying.DryingRecipe;
+import cn.erhio.unlit_stellaris.common.recipe.knapping.KnappingRecipe;
+import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
+import cn.erhio.unlit_stellaris.common.register.StRecipeTypes;
+import lombok.experimental.UtilityClass;
+import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+
+/**
+ * 将模组配方类型对应到 JEI 分类
+ */
+@UtilityClass
+public class JeiRecipeType {
+	public final RecipeType<RecipeHolder<KnappingRecipe>> KNAPPING;
+	public final RecipeType<RecipeHolder<DryingRecipe>> DRYING;
+	public final RecipeType<RecipeHolder<PitKilnRecipe>> PIT_KILN;
+
+	static {
+		KNAPPING = addType(StRecipeTypes.KNAPPING.getRecipeType());
+		DRYING = addType(StRecipeTypes.DRYING.getRecipeType());
+		PIT_KILN = addType(StRecipeTypes.PIT_KILN.getRecipeType());
+	}
+
+	/**
+	 * 从游戏配方类型创建 JEI 配方类型
+	 *
+	 * @param <T>    对应的配方类
+	 * @param recipe 游戏配方类型
+	 * @return 使用配方条目的 JEI 配方类型
+	 */
+	private <T extends Recipe<?>> RecipeType<RecipeHolder<T>> addType(net.minecraft.world.item.crafting.RecipeType<T> recipe) {
+		return RecipeType.createFromVanilla(recipe);
+	}
+}

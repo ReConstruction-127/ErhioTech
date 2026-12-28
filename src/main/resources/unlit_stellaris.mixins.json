@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "cn.erhio.unlit_stellaris.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"vanilla.CampfireBlockMixin",
+		"vanilla.CampfireBlockEntityMixin"
+	],
+	"client": [
+		"vanilla.client.CampfireRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

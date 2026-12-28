@@ -52,4 +52,4 @@ ordering = "BEFORE"
 side = "BOTH"
 
 [[mixins]]
-config = "erhiotech.mixins.json"
+config = "${mod_id}.mixins.json"

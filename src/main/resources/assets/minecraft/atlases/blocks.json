@@ -2,7 +2,7 @@
 	"sources": [
 		{
 			"type": "neoforge:namespaced_directory",
-			"namespace": "erhiotech",
+			"namespace": "unlit_stellaris",
 			"source": "fluid",
 			"prefix": "fluid/"
 		}

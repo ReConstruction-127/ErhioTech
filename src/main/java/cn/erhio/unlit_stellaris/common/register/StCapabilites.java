@@ -1,8 +1,10 @@
 package cn.erhio.unlit_stellaris.common.register;
 
 import cn.erhio.unlit_stellaris.UnlitStellaris;
+import cn.erhio.unlit_stellaris.api.item.tool.capability.ThermalContainerFluidHandler;
 import cn.erhio.unlit_stellaris.api.register.builder.port.PortEntry;
 import cn.erhio.unlit_stellaris.common.multiblock.port.StPortBlockEntity;
+import cn.erhio.unlit_stellaris.common.register.item.StPotteryItems;
 import cn.howxu.mmcr.registry.ModBlockEntities;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -25,6 +27,18 @@ public class StCapabilites {
 	public static void register(RegisterCapabilitiesEvent event) {
 		addDryingRack(event);
 		addPorts(event);
+		addThermalContainers(event);
+	}
+
+	/**
+	 * 将温度受限的流体容器物品的流体处理器提供给自动化设备
+	 *
+	 * @param event NeoForge 能力注册事件
+	 */
+	private static void addThermalContainers(RegisterCapabilitiesEvent event) {
+		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> {
+			return new ThermalContainerFluidHandler(stack);
+		}, StPotteryItems.FIRED_POT.get());
 	}
 
 	/**

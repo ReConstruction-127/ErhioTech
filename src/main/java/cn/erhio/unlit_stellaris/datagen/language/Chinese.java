@@ -314,7 +314,8 @@ public class Chinese {
 	private static void addMessage(ChineseLangProvider provider) {
 		provider.add(StTranKeys.langKey("campfire", "ash"), "草木灰 %s/%s");
 		provider.add(StTranKeys.langKey("campfire", "collect"), "潜行空手右击收灰");
-		provider.add(StTranKeys.MESSAGE_NEEDS_FUEL, "请先给营火添加燃料。");
+		provider.add(StTranKeys.MESSAGE_NEEDS_FUEL, "请先给营火添加燃料");
+		provider.add(StTranKeys.MESSAGE_TOO_HOT, "这个流体太热了!");
 	}
 
 	/**

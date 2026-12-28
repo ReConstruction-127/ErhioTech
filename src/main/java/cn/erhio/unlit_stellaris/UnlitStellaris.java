@@ -36,6 +36,8 @@ public class UnlitStellaris {
 		StFluids.init();
 		StRecipeTypes.init();
 		StConditionTypes.init(bus);
+
+		StDataComponents.init(bus);
 		StCreativeTabs.init(bus);
 	}
 

@@ -117,6 +117,7 @@ public class English {
 		provider.add(StTranKeys.langKey("campfire", "ash"), "Wood ash %s/%s");
 		provider.add(StTranKeys.langKey("campfire", "collect"), "Sneak and right-click with an empty hand to collect");
 		provider.add(StTranKeys.MESSAGE_NEEDS_FUEL, "Add fuel before relighting the campfire.");
+		provider.add(StTranKeys.MESSAGE_TOO_HOT, "This fluid is too HOT!");
 	}
 
 	/**

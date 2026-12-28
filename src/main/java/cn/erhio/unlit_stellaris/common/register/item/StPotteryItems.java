@@ -3,8 +3,10 @@ package cn.erhio.unlit_stellaris.common.register.item;
 import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.api.client.model.ItemModelGen;
 import cn.erhio.unlit_stellaris.api.item.BasicItem;
+import cn.erhio.unlit_stellaris.common.item.tool.CeramicPotItem;
 import cn.erhio.unlit_stellaris.common.register.StCreativeTabs;
 import com.tterrag.registrate.util.entry.ItemEntry;
+import net.minecraft.world.level.material.Fluids;
 
 /**
  * 黏土塑形, 晾晒和烧陶材料的注册入口
@@ -153,7 +155,7 @@ public class StPotteryItems {
 	/**
 	 * 陶罐
 	 */
-	public static final ItemEntry<BasicItem> FIRED_POT;
+	public static final ItemEntry<CeramicPotItem> FIRED_POT;
 
 	/**
 	 * 陶坩埚
@@ -253,7 +255,12 @@ public class StPotteryItems {
 		FIRE_CLAY_BALL = register("fire_clay_ball", "Fire Clay Ball");
 		STRAW_BUNDLE = register("straw_bundle", "Bundle of Straw");
 
-		FIRED_POT = fired("ceramic_pot", "Ceramic Pot", DRY_POT);
+		FIRED_POT = StApis.REGISTRATE.item("ceramic_pot", CeramicPotItem::new)
+				.model(ItemModelGen.fluidContainer(Fluids.WATER))
+				.tab(StCreativeTabs.MAIN.getKey())
+				.lang("Ceramic Pot")
+				.register();
+
 		FIRED_CRUCIBLE = fired("ceramic_crucible", "Ceramic Crucible", DRY_CRUCIBLE);
 		FIRED_TUYERE = fired("ceramic_tuyere", "Ceramic Tuyere", DRY_TUYERE);
 		FIRED_INGOT_MOLD = fired("ceramic_ingot_mold", "Ceramic Ingot Mold", DRY_INGOT_MOLD);

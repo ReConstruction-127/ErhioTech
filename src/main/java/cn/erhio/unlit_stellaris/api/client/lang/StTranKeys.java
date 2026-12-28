@@ -22,7 +22,8 @@ public class StTranKeys {
 			TOOLTIP_DRYING_MOLDING;
 
 	public static final String
-			MESSAGE_NEEDS_FUEL;
+			MESSAGE_NEEDS_FUEL,
+			MESSAGE_TOO_HOT;
 
 	static {
 		MAIN_TAB = setCreativeTabKey("main");
@@ -41,6 +42,7 @@ public class StTranKeys {
 		TOOLTIP_DRYING_MOLDING = langKey("tooltip", "drying_molding");
 
 		MESSAGE_NEEDS_FUEL = langKey("message", "needs_fuel");
+		MESSAGE_TOO_HOT = langKey("message", "too_hot");
 	}
 
 	/**

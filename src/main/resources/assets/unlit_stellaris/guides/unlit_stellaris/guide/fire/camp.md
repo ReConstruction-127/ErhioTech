@@ -14,7 +14,7 @@ item_ids:
 
 The fire drill uses sticks, grass rope and a plank. A campfire uses sticks, logs and plant fiber at a crafting table.
 
-Campfires are placed unlit. Use a fire drill or flint and steel to light one.
+Campfires start unlit. If the campfire has fuel and is not waterlogged, right-click it with a fire drill or flint and steel. With flint in both hands, each right-click has a 25% chance to light it.
 
 <Row>
     <RecipeFor id="unlit_stellaris:fire_drill"></RecipeFor>

@@ -6,6 +6,7 @@ import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.unlit_stellaris.common.register.item.StPotteryItems;
 import cn.erhio.unlit_stellaris.common.register.item.StTools;
 import cn.erhio.unlit_stellaris.datagen.recipe.StRecipeProvider;
+import cn.erhio.unlit_stellaris.tags.StMaterialTags;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -14,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 import java.util.concurrent.CompletableFuture;
@@ -41,7 +43,7 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 		PitKilnBatchBuilder.create()
 				.bedding(SizedIngredient.of(StPotteryItems.STRAW_BUNDLE.get(), 4))
 				.fuel(SizedIngredient.of(ItemTags.LOGS, 4))
-				.igniter(Ingredient.of(StTools.FIRE_DRILL.get(), Items.FLINT_AND_STEEL))
+				.igniter(igniters())
 				.timeSeconds(120)
 				.peakTemperature(750)
 				.save(output, PitKilnRecipe.DEFAULT_BATCH);
@@ -63,6 +65,14 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 	}
 
 	/**
+	 * 烧陶和制炭共用的点火工具与双手燧石
+	 */
+	private static Ingredient igniters() {
+		return CompoundIngredient.of(Ingredient.of(StTools.FIRE_DRILL.get(), Items.FLINT_AND_STEEL),
+				Ingredient.of(StMaterialTags.FLINTS));
+	}
+
+	/**
 	 * 铺草前的可燃原木逐根制炭, 铺草后的两根只作燃料
 	 */
 	private static void charcoal(RecipeOutput output) {
@@ -70,7 +80,7 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 		PitKilnBatchBuilder.create()
 				.bedding(SizedIngredient.of(StPotteryItems.STRAW_BUNDLE.get(), 4))
 				.fuel(SizedIngredient.of(ItemTags.LOGS_THAT_BURN, 2))
-				.igniter(Ingredient.of(StTools.FIRE_DRILL.get(), Items.FLINT_AND_STEEL))
+				.igniter(igniters())
 				.timeSeconds(150)
 				.peakTemperature(500)
 				.save(output, batchId);

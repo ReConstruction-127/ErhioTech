@@ -1,5 +1,7 @@
 package cn.erhio.unlit_stellaris.datagen.recipe.type.vanilla;
 
+import cn.erhio.unlit_stellaris.api.block.architecture.wood.WoodBlock;
+import cn.erhio.unlit_stellaris.api.block.architecture.wood.WoodTypes;
 import cn.erhio.unlit_stellaris.common.recipe.imprinting.ImprintingRecipe;
 import cn.erhio.unlit_stellaris.common.register.StItems;
 import cn.erhio.unlit_stellaris.common.register.block.FunctionalBlocks;
@@ -23,6 +25,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -498,92 +501,36 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	 * @param output 配方输出
 	 */
 	private static void addPlanks(RecipeOutput output) {
-		// 金合欢原木 -> 2 块金合欢木板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.ACACIA_PLANKS, 2)
-				.group("planks")
-				.requires(ItemTags.ACACIA_LOGS)
-				.requires(StToolTags.PLANK_AXES)
-				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/acacia_planks"));
+		List<WoodBlock> types = List.of(
+				WoodTypes.ACACIA,
+				WoodTypes.BAMBOO,
+				WoodTypes.BIRCH,
+				WoodTypes.CHERRY,
+				WoodTypes.CRIMSON,
+				WoodTypes.DARK_OAK,
+				WoodTypes.JUNGLE,
+				WoodTypes.MANGROVE,
+				WoodTypes.OAK,
+				WoodTypes.SPRUCE,
+				WoodTypes.WARPED
+		);
+		types.forEach((wood) -> {
+			addPlank(output, wood);
+		});
+	}
 
-		// 竹块 -> 2 块竹板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.BAMBOO_PLANKS, 2)
+	/**
+	 * 生成指定树种的木板加工配方
+	 *
+	 * @param output 配方输出
+	 * @param wood   木材类型
+	 */
+	private static void addPlank(RecipeOutput output, WoodBlock wood) {
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, wood.getPlank(), 2)
 				.group("planks")
-				.requires(ItemTags.BAMBOO_BLOCKS)
+				.requires(wood.getLogTag())
 				.requires(StToolTags.PLANK_AXES)
 				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/bamboo_planks"));
-
-		// 白桦原木 -> 2 块白桦木板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.BIRCH_PLANKS, 2)
-				.group("planks")
-				.requires(ItemTags.BIRCH_LOGS)
-				.requires(StToolTags.PLANK_AXES)
-				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/birch_planks"));
-
-		// 樱花原木 -> 2 块樱花木板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.CHERRY_PLANKS, 2)
-				.group("planks")
-				.requires(ItemTags.CHERRY_LOGS)
-				.requires(StToolTags.PLANK_AXES)
-				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/cherry_planks"));
-
-		// 绯红菌柄 -> 2 块绯红木板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.CRIMSON_PLANKS, 2)
-				.group("planks")
-				.requires(ItemTags.CRIMSON_STEMS)
-				.requires(StToolTags.PLANK_AXES)
-				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/crimson_planks"));
-
-		// 深色橡木原木 -> 2 块深色橡木木板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.DARK_OAK_PLANKS, 2)
-				.group("planks")
-				.requires(ItemTags.DARK_OAK_LOGS)
-				.requires(StToolTags.PLANK_AXES)
-				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/dark_oak_planks"));
-
-		// 丛林原木 -> 2 块丛林木板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.JUNGLE_PLANKS, 2)
-				.group("planks")
-				.requires(ItemTags.JUNGLE_LOGS)
-				.requires(StToolTags.PLANK_AXES)
-				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/jungle_planks"));
-
-		// 红树原木 -> 2 块红树木板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.MANGROVE_PLANKS, 2)
-				.group("planks")
-				.requires(ItemTags.MANGROVE_LOGS)
-				.requires(StToolTags.PLANK_AXES)
-				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/mangrove_planks"));
-
-		// 橡木原木 -> 2 块橡木木板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.OAK_PLANKS, 2)
-				.group("planks")
-				.requires(ItemTags.OAK_LOGS)
-				.requires(StToolTags.PLANK_AXES)
-				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/oak_planks"));
-
-		// 云杉原木 -> 2 块云杉木板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.SPRUCE_PLANKS, 2)
-				.group("planks")
-				.requires(ItemTags.SPRUCE_LOGS)
-				.requires(StToolTags.PLANK_AXES)
-				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/spruce_planks"));
-
-		// 诡异菌柄 -> 2 块诡异木板
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.WARPED_PLANKS, 2)
-				.group("planks")
-				.requires(ItemTags.WARPED_STEMS)
-				.requires(StToolTags.PLANK_AXES)
-				.unlockedBy("axe", has(StToolTags.PLANK_AXES))
-				.save(output, save(SHAPELESS + "material/planks/warped_planks"));
+				.save(output, save(SHAPELESS + "material/planks/" + wood.getName() + "_planks"));
 	}
 }

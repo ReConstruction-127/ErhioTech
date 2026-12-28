@@ -108,7 +108,7 @@ public class ArchitectureBlockBuilder<T extends Block> extends AbstractBuilder<B
 		this.registrate = registrate;
 		this.factory = factory;
 		propertiesModifier = NonNullUnaryOperator.identity();
-		tab = StCreativeTabs.MAIN.getKey();
+		tab = StCreativeTabs.ARCHITECTURES.getKey();
 	}
 
 	/**

@@ -3,32 +3,40 @@ package cn.erhio.unlit_stellaris.common.register.multiblock;
 import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.api.register.builder.port.PortEntry;
 import cn.erhio.unlit_stellaris.common.multiblock.port.CokeOvenKind;
+import cn.erhio.unlit_stellaris.common.multiblock.port.EarthKilnKind;
 import cn.erhio.unlit_stellaris.common.multiblock.port.StPortBlockEntity;
 import cn.howxu.mmcr.internal.port.ItemBusSize;
 import cn.howxu.mmcr.util.IOType;
 
-/**
- * 供多方块机器使用的物品端口注册入口
- */
 public class StPorts {
 	/**
-	 * 采用微型物品总线规格且声明为输入的焦炉端口
+	 * 焦炉仓
 	 */
 	public static final PortEntry COKE_OVEN_BUS;
 
+	/**
+	 * 土窑仓
+	 */
+	public static final PortEntry EARTH_KILN_BUS;
+
 	static {
-		// 焦炉物品总线
+		// 焦炉
 		COKE_OVEN_BUS = StApis.REGISTRATE.port("coke_oven_bus")
 				.ioType(IOType.INPUT)
 				.itemBus(ItemBusSize.TINY)
 				.entityFactory(StPortBlockEntity::new)
 				.kindFactory(CokeOvenKind::new)
 				.register();
+
+		// 土窑
+		EARTH_KILN_BUS = StApis.REGISTRATE.port("earth_kiln_bus")
+				.ioType(IOType.INPUT)
+				.itemBus(ItemBusSize.SMALL)
+				.entityFactory(StPortBlockEntity::new)
+				.kindFactory(EarthKilnKind::new)
+				.register();
 	}
 
-	/**
-	 * 触发焦炉物品总线的注册
-	 */
 	public static void init() {
 	}
 }

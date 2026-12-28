@@ -26,13 +26,13 @@ public class PortBuilder {
 	 * 输入输出方向
 	 */
 	@Nullable
-	private IOType ioType;
+	private IOType type;
 
 	/**
 	 * 总线档位
 	 */
 	@Nullable
-	private ItemBusSize itemBusSize;
+	private ItemBusSize size;
 
 	/**
 	 * 端口家族
@@ -62,22 +62,22 @@ public class PortBuilder {
 	/**
 	 * 设置输入输出方向
 	 *
-	 * @param ioType 输入输出方向
+	 * @param type 输入输出方向
 	 * @return 当前构建器
 	 */
-	public PortBuilder ioType(IOType ioType) {
-		this.ioType = ioType;
+	public PortBuilder ioType(IOType type) {
+		this.type = type;
 		return this;
 	}
 
 	/**
 	 * 设置物品总线档位
 	 *
-	 * @param itemBusSize 总线档位
+	 * @param size 总线档位
 	 * @return 当前构建器
 	 */
-	public PortBuilder itemBus(ItemBusSize itemBusSize) {
-		this.itemBusSize = itemBusSize;
+	public PortBuilder itemBus(ItemBusSize size) {
+		this.size = size;
 		return this;
 	}
 
@@ -106,22 +106,22 @@ public class PortBuilder {
 	/**
 	 * 设置方块实体工厂
 	 *
-	 * @param entityFactory 方块实体工厂
+	 * @param factory 方块实体工厂
 	 * @return 当前构建器
 	 */
-	public PortBuilder entityFactory(BlockEntityType.BlockEntitySupplier<? extends BlockEntity> entityFactory) {
-		this.entityFactory = entityFactory;
+	public PortBuilder entityFactory(BlockEntityType.BlockEntitySupplier<? extends BlockEntity> factory) {
+		entityFactory = factory;
 		return this;
 	}
 
 	/**
 	 * 设置端口类型工厂
 	 *
-	 * @param kindFactory 端口类型工厂
+	 * @param factory 端口类型工厂
 	 * @return 当前构建器
 	 */
-	public PortBuilder kindFactory(PortKindFactory kindFactory) {
-		this.kindFactory = Objects.requireNonNull(kindFactory, "Port kind factory is null: " + id);
+	public PortBuilder kindFactory(PortKindFactory factory) {
+		kindFactory = Objects.requireNonNull(factory, "Port kind factory is null: " + id);
 		return this;
 	}
 
@@ -131,9 +131,9 @@ public class PortBuilder {
 	 * @return 端口注册项
 	 */
 	public PortEntry register() {
-		Objects.requireNonNull(ioType, "Port is missing io type: " + id);
+		Objects.requireNonNull(type, "Port is missing io type: " + id);
 		Objects.requireNonNull(entityFactory, "Port is missing entity factory: " + id);
-		PortKind kind = kindFactory.create(id, ioType, itemBusSize, List.copyOf(families), entityFactory);
+		PortKind kind = kindFactory.create(id, type, size, List.copyOf(families), entityFactory);
 		PortKinds.register(kind);
 		PortEntry entry = new PortEntry(kind);
 		PortEntry.add(entry);

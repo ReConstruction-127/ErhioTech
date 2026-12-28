@@ -1,6 +1,6 @@
 package cn.erhio.unlit_stellaris.compat.jei.category;
 
-import cn.erhio.unlit_stellaris.api.StTranKeys;
+import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.common.block.pit_kiln.PitKilnBlockEntity;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnBatchRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;

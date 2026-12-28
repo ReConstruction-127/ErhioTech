@@ -1,6 +1,6 @@
 package cn.erhio.unlit_stellaris.client.knapping;
 
-import cn.erhio.unlit_stellaris.api.StTranKeys;
+import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.common.recipe.knapping.KnappingCatalyst;
 import cn.erhio.unlit_stellaris.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.unlit_stellaris.network.KnappingPayload;

@@ -1,6 +1,6 @@
 package cn.erhio.unlit_stellaris.datagen.language;
 
-import cn.erhio.unlit_stellaris.api.StTranKeys;
+import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.api.client.lang.ChineseLangProvider;
 import cn.erhio.unlit_stellaris.api.register.builder.block.architecture.ArchitectureEntry;
 import cn.erhio.unlit_stellaris.api.register.builder.block.ore.OreEntry;

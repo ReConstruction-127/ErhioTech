@@ -1,7 +1,7 @@
 package cn.erhio.unlit_stellaris.common.register;
 
 import cn.erhio.unlit_stellaris.UnlitStellaris;
-import cn.erhio.unlit_stellaris.api.StTranKeys;
+import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.common.register.block.ArchitectureBlocks;
 import cn.erhio.unlit_stellaris.common.register.block.FunctionalBlocks;
 import cn.erhio.unlit_stellaris.common.register.item.StTools;

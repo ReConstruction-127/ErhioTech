@@ -1,7 +1,7 @@
 package cn.erhio.unlit_stellaris.compat.jade.provider;
 
 import cn.erhio.unlit_stellaris.api.StApis;
-import cn.erhio.unlit_stellaris.api.StTranKeys;
+import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.common.block.drying_rack.DryingRackBlockEntity;
 import cn.erhio.unlit_stellaris.compat.jade.element.DryingSlotElement;
 import net.minecraft.network.chat.Component;

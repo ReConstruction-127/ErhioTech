@@ -18,7 +18,7 @@ public class HasItemCondition implements ICondition {
 	private final Optional<ResourceLocation> item;
 	private final Optional<TagKey<Item>> tag;
 
-	public HasItemCondition(Optional<ResourceLocation> item, Optional<TagKey<Item>> tag) {
+	private HasItemCondition(Optional<ResourceLocation> item, Optional<TagKey<Item>> tag) {
 		if (item.isPresent() == tag.isPresent()) {
 			throw new IllegalArgumentException("'has_item' requires exactly one of 'item' or 'tag' to be specified.");
 		}

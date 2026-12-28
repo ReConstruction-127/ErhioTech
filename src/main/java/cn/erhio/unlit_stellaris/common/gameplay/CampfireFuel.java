@@ -1,7 +1,7 @@
 package cn.erhio.unlit_stellaris.common.gameplay;
 
 import cn.erhio.unlit_stellaris.api.StApis;
-import cn.erhio.unlit_stellaris.api.StTranKeys;
+import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.common.register.StItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;

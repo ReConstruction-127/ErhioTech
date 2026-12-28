@@ -1,4 +1,4 @@
-package cn.erhio.unlit_stellaris.api;
+package cn.erhio.unlit_stellaris.api.client.lang;
 
 import cn.erhio.unlit_stellaris.UnlitStellaris;
 
@@ -30,7 +30,6 @@ public class StTranKeys {
 		ARCHITECTURE_TAB = setCreativeTabKey("architecture");
 		FUNCTIONAL_TAB = setCreativeTabKey("functional");
 		MACHINE_TAB = setCreativeTabKey("machines");
-
 
 		JADE_PLUGIN = String.format("config.jade.plugin_%s", UnlitStellaris.MODID);
 		JADE_CAMPFIRE_TIME = String.format("%s.campfire_time", JADE_PLUGIN);

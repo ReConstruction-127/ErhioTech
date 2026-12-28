@@ -1,6 +1,6 @@
 package cn.erhio.unlit_stellaris.datagen.language;
 
-import cn.erhio.unlit_stellaris.api.StTranKeys;
+import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.api.client.lang.EnglishLangProvider;
 import cn.erhio.unlit_stellaris.api.register.builder.item.tool.ToolType;
 import cn.erhio.unlit_stellaris.common.register.StCreativeTabs;

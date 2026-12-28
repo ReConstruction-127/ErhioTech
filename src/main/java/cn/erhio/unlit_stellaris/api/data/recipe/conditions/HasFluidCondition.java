@@ -18,7 +18,7 @@ public class HasFluidCondition implements ICondition {
 	private final Optional<ResourceLocation> fluid;
 	private final Optional<TagKey<Fluid>> tag;
 
-	public HasFluidCondition(Optional<ResourceLocation> fluid, Optional<TagKey<Fluid>> tag) {
+	private HasFluidCondition(Optional<ResourceLocation> fluid, Optional<TagKey<Fluid>> tag) {
 		if (fluid.isPresent() == tag.isPresent()) {
 			throw new IllegalArgumentException("'has_fluid' requires exactly one of 'fluid' or 'tag' to be specified.");
 		}

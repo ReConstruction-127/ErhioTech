@@ -7,7 +7,6 @@ import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.client.model.generators.loaders.DynamicFluidContainerModelBuilder;
 
 public class ItemModelGen {
@@ -119,20 +118,6 @@ public class ItemModelGen {
 			provider.withExistingParent(context.getName(), StApis.loadNeoForge("item/bucket_drip"))
 					.customLoader(DynamicFluidContainerModelBuilder::begin)
 					.fluid(context.getEntry().content);
-		};
-	}
-
-	/**
-	 * 生成动态流体容器模型, 流体为占位显示
-	 *
-	 * @param fluid 占位流体
-	 * @return 物品模型生成器
-	 */
-	public static <T extends Item> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> fluidContainer(Fluid fluid) {
-		return (context, provider) -> {
-			provider.withExistingParent(context.getName(), StApis.loadNeoForge("item/bucket_drip"))
-					.customLoader(DynamicFluidContainerModelBuilder::begin)
-					.fluid(fluid);
 		};
 	}
 }

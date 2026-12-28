@@ -38,7 +38,7 @@ public class StCapabilites {
 	private static void addThermalContainers(RegisterCapabilitiesEvent event) {
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> {
 			return new ThermalContainerFluidHandler(stack);
-		}, StPotteryItems.FIRED_POT.get());
+		}, StPotteryItems.CERAMIC_POT.get());
 	}
 
 	/**

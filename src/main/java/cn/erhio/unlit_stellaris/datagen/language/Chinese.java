@@ -139,7 +139,7 @@ public class Chinese {
 		provider.addItem(StPotteryItems.DRY_FIREBRICK, "干耐火泥砖坯");
 		provider.addItem(StPotteryItems.FIRE_CLAY_BALL, "耐火黏土球");
 		provider.addItem(StPotteryItems.STRAW_BUNDLE, "干草束");
-		provider.addItem(StPotteryItems.FIRED_POT, "陶罐");
+		provider.addItem(StPotteryItems.CERAMIC_POT, "陶罐");
 		provider.addItem(StPotteryItems.FIRED_CRUCIBLE, "陶坩埚");
 		provider.addItem(StPotteryItems.FIRED_TUYERE, "陶鼓风管");
 		provider.addItem(StPotteryItems.FIRED_INGOT_MOLD, "陶制锭模");
@@ -304,6 +304,7 @@ public class Chinese {
 		provider.add(StTranKeys.TOOLTIP_BURN_AVAILABLE, "可燃烧时间：%s");
 		provider.add(StTranKeys.TOOLTIP_DRYING_SECONDS, "%s 秒");
 		provider.add(StTranKeys.TOOLTIP_DRYING_MOLDING, "发霉倒计时：%s");
+		provider.add(StTranKeys.TOOLTIP_MAX_TEMPERATURE, "可承受最高温度: %s K");
 	}
 
 	/**

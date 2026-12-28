@@ -1,7 +1,10 @@
 package cn.erhio.unlit_stellaris.api.item.tool;
 
 import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
+import cn.erhio.unlit_stellaris.api.client.tooltip.TooltipsContext;
+import cn.erhio.unlit_stellaris.api.item.BasicItem;
 import cn.erhio.unlit_stellaris.common.register.StDataComponents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,7 +19,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.level.ClipContext;
@@ -33,11 +35,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.common.SoundActions;
-import net.neoforged.neoforge.fluids.CauldronFluidContent;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.FluidUtil;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import net.neoforged.neoforge.fluids.*;
 
 import java.util.Optional;
 
@@ -48,7 +46,7 @@ import java.util.Optional;
  * 取放流体的流程与桶一致, 交互对象是温度超过上限的流体时直接拦截交互
  * </p>
  */
-public abstract class ThermalContainerItem extends Item {
+public abstract class ThermalContainerItem extends BasicItem {
 	/**
 	 * 容器容量, 与桶相同
 	 */
@@ -56,6 +54,29 @@ public abstract class ThermalContainerItem extends Item {
 
 	public ThermalContainerItem(Properties properties) {
 		super(properties);
+	}
+
+	@Override
+	public void addTooltips(TooltipsContext context) {
+		context.add(Component.translatable(
+				StTranKeys.TOOLTIP_MAX_TEMPERATURE,
+				Component.literal(String.valueOf(getMaxTemperature(context.getStack())))
+						.withStyle(ChatFormatting.GOLD)
+		).withStyle(ChatFormatting.GRAY));
+	}
+
+	@Override
+	public Component getName(ItemStack stack) {
+		FluidStack fluid = getContainedFluid(stack);
+
+		if (fluid.isEmpty()) {
+			return super.getName(stack);
+		}
+
+		return super.getName(stack).copy()
+				.append(" (")
+				.append(fluid.getHoverName().copy().withStyle(ChatFormatting.GOLD))
+				.append(")");
 	}
 
 	/**

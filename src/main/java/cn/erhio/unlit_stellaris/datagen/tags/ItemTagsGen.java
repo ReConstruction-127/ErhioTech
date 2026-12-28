@@ -4,6 +4,8 @@ import cn.erhio.unlit_stellaris.common.register.StItems;
 import cn.erhio.unlit_stellaris.common.register.item.StPieceItems;
 import cn.erhio.unlit_stellaris.common.register.item.StTools;
 import cn.erhio.unlit_stellaris.tags.StItemTags;
+import cn.erhio.unlit_stellaris.tags.StMaterialTags;
+import cn.erhio.unlit_stellaris.tags.StToolTags;
 import com.tterrag.registrate.providers.RegistrateItemTagsProvider;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
@@ -19,7 +21,7 @@ public class ItemTagsGen {
 	 */
 	public static void addItemTags(RegistrateItemTagsProvider provider) {
 		// 燧石斧和石斧可用于木板合成
-		provider.addTag(StItemTags.PLANK_AXES)
+		provider.addTag(StToolTags.PLANK_AXES)
 				.add(StTools.FLINT_AXE.get())
 				.add(StTools.STONE_AXE.get());
 
@@ -40,7 +42,7 @@ public class ItemTagsGen {
 				.add(StItems.GRASS_ROPE.get());
 
 		// 将原版燧石加入通用燧石标签
-		provider.addTag(StItemTags.FLINTS)
+		provider.addTag(StMaterialTags.FLINTS)
 				.add(Items.FLINT);
 	}
 }

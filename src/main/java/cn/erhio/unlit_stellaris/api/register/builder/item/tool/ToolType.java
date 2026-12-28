@@ -1,7 +1,7 @@
 package cn.erhio.unlit_stellaris.api.register.builder.item.tool;
 
 import cn.erhio.unlit_stellaris.api.data.tags.TagsBuilder;
-import cn.erhio.unlit_stellaris.tags.StItemTags;
+import cn.erhio.unlit_stellaris.tags.StToolTags;
 import lombok.Getter;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -11,7 +11,7 @@ import java.util.Locale;
 
 @Getter
 public enum ToolType {
-	HAMMER(StItemTags.HAMMER, 1.35F, -3.0F, -3.0F),
+	HAMMER(StToolTags.HAMMER, 1.35F, -3.0F, -3.0F),
 	AXE(ItemTags.AXES, 1.65F, -2.0F, -3.0F),
 	PICKAXE(ItemTags.PICKAXES, 1.35F, -2.0F, -1.0F),
 	SHOVEL(ItemTags.SHOVELS, 1.9F, -3.5F, -2.5F),

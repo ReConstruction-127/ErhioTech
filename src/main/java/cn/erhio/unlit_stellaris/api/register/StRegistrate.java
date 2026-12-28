@@ -1,6 +1,5 @@
 package cn.erhio.unlit_stellaris.api.register;
 
-import cn.erhio.unlit_stellaris.api.block.architecture.ArchitectureBlock;
 import cn.erhio.unlit_stellaris.api.item.BasicItem;
 import cn.erhio.unlit_stellaris.api.register.builder.block.StBlockBuilder;
 import cn.erhio.unlit_stellaris.api.register.builder.block.architecture.ArchitectureBlockBuilder;
@@ -79,7 +78,7 @@ public class StRegistrate extends AbstractRegistrate<StRegistrate> {
 	 * @param factory 方块工厂
 	 * @return 建筑方块构建器
 	 */
-	public <T extends ArchitectureBlock> ArchitectureBlockBuilder<T> architecture(String name, NonNullFunction<BlockBehaviour.Properties, T> factory) {
+	public <T extends Block> ArchitectureBlockBuilder<T> architecture(String name, NonNullFunction<BlockBehaviour.Properties, T> factory) {
 		return entry(name, (callback) -> {
 			return new ArchitectureBlockBuilder(this, name, callback, factory);
 		});

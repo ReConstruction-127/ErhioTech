@@ -21,7 +21,7 @@ public class BasicItem extends Item {
 		super(properties);
 	}
 
-	protected InteractionResult useOtherItem(@NotNull Item item, @NotNull UseOnContext context) {
+	public InteractionResult useOtherItem(@NotNull Item item, @NotNull UseOnContext context) {
 		ItemStack stack = item.getDefaultInstance();
 
 		BlockHitResult result = new BlockHitResult(
@@ -40,6 +40,30 @@ public class BasicItem extends Item {
 		);
 
 		return item.useOn(newContext);
+	}
+
+	/**
+	 * 参与合成后是否消耗
+	 *
+	 * @param stack 参与合成的物品
+	 * @return 是否消耗
+	 */
+	public boolean craftAfterConsume(ItemStack stack) {
+		return true;
+	}
+
+	@Override
+	public boolean hasCraftingRemainingItem(ItemStack stack) {
+		return !craftAfterConsume(stack);
+	}
+
+	@Override
+	public ItemStack getCraftingRemainingItem(ItemStack stack) {
+		if (!craftAfterConsume(stack)) {
+			return stack.copyWithCount(1);
+		}
+
+		return ItemStack.EMPTY;
 	}
 
 	@Override

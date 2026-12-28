@@ -1,6 +1,5 @@
 package cn.erhio.unlit_stellaris.api.register.builder.block.architecture;
 
-import cn.erhio.unlit_stellaris.api.block.architecture.ArchitectureBlock;
 import cn.erhio.unlit_stellaris.api.client.model.ItemModelGen;
 import cn.erhio.unlit_stellaris.api.register.StRegistrate;
 import cn.erhio.unlit_stellaris.api.register.builder.block.StBlockBuilder;
@@ -38,7 +37,7 @@ import java.util.function.Consumer;
 /**
  * 建筑方块构建器, 一次注册完整方块与可选的台阶/楼梯/墙变体
  */
-public class ArchitectureBlockBuilder<T extends ArchitectureBlock> extends AbstractBuilder<Block, T, StRegistrate, ArchitectureBlockBuilder<T>> {
+public class ArchitectureBlockBuilder<T extends Block> extends AbstractBuilder<Block, T, StRegistrate, ArchitectureBlockBuilder<T>> {
 	/**
 	 * 所属注册表
 	 */
@@ -247,7 +246,7 @@ public class ArchitectureBlockBuilder<T extends ArchitectureBlock> extends Abstr
 		BlockEntry<SlabBlock> slabEntry = slab ? registerSlab(full) : null;
 		BlockEntry<StairBlock> stairsEntry = stairs ? registerStairs(full) : null;
 		BlockEntry<WallBlock> wallEntry = wall ? registerWall(full) : null;
-		return new ArchitectureEntry<>(getOwner(), full, slabEntry, stairsEntry, wallEntry);
+		return new ArchitectureEntry(getOwner(), full, slabEntry, stairsEntry, wallEntry);
 	}
 
 	/**

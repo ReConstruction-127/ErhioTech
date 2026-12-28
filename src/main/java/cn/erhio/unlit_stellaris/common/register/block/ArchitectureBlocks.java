@@ -1,7 +1,7 @@
 package cn.erhio.unlit_stellaris.common.register.block;
 
 import cn.erhio.unlit_stellaris.api.StApis;
-import cn.erhio.unlit_stellaris.api.block.architecture.ArchitectureBlock;
+import cn.erhio.unlit_stellaris.api.block.BasicBlock;
 import cn.erhio.unlit_stellaris.api.register.builder.block.architecture.ArchitectureEntry;
 import cn.erhio.unlit_stellaris.common.register.StCreativeTabs;
 import cn.erhio.unlit_stellaris.utils.block.MiningTypes;
@@ -17,11 +17,11 @@ public class ArchitectureBlocks {
 	/**
 	 * 焦炉砖及其建筑变体的注册项
 	 */
-	public static final ArchitectureEntry<ArchitectureBlock> COKE_OVEN_BRICKS;
+	public static final ArchitectureEntry<BasicBlock> COKE_OVEN_BRICKS;
 
 	static {
 		// 焦炉砖
-		COKE_OVEN_BRICKS = StApis.REGISTRATE.architecture("coke_oven_bricks", ArchitectureBlock::new)
+		COKE_OVEN_BRICKS = StApis.REGISTRATE.architecture("coke_oven_bricks", BasicBlock::new)
 				.wall()
 				.slab()
 				.stairs()

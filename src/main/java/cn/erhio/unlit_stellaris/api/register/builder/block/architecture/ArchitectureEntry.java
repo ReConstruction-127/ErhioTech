@@ -1,9 +1,9 @@
 package cn.erhio.unlit_stellaris.api.register.builder.block.architecture;
 
-import cn.erhio.unlit_stellaris.api.block.architecture.ArchitectureBlock;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import lombok.Getter;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
  * 建筑方块注册项
  */
 @Getter
-public class ArchitectureEntry<T extends ArchitectureBlock> extends BlockEntry<T> {
+public class ArchitectureEntry<T extends Block> extends BlockEntry<T> {
 	/**
 	 * 台阶变体
 	 */

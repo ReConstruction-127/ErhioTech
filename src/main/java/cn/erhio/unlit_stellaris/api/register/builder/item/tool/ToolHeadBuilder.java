@@ -6,7 +6,7 @@ import cn.erhio.unlit_stellaris.api.register.StRegistrate;
 import cn.erhio.unlit_stellaris.api.register.builder.item.StItemBuilder;
 import cn.erhio.unlit_stellaris.api.register.builder.item.TintedItemBuilder;
 import cn.erhio.unlit_stellaris.common.register.StCreativeTabs;
-import cn.erhio.unlit_stellaris.tags.StItemTags;
+import cn.erhio.unlit_stellaris.tags.StToolTags;
 
 public class ToolHeadBuilder extends TintedItemBuilder<BasicItem, ToolHeadBuilder> {
 	@Override
@@ -19,6 +19,6 @@ public class ToolHeadBuilder extends TintedItemBuilder<BasicItem, ToolHeadBuilde
 		super(item, 0);
 		item.model(ItemModelGen.generated(type.getHead()))
 				.tab(StCreativeTabs.MAIN.getKey())
-				.tag(StItemTags.TOOL_HEADS, type.getHeadTag());
+				.tag(StToolTags.TOOL_HEADS, type.getHeadTag());
 	}
 }

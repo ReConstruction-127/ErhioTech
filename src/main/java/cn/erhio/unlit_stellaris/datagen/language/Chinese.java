@@ -22,6 +22,8 @@ import cn.erhio.unlit_stellaris.common.register.multiblock.StMultiblocks;
 import cn.erhio.unlit_stellaris.common.register.multiblock.StPorts;
 import cn.erhio.unlit_stellaris.tags.StBlockTags;
 import cn.erhio.unlit_stellaris.tags.StItemTags;
+import cn.erhio.unlit_stellaris.tags.StMaterialTags;
+import cn.erhio.unlit_stellaris.tags.StToolTags;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import org.jetbrains.annotations.Nullable;
 
@@ -86,6 +88,7 @@ public class Chinese {
 		provider.addItem(StTools.STONE_PICKAXE, "石镐");
 		provider.addItem(StTools.STONE_SHOVEL, "石铲");
 		provider.addItem(StTools.STONE_SWORD, "石剑");
+		provider.addItem(StTools.BRICK_MOLD, "砖模具");
 		provider.addItem(StFoods.BEEF_SLICE, "生牛肉片");
 		provider.addItem(StFoods.COOKED_BEEF_SLICE, "烤牛肉片");
 		provider.addItem(StFoods.CHICKEN_SLICE, "生鸡肉片");
@@ -265,11 +268,11 @@ public class Chinese {
 	 */
 	private static void addTag(ChineseLangProvider provider) {
 		provider.add(StBlockTags.INCORRECT_FOR_FLINT_TOOL, "燧石工具无法采集的方块");
-		provider.add(StItemTags.FLINTS, "燧石");
-		provider.add(StItemTags.HAMMER, "锤");
+		provider.add(StMaterialTags.FLINTS, "燧石");
+		provider.add(StToolTags.HAMMER, "锤");
 		provider.add(StItemTags.HIDDEN_FROM_RECIPE_VIEWERS, "配方查看器中隐藏的物品");
-		provider.add(StItemTags.PLANK_AXES, "劈板用斧");
-		provider.add(StItemTags.TOOL_HEADS, "工具头");
+		provider.add(StToolTags.PLANK_AXES, "劈板用斧");
+		provider.add(StToolTags.TOOL_HEADS, "工具头");
 		provider.add(ToolType.HAMMER.getHeadTag(), "锤头");
 		provider.add(ToolType.AXE.getHeadTag(), "斧头");
 		provider.add(ToolType.PICKAXE.getHeadTag(), "镐头");

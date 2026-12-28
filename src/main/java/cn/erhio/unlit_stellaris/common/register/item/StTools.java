@@ -2,11 +2,12 @@ package cn.erhio.unlit_stellaris.common.register.item;
 
 import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.api.client.model.ItemModelGen;
-import cn.erhio.unlit_stellaris.api.item.BasicItem;
+import cn.erhio.unlit_stellaris.common.item.tool.BrickMoldItem;
 import cn.erhio.unlit_stellaris.common.item.tool.flint.FlintAxeItem;
 import cn.erhio.unlit_stellaris.common.item.tool.flint.FlintKnifeItem;
 import cn.erhio.unlit_stellaris.common.register.StCreativeTabs;
 import cn.erhio.unlit_stellaris.common.register.StToolTiers;
+import cn.erhio.unlit_stellaris.tags.StToolTags;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.world.item.*;
@@ -89,6 +90,11 @@ public class StTools {
 	 */
 	public static final ItemEntry<FlintAndSteelItem> FIRE_DRILL;
 
+	/**
+	 * 砖模具
+	 */
+	public static final ItemEntry<BrickMoldItem> BRICK_MOLD;
+
 	static {
 		// 石制锤子
 		STONE_HAMMER = StApis.REGISTRATE.hammer("stone_hammer", 100)
@@ -129,6 +135,7 @@ public class StTools {
 		// 燧石小刀
 		FLINT_KNIFE = flintTool("flint_knife", FlintKnifeItem::new, 2.0F, -1.8F)
 				.lang("Flint Knife")
+				.tag(StToolTags.KNIFES)
 				.register();
 
 		// 燧石斧头
@@ -154,6 +161,13 @@ public class StTools {
 				})
 				.tab(StCreativeTabs.TOOLS.getKey())
 				.lang("Fire Drill")
+				.register();
+
+		// 砖模具
+		BRICK_MOLD = StApis.REGISTRATE.item("brick_mold", BrickMoldItem::new)
+				.model(ItemModelGen.generated("item/tool/brick_mold"))
+				.lang("Brick Mold")
+				.tab(StCreativeTabs.TOOLS.getKey())
 				.register();
 	}
 

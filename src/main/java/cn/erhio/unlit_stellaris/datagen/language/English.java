@@ -8,6 +8,8 @@ import cn.erhio.unlit_stellaris.common.register.multiblock.StMultiblocks;
 import cn.erhio.unlit_stellaris.common.register.multiblock.StPorts;
 import cn.erhio.unlit_stellaris.tags.StBlockTags;
 import cn.erhio.unlit_stellaris.tags.StItemTags;
+import cn.erhio.unlit_stellaris.tags.StMaterialTags;
+import cn.erhio.unlit_stellaris.tags.StToolTags;
 
 /**
  * 英文语言文件生成器
@@ -68,11 +70,11 @@ public class English {
 	 */
 	private static void addTag(EnglishLangProvider provider) {
 		provider.add(StBlockTags.INCORRECT_FOR_FLINT_TOOL, "Blocks Flint Tools Cannot Harvest");
-		provider.add(StItemTags.FLINTS, "Flints");
-		provider.add(StItemTags.HAMMER, "Hammers");
+		provider.add(StMaterialTags.FLINTS, "Flints");
+		provider.add(StToolTags.HAMMER, "Hammers");
 		provider.add(StItemTags.HIDDEN_FROM_RECIPE_VIEWERS, "Hidden from Recipe Viewers");
-		provider.add(StItemTags.PLANK_AXES, "Axes for Splitting Logs");
-		provider.add(StItemTags.TOOL_HEADS, "Tool Heads");
+		provider.add(StToolTags.PLANK_AXES, "Axes for Splitting Logs");
+		provider.add(StToolTags.TOOL_HEADS, "Tool Heads");
 		provider.add(ToolType.HAMMER.getHeadTag(), "Hammer Heads");
 		provider.add(ToolType.AXE.getHeadTag(), "Axe Heads");
 		provider.add(ToolType.PICKAXE.getHeadTag(), "Pickaxe Heads");

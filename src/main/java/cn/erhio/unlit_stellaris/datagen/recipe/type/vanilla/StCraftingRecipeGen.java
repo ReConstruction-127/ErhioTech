@@ -1,5 +1,6 @@
 package cn.erhio.unlit_stellaris.datagen.recipe.type.vanilla;
 
+import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.api.block.architecture.wood.WoodBlock;
 import cn.erhio.unlit_stellaris.api.block.architecture.wood.WoodTypes;
 import cn.erhio.unlit_stellaris.common.recipe.imprinting.ImprintingRecipe;

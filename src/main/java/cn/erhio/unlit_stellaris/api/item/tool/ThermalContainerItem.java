@@ -60,6 +60,8 @@ public abstract class ThermalContainerItem extends Item {
 
 	/**
 	 * 容器最高可承受温度, 单位 K
+	 * <p>
+	 * 换算公式: <b>K = °C + 273.15</b>
 	 *
 	 * @param stack 容器物品
 	 * @return 温度上限

@@ -5,6 +5,7 @@ import cn.erhio.unlit_stellaris.api.block.entity.ITickableBlockEntity;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnBatchRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.unlit_stellaris.common.register.StRecipeTypes;
+import cn.erhio.unlit_stellaris.event.FlintsMakeFire;
 import cn.erhio.unlit_stellaris.event.StoneAgeEvent;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
@@ -186,6 +187,16 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		PitKilnBatchRecipe batch = getBatch();
 		int slot;
 		if (batch != null && batch.getIgniter().test(held)) {
+			if (FlintsMakeFire.hasFlints(player)) {
+				if (hand == InteractionHand.MAIN_HAND && canIgnite(batch)) {
+					sound(SoundEvents.FLINTANDSTEEL_USE);
+					// 双手燧石只尝试当前窑, 不进入耐久工具的传火流程
+					if (FlintsMakeFire.strike(player) && ignite(batch)) {
+						refresh();
+					}
+				}
+				return;
+			}
 			int ignited = igniteNearby(held, batch);
 			if (ignited > 0) {
 				held.hurtAndBreak(ignited, player, LivingEntity.getSlotForHand(hand));

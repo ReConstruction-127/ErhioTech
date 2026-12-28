@@ -79,6 +79,10 @@ public class StoneAgeEvent {
 		if (state.getBlock() instanceof PitKilnBlock
 				|| (player.isShiftKeyDown() && event.getFace() == Direction.UP && PitKilnBlock.canStart(level, pos, stack))) {
 			PitKilnBlock.interact(level, pos, player, event.getHand());
+		} else if (FlintsMakeFire.hasFlints(player)) {
+			if (event.getHand() == InteractionHand.MAIN_HAND && !level.isClientSide() && level.mayInteract(player, pos)) {
+				FlintsMakeFire.use(event);
+			}
 		} else if (event.getHand() == InteractionHand.MAIN_HAND && player.isShiftKeyDown()
 				&& event.getFace() == Direction.UP && canKnap(state)
 				&& (StItems.FLINT_FLAKE.isIn(stack) || StTools.STONE_HAMMER.isIn(stack))) {

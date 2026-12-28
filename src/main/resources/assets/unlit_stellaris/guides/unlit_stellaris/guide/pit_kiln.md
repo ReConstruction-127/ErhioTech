@@ -39,6 +39,8 @@ Load one to four dry pieces. Different shapes can share a kiln. Wet clay and uns
 
 Before lighting, sneak and right-click with an empty hand to take back the last item you placed.
 
+For pottery or charcoal, finish adding straw and logs, then right-click with flint in both hands. Each click has a 25% chance to light just that kiln. Fire does not spread. In Survival, each attempt has a separate 50% chance to consume one flint from your main hand.
+
 Right-click with a fire drill or flint and steel. Fire spreads through ready kilns on the same level, including diagonals. The number of kilns lit cannot exceed the tool’s remaining durability. Standing on a burning kiln hurts.
 
 Once the fire goes out, right-click with an empty hand to collect one item at a time. The empty pit can be reused.
@@ -46,3 +48,9 @@ Once the fire goes out, right-click with an empty hand to collect one item at a 
 Rain and snow do not interrupt firing. Breaking the kiln, floor or any side wall during firing returns the items under the straw but costs all the fuel.
 
 You can fire pots, crucibles, tuyeres, firebricks and molds for ingots, pickaxe heads, axe heads, hammer heads, shovel heads, hoe heads, sword blades and saw blades.
+
+## Carrying water in a ceramic pot
+
+Fire a dry clay pot, then right-click a water source with the empty ceramic pot. Right-click a spot where you can place water to pour it all out. In Survival, you can refill the empty pot.
+
+A pot holds one bucket (1,000 mB) and withstands temperatures up to 1,000 K. Lava is too hot. Trying to scoop it up displays a warning and leaves the source in place.

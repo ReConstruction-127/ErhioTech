@@ -7,6 +7,7 @@ import cn.erhio.unlit_stellaris.api.client.lang.EnglishLangProvider;
 import cn.erhio.unlit_stellaris.datagen.language.Chinese;
 import cn.erhio.unlit_stellaris.datagen.language.English;
 import cn.erhio.unlit_stellaris.datagen.recipe.StRecipeProvider;
+import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StEarthKilnRecipeGen;
 import cn.erhio.unlit_stellaris.datagen.tags.BlockTagsGen;
 import cn.erhio.unlit_stellaris.datagen.tags.FluidTagsGen;
 import cn.erhio.unlit_stellaris.datagen.tags.ItemTagsGen;
@@ -46,6 +47,7 @@ public class DataGenerators {
 
 		if (server) {
 			generator.addProvider(server, new StRecipeProvider(output, provider));
+			generator.addProvider(server, new StEarthKilnRecipeGen(output, provider));
 			generator.addProvider(server, new StWorldGenProvider(output, provider));
 		}
 	}

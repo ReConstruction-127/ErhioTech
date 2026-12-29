@@ -102,7 +102,7 @@ public class PitKilnBlock extends BasicEntityBlock<PitKilnBlockEntity> {
 	}
 
 	/**
-	 * 仅允许在空坑内用有烧制配方的干坯开窑
+	 * 仅允许在空坑内用有烧制配方的原料开窑
 	 */
 	public static boolean canStart(Level level, BlockPos floor, ItemStack stack) {
 		BlockPos pos = floor.above();

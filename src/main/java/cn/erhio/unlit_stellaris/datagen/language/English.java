@@ -49,6 +49,7 @@ public class English {
 	 */
 	private static void addMultiblock(EnglishLangProvider provider) {
 		provider.addMultiblock(StMultiblocks.COKE_OVEN, "Coke Oven");
+		provider.addMultiblock(StMultiblocks.EARTH_KILN, "Earth Kiln");
 	}
 
 	/**

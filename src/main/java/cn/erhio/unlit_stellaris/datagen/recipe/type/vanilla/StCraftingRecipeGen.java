@@ -7,6 +7,8 @@ import cn.erhio.unlit_stellaris.common.recipe.imprinting.ImprintingRecipe;
 import cn.erhio.unlit_stellaris.common.register.StItems;
 import cn.erhio.unlit_stellaris.common.register.block.FunctionalBlocks;
 import cn.erhio.unlit_stellaris.common.register.item.*;
+import cn.erhio.unlit_stellaris.common.register.multiblock.StMultiblocks;
+import cn.erhio.unlit_stellaris.common.register.multiblock.StPorts;
 import cn.erhio.unlit_stellaris.datagen.recipe.StRecipeProvider;
 import cn.erhio.unlit_stellaris.tags.StMaterialTags;
 import cn.erhio.unlit_stellaris.tags.StToolTags;
@@ -180,6 +182,31 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 		addMaterial(output);
 		addWorkbench(output);
 		addStoneMill(output);
+		addEarthKiln(output);
+	}
+
+	/**
+	 * 先用坑窑制备耐火砖和鼓风管, 再组装土窑
+	 */
+	private static void addEarthKiln(RecipeOutput output) {
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, StMultiblocks.EARTH_KILN.getControllerItem())
+				.pattern("MFM")
+				.pattern("FTF")
+				.pattern("MFM")
+				.define('M', Items.MUD_BRICKS)
+				.define('F', StPotteryItems.FIRED_FIREBRICK)
+				.define('T', StPotteryItems.FIRED_TUYERE)
+				.unlockedBy("has_tuyere", has(StPotteryItems.FIRED_TUYERE))
+				.save(output, save(SHAPED + "workbench/earth_kiln_controller"));
+
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, StPorts.EARTH_KILN_BUS.getBlock())
+				.pattern(" M ")
+				.pattern("MCM")
+				.pattern(" M ")
+				.define('M', Items.MUD_BRICKS)
+				.define('C', Items.CHEST)
+				.unlockedBy("has_mud_bricks", has(Items.MUD_BRICKS))
+				.save(output, save(SHAPED + "workbench/earth_kiln_bus"));
 	}
 
 	/**

@@ -336,7 +336,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	}
 
 	/**
-	 * 每秒同步一次倒计时, 到期后原位替换干坯并清空燃料
+	 * 每秒同步一次倒计时, 到期后原位替换原料并清空燃料
 	 */
 	@Override
 	public void serverTick(Level world, BlockPos pos, BlockState state, PitKilnBlockEntity entity) {

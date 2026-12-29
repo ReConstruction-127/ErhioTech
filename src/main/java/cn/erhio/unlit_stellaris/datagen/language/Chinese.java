@@ -93,6 +93,7 @@ public class Chinese {
 		provider.addItem(StFoods.COOKED_BEEF_SLICE, "烤牛肉片");
 		provider.addItem(StFoods.CHICKEN_SLICE, "生鸡肉片");
 		provider.addItem(StFoods.COOKED_CHICKEN_SLICE, "烤鸡肉片");
+		provider.addItem(StFoods.CHARCOAL_ROASTED_CHICKEN, "炭香窑鸡");
 		provider.addItem(StFoods.MUTTON_SLICE, "生羊肉片");
 		provider.addItem(StFoods.COOKED_MUTTON_SLICE, "烤羊肉片");
 		provider.addItem(StFoods.PORKCHOP_SLICE, "生猪肉片");
@@ -346,7 +347,7 @@ public class Chinese {
 	 * 添加坑窑状态与整窑用料提示
 	 */
 	private static void addPitKiln(ChineseLangProvider provider) {
-		provider.add(StTranKeys.langKey("pit_kiln", "contents"), "坯位 %s/%s  铺底 %s/%s  燃料 %s/%s");
+		provider.add(StTranKeys.langKey("pit_kiln", "contents"), "原料 %s/%s  铺底 %s/%s  燃料 %s/%s");
 		provider.add(StTranKeys.langKey("pit_kiln", "missing"), "方案失效，潜行空手右击取回材料");
 		provider.add(StTranKeys.langKey("pit_kiln", "ready"), "已备好，可以点火");
 		provider.add(StTranKeys.langKey("pit_kiln", "finished"), "已烧成 %s 件，空手右击领取");

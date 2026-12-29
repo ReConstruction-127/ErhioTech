@@ -5,7 +5,6 @@ import cn.erhio.unlit_stellaris.common.block.pit_kiln.PitKilnBlockEntity;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnBatchRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.unlit_stellaris.common.register.block.FunctionalBlocks;
-import cn.erhio.unlit_stellaris.common.register.item.StPotteryItems;
 import cn.erhio.unlit_stellaris.compat.jei.api.JeiRecipeType;
 import lombok.Getter;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -19,20 +18,25 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 
-/** 上排展示单件转化, 下排展示整窑共用的燃料 */
+/**
+ * 上排展示单件转化, 下排展示整窑共用的燃料
+ */
 public class PitKilnCategory implements IRecipeCategory<RecipeHolder<PitKilnRecipe>> {
 	@Getter
 	private final IDrawable icon;
 
-	/** 坑窑没有方块物品, 使用陶罐作图标 */
+	/**
+     * 坑窑没有方块物品, 使用泥土作图标
+     */
 	public PitKilnCategory(IGuiHelper helper) {
-		icon = helper.createDrawableItemStack(StPotteryItems.CERAMIC_POT.asStack());
+		icon = helper.createDrawableItemStack(Items.DIRT.getDefaultInstance());
 	}
 
 	/** 坑窑配方分类 */
@@ -74,7 +78,7 @@ public class PitKilnCategory implements IRecipeCategory<RecipeHolder<PitKilnReci
 			return;
 		}
 		builder.addSlot(RecipeIngredientRole.INPUT, 42, 4).setStandardSlotBackground().addIngredients(holder.value().getIngredient());
-		builder.addSlot(RecipeIngredientRole.OUTPUT, 92, 4).setOutputSlotBackground().addItemStack(holder.value().getResult());
+		builder.addSlot(RecipeIngredientRole.OUTPUT, 92, 4).setStandardSlotBackground().addItemStack(holder.value().getResult());
 		builder.addSlot(RecipeIngredientRole.INPUT, 42, 31).setStandardSlotBackground().addItemStacks(Arrays.asList(batch.getBedding().getItems()));
 		builder.addSlot(RecipeIngredientRole.INPUT, 92, 31).setStandardSlotBackground().addItemStacks(Arrays.asList(batch.getFuel().getItems()));
 		builder.addSlot(RecipeIngredientRole.CATALYST, 122, 31).setStandardSlotBackground().addIngredients(batch.getIgniter());

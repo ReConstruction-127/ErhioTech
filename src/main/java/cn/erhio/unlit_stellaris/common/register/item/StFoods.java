@@ -70,6 +70,11 @@ public class StFoods {
 	 */
 	public static final ItemEntry<BasicItem> MONSOON_DELIGHT;
 
+	/**
+     * 炭香窑鸡
+     */
+	public static final ItemEntry<BasicItem> CHARCOAL_ROASTED_CHICKEN;
+
 	static {
 		// 生羊肉片
 		MUTTON_SLICE = registerSlice("mutton_slice", Foods.MUTTON)
@@ -119,6 +124,19 @@ public class StFoods {
 		// 烤兔肉片
 		COOKED_RABBIT_SLICE = registerSlice("cooked_rabbit_slice", Foods.COOKED_RABBIT)
 				.lang("Cooked Rabbit Slice")
+				.register();
+
+		// 炭香窑鸡
+		CHARCOAL_ROASTED_CHICKEN = StApis.REGISTRATE.item("charcoal_roasted_chicken", BasicItem::new)
+				.model(ItemModelGen.generated("item/food/charcoal_roasted_chicken"))
+				.properties((properties) -> {
+					return properties.food(new FoodProperties.Builder()
+							.nutrition(10)
+							.saturationModifier(0.6F)
+							.build());
+				})
+				.tab(StCreativeTabs.FOOD.getKey())
+				.lang("Charcoal-Roasted Chicken")
 				.register();
 
 		// 回南天特产

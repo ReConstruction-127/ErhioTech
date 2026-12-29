@@ -3,6 +3,7 @@ package cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris;
 import cn.erhio.unlit_stellaris.api.data.recipe.builder.pit_kiln.PitKilnBatchBuilder;
 import cn.erhio.unlit_stellaris.api.data.recipe.builder.pit_kiln.PitKilnBuilder;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
+import cn.erhio.unlit_stellaris.common.register.item.StFoods;
 import cn.erhio.unlit_stellaris.common.register.item.StPotteryItems;
 import cn.erhio.unlit_stellaris.common.register.item.StTools;
 import cn.erhio.unlit_stellaris.datagen.recipe.StRecipeProvider;
@@ -19,6 +20,7 @@ import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
 
 /**
  * 坑窑配方生成器
@@ -49,23 +51,33 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 				.save(output, PitKilnRecipe.DEFAULT_BATCH);
 
 		charcoal(output);
+		roastChicken(output);
 
-		fire(output, StPotteryItems.DRY_POT, StPotteryItems.CERAMIC_POT);
-		fire(output, StPotteryItems.DRY_CRUCIBLE, StPotteryItems.FIRED_CRUCIBLE);
-		fire(output, StPotteryItems.DRY_TUYERE, StPotteryItems.FIRED_TUYERE);
-		fire(output, StPotteryItems.DRY_INGOT_MOLD, StPotteryItems.FIRED_INGOT_MOLD);
-		fire(output, StPotteryItems.DRY_PICKAXE_MOLD, StPotteryItems.FIRED_PICKAXE_MOLD);
-		fire(output, StPotteryItems.DRY_AXE_MOLD, StPotteryItems.FIRED_AXE_MOLD);
-		fire(output, StPotteryItems.DRY_HAMMER_MOLD, StPotteryItems.FIRED_HAMMER_MOLD);
-		fire(output, StPotteryItems.DRY_SHOVEL_MOLD, StPotteryItems.FIRED_SHOVEL_MOLD);
-		fire(output, StPotteryItems.DRY_HOE_MOLD, StPotteryItems.FIRED_HOE_MOLD);
-		fire(output, StPotteryItems.DRY_SWORD_MOLD, StPotteryItems.FIRED_SWORD_MOLD);
-		fire(output, StPotteryItems.DRY_SAW_MOLD, StPotteryItems.FIRED_SAW_MOLD);
-		fire(output, StPotteryItems.DRY_FIREBRICK, StPotteryItems.FIRED_FIREBRICK);
+		forEachPottery((dry, result) -> {
+			fire(output, dry, result);
+		});
 	}
 
 	/**
-	 * 烧陶和制炭共用的点火工具与双手燧石
+	 * 两种窑共用干坯与烧成品的对应关系
+	 */
+	static void forEachPottery(BiConsumer<ItemEntry<?>, ItemEntry<?>> consumer) {
+		consumer.accept(StPotteryItems.DRY_POT, StPotteryItems.CERAMIC_POT);
+		consumer.accept(StPotteryItems.DRY_CRUCIBLE, StPotteryItems.FIRED_CRUCIBLE);
+		consumer.accept(StPotteryItems.DRY_TUYERE, StPotteryItems.FIRED_TUYERE);
+		consumer.accept(StPotteryItems.DRY_INGOT_MOLD, StPotteryItems.FIRED_INGOT_MOLD);
+		consumer.accept(StPotteryItems.DRY_PICKAXE_MOLD, StPotteryItems.FIRED_PICKAXE_MOLD);
+		consumer.accept(StPotteryItems.DRY_AXE_MOLD, StPotteryItems.FIRED_AXE_MOLD);
+		consumer.accept(StPotteryItems.DRY_HAMMER_MOLD, StPotteryItems.FIRED_HAMMER_MOLD);
+		consumer.accept(StPotteryItems.DRY_SHOVEL_MOLD, StPotteryItems.FIRED_SHOVEL_MOLD);
+		consumer.accept(StPotteryItems.DRY_HOE_MOLD, StPotteryItems.FIRED_HOE_MOLD);
+		consumer.accept(StPotteryItems.DRY_SWORD_MOLD, StPotteryItems.FIRED_SWORD_MOLD);
+		consumer.accept(StPotteryItems.DRY_SAW_MOLD, StPotteryItems.FIRED_SAW_MOLD);
+		consumer.accept(StPotteryItems.DRY_FIREBRICK, StPotteryItems.FIRED_FIREBRICK);
+	}
+
+	/**
+	 * 各批次共用的点火工具与双手燧石
 	 */
 	private static Ingredient igniters() {
 		return CompoundIngredient.of(Ingredient.of(StTools.FIRE_DRILL.get(), Items.FLINT_AND_STEEL),
@@ -89,6 +101,25 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 				.ingredient(ItemTags.LOGS_THAT_BURN)
 				.batchId(batchId)
 				.save(output, save(PIT_KILN + "charcoal_from_log"));
+	}
+
+	/**
+     * 生鸡肉单独成窑, 每件原料烤成一份窑鸡
+     */
+	private static void roastChicken(RecipeOutput output) {
+		ResourceLocation batchId = save("pit_kiln_batch/charcoal_roasted_chicken");
+		PitKilnBatchBuilder.create()
+				.bedding(SizedIngredient.of(StPotteryItems.STRAW_BUNDLE.get(), 4))
+				.fuel(SizedIngredient.of(ItemTags.LOGS_THAT_BURN, 2))
+				.igniter(igniters())
+				.timeSeconds(60)
+				.peakTemperature(200)
+				.save(output, batchId);
+
+		PitKilnBuilder.create(StFoods.CHARCOAL_ROASTED_CHICKEN)
+				.ingredient(Items.CHICKEN)
+				.batchId(batchId)
+				.save(output, save(PIT_KILN + "charcoal_roasted_chicken"));
 	}
 
 	/**

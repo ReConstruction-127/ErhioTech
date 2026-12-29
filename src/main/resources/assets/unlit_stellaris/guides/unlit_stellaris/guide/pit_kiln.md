@@ -17,6 +17,7 @@ item_ids:
     - unlit_stellaris:ceramic_saw_mold
     - unlit_stellaris:firebrick
     - minecraft:charcoal
+    - unlit_stellaris:charcoal_roasted_chicken
 ---
 
 # Pit Kiln
@@ -31,6 +32,12 @@ Load one to four burnable logs. You can mix wood types, but you cannot add potte
 
 After about 2 minutes and 30 seconds, each log under the straw yields one charcoal. The two logs on top burn away. A full kiln uses six logs and yields four charcoal. Furnaces can no longer make charcoal.
 
+## Charcoal-Roasted Chicken
+
+Place one to four raw chicken in the pit. Keep logs and pottery out of this layer. Sneak and right-click to add four straw bundles, then two burnable logs. Light the kiln and wait 60 seconds. Each raw chicken yields one Charcoal-Roasted Chicken.
+
+Only pit kilns and earth kilns can roast this dish. Each serving restores 10 hunger and 12 saturation.
+
 ## Fire pottery
 
 Load one to four dry pieces. Different shapes can share a kiln. Wet clay and unshaped dry mold blanks cannot be fired. Sneak and right-click to add four bundles of straw, then four logs. Firing takes about two minutes.
@@ -39,7 +46,7 @@ Load one to four dry pieces. Different shapes can share a kiln. Wet clay and uns
 
 Before lighting, sneak and right-click with an empty hand to take back the last item you placed.
 
-For pottery or charcoal, finish adding straw and logs, then right-click with flint in both hands. Each click has a 25% chance to light just that kiln. Fire does not spread. In Survival, each attempt has a separate 50% chance to consume one flint from your main hand.
+For any batch, finish adding straw and logs, then right-click with flint in both hands. Each click has a 25% chance to light just that kiln. Fire does not spread. In Survival, each attempt has a separate 50% chance to consume one flint from your main hand.
 
 Right-click with a fire drill or flint and steel. Fire spreads through ready kilns on the same level, including diagonals. The number of kilns lit cannot exceed the tool’s remaining durability. Standing on a burning kiln hurts.
 

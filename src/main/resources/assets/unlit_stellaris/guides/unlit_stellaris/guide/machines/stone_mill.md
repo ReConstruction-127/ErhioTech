@@ -21,7 +21,7 @@ Hold the use button or right-click repeatedly to turn the upper stone. Each full
 
 Each full revolution turns one wheat into two portions of wheat flour. Stop whenever you have enough and take back the remaining wheat.
 
-Bake eight portions of wheat flour in an [earth kiln](earth_kiln.md) for 45 seconds to get four loaves of bread.
+Put two portions of wheat flour in an [earth kiln](earth_kiln.md) bin and add fuel to the Fuel Input Port. Bake for 8 seconds to get one loaf.
 
 ## Crafting the mill
 

@@ -43,7 +43,7 @@ public class StMultiblockRecipeGen extends StRecipeProvider {
 				.inputItem(ItemTags.LOGS, 1)
 				.outputItem(Items.CHARCOAL, 1)
 				.outputFluid(StFluids.CREOSOTE.getSource(), 125)
-				.durationSeconds(45)
+				.durationSeconds(12)
 				.save(output);
 
 		// 煤炭 => (焦煤 & 杂酚油)
@@ -52,7 +52,7 @@ public class StMultiblockRecipeGen extends StRecipeProvider {
 				.inputItem(Items.COAL, 1)
 				.outputItem(StItems.COKE_COAL.asItem(), 1)
 				.outputFluid(StFluids.CREOSOTE.getSource(), 250)
-				.durationSeconds(30)
+				.durationSeconds(8)
 				.save(output);
 	}
 
@@ -60,13 +60,13 @@ public class StMultiblockRecipeGen extends StRecipeProvider {
 	 * 生成土窑的制炭, 烧陶, 建材和食物配方
 	 */
 	private static void addEarthKilnRecipes(RecipeOutput output) {
-		// 浸水原木和草捆 => 木炭
+		// 原木和草捆 => 木炭
 		MultiblockRecipeBuilder.create(save(EARTH_KILN + "charcoal"))
 				.recipePool(StMultiblocks.EARTH_KILN)
 				.inputItem(ItemTags.LOGS_THAT_BURN, 4)
 				.inputItem(StPotteryItems.STRAW_BUNDLE.asItem(), 1)
-				.durationSeconds(60 * 3)
-				.fuel()
+				.outputItem(Items.CHARCOAL, 10)
+				.durationSeconds(40)
 				.save(output);
 
 		// 黏土砖 => 红砖
@@ -74,16 +74,16 @@ public class StMultiblockRecipeGen extends StRecipeProvider {
 				.recipePool(StMultiblocks.EARTH_KILN)
 				.inputItem(StItems.CLAY_BRICK.get(), 1)
 				.outputItem(Items.BRICK, 1)
-				.durationSeconds(8)
+				.durationSeconds(4)
 				.fuel()
 				.save(output);
 
-		// 面粉 => 面板
+		// 面粉 => 面包
 		MultiblockRecipeBuilder.create(save(EARTH_KILN + "bread"))
 				.recipePool(StMultiblocks.EARTH_KILN)
 				.inputItem(StItems.WHEAT_FLOUR.get(), 2)
 				.outputItem(Items.BREAD, 1)
-				.durationSeconds(45)
+				.durationSeconds(8)
 				.fuel()
 				.save(output);
 
@@ -96,7 +96,7 @@ public class StMultiblockRecipeGen extends StRecipeProvider {
 					.recipePool(StMultiblocks.EARTH_KILN)
 					.inputItem(dry.get(), count)
 					.outputItem(result.asItem(), count)
-					.durationSeconds(brick ? 90 : 75)
+					.durationSeconds(brick ? 20 : 16)
 					.fuel()
 					.save(output);
 		});

@@ -32,29 +32,32 @@ The two sides of the base offer six positions. Install exactly one Fuel Input Po
 
 <Recipe id="unlit_stellaris:crafting/shaped/workbench/earth_kiln_bus"></Recipe>
 
-## Loading and unloading
+## Firing your first brick
 
-Open the controller to check the structure and operating status. Put ingredients into the bins and collect products from them. Leave room for the next batch.
+1. Open the controller and check that the kiln is assembled.
+2. Open the **Fuel Input Port** at the base and add one piece of charcoal. Charcoal in an Earth Kiln Bin cannot fuel the kiln.
+3. Put one clay brick in an **Earth Kiln Bin** and leave room for the product. After 4 seconds, collect one brick from a bin.
 
-## Adding fuel
+## How long fuel lasts
 
-Look for “Requires fuel” below the recipe in JEI.
-Put furnace fuel in the Fuel Input Port for recipes that use burn time. One charcoal supplies 80 seconds at the normal rate or 8 seconds at 10×. Unused time carries over to the next batch. If the kiln runs out, add more fuel to resume.
+The kiln uses standard furnace burn times. One piece of coal or charcoal lasts 80 seconds, and one ordinary wooden plank lasts 15 seconds. After firing your first brick, you have 76 seconds left. The kiln uses no fuel while idle. Unused burn time carries over when you switch recipes or reload the world.
 
-For pottery, bricks and bread, put the ingredients in a bin and the fuel in the Fuel Input Port.
+**If the kiln pauses for lack of fuel, add more to the port.** For example, a batch of firebricks takes 20 seconds. Starting with no stored burn time, one plank lasts for the first 15 seconds. Add another plank to finish the last 5 seconds and save 10 seconds for the next batch.
+
+The port has one slot and takes one type of fuel at a time. Insert lava buckets one at a time. The empty bucket stays in the slot when the lava starts burning. Remove it before adding more fuel.
 
 ## Making charcoal
 
-Use the pit kiln for charcoal. The current earth kiln charcoal recipe has no output and can waste your logs and straw.
+Put four burnable logs and one straw bundle in the bins. Collect 10 charcoal after 40 seconds. You can leave the Fuel Input Port empty for this recipe.
 
 ## Firing pottery and bricks
 
-- Fire four dry firebricks for 90 seconds to get four firebricks.
-- Fire two dry pieces of the same kind for 75 seconds to get two finished pieces. Pots, crucibles, tuyeres, ingot molds and tool molds are supported. Imprint mold blanks before drying them.
-- Fire eight clay bricks for 8 seconds to get eight bricks. Shape the clay first using a brick mold.
+- Fire two dry firebricks for 20 seconds to get two firebricks.
+- Fire one dry piece for 16 seconds to get one finished piece. Pots, crucibles, tuyeres, ingot molds and tool molds are supported. Imprint mold blanks before drying them.
+- Shape clay with a brick mold. Each clay brick takes 4 seconds to fire into one brick. One piece of charcoal lasts for 20 bricks.
 
 <Recipe id="unlit_stellaris:crafting/shapeless/clay_brick"></Recipe>
 
 ## Baking bread
 
-Mill four wheat into eight portions of wheat flour. Load the flour into a bin. After 45 seconds, collect four loaves of bread. Wheat can no longer be crafted directly into bread.
+Mill one wheat into two portions of wheat flour. Load both into a bin and bake for 8 seconds to get one loaf. Wheat can no longer be crafted directly into bread.

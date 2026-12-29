@@ -1475,21 +1475,9 @@
     },
     "done": true
   },
-  "unlit_stellaris:recipes/misc/crafting/shapeless/bellows_bag": {
-    "criteria": {
-      "leather": "2026-12-29 14:25:15 +0800"
-    },
-    "done": true
-  },
   "unlit_stellaris:recipes/building_blocks/crafting/shapeless/material/planks/birch_planks": {
     "criteria": {
       "axe": "2026-12-29 14:09:59 +0800"
-    },
-    "done": true
-  },
-  "minecraft:recipes/decorations/oak_hanging_sign": {
-    "criteria": {
-      "has_stripped_logs": "2026-12-29 14:15:36 +0800"
     },
     "done": true
   },
@@ -1511,12 +1499,6 @@
     },
     "done": true
   },
-  "unlit_stellaris:recipes/misc/crafting/shapeless/oiled_leather": {
-    "criteria": {
-      "hide": "2026-12-29 14:25:04 +0800"
-    },
-    "done": true
-  },
   "unlit_stellaris:recipes/building_blocks/crafting/shapeless/material/planks/acacia_planks": {
     "criteria": {
       "axe": "2026-12-29 14:09:59 +0800"
@@ -1529,15 +1511,33 @@
     },
     "done": true
   },
+  "unlit_stellaris:recipes/building_blocks/crafting/shapeless/material/planks/warped_planks": {
+    "criteria": {
+      "axe": "2026-12-29 14:09:59 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/oak_hanging_sign": {
+    "criteria": {
+      "has_stripped_logs": "2026-12-29 14:15:36 +0800"
+    },
+    "done": true
+  },
   "minecraft:recipes/building_blocks/stripped_oak_wood": {
     "criteria": {
       "has_log": "2026-12-29 14:15:36 +0800"
     },
     "done": true
   },
-  "unlit_stellaris:recipes/building_blocks/crafting/shapeless/material/planks/warped_planks": {
+  "unlit_stellaris:recipes/misc/crafting/shapeless/oiled_leather": {
     "criteria": {
-      "axe": "2026-12-29 14:09:59 +0800"
+      "hide": "2026-12-29 14:25:04 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shapeless/bellows_bag": {
+    "criteria": {
+      "leather": "2026-12-29 14:25:15 +0800"
     },
     "done": true
   },

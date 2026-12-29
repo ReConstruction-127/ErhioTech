@@ -1,6 +1,6 @@
 # 工具与零件注册
 
-[发展流程与配方](UnlitStellaris-Progression-Design.md) · [注册入口](../src/main/java/cn/erhio/unlit_stellaris/api/register/StRegistrate.java)
+[发展流程与配方](UnlitStellaris-Progression-Design.md) · [注册入口](../src/main/java/cn/erhio/stellaris/api/register/StRegistrate.java)
 
 ## 选择入口
 

@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "cn.erhio.unlit_stellaris.mixin",
+	"package": "cn.erhio.stellaris.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"vanilla.CampfireBlockMixin",

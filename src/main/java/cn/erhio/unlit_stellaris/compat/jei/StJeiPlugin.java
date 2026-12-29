@@ -10,8 +10,9 @@ import cn.erhio.unlit_stellaris.common.register.StRecipeTypes;
 import cn.erhio.unlit_stellaris.common.register.block.FunctionalBlocks;
 import cn.erhio.unlit_stellaris.compat.jei.api.JeiRecipeType;
 import cn.erhio.unlit_stellaris.compat.jei.category.DryingCategory;
-import cn.erhio.unlit_stellaris.compat.jei.category.PitKilnCategory;
 import cn.erhio.unlit_stellaris.compat.jei.category.MillingCategory;
+import cn.erhio.unlit_stellaris.compat.jei.category.PitKilnCategory;
+import cn.erhio.unlit_stellaris.compat.jei.category.ProcessingCategory;
 import cn.erhio.unlit_stellaris.compat.jei.category.knapping.KnappingCategory;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -62,6 +63,7 @@ public class StJeiPlugin implements IModPlugin {
 		registration.addRecipeCategories(new DryingCategory(helper));
 		registration.addRecipeCategories(new PitKilnCategory(helper));
 		registration.addRecipeCategories(new MillingCategory(helper));
+		registration.addRecipeCategories(new ProcessingCategory(helper));
 	}
 
 	/**
@@ -85,10 +87,11 @@ public class StJeiPlugin implements IModPlugin {
 		}
 		registration.addRecipes(JeiRecipeType.PIT_KILN, recipes);
 		registration.addRecipes(JeiRecipeType.MILLING, level.getRecipeManager().getAllRecipesFor(StRecipeTypes.MILLING.getRecipeType()));
+		registration.addRecipes(JeiRecipeType.PROCESSING, level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PROCESSING.getRecipeType()));
 	}
 
 	/**
-	 * 登记晾晒架与各方案的坑窑点火工具
+	 * 登记晾晒架, 石磨和各方案的坑窑点火工具
 	 *
 	 * @param registration JEI 配方催化剂注册器
 	 */

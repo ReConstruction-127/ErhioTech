@@ -6,11 +6,13 @@ import cn.erhio.unlit_stellaris.api.register.builder.port.PortEntry;
 import cn.erhio.unlit_stellaris.common.multiblock.port.StPortBlockEntity;
 import cn.erhio.unlit_stellaris.common.register.item.StPotteryItems;
 import cn.howxu.mmcr.registry.ModBlockEntities;
+import com.tterrag.registrate.util.entry.FluidEntry;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
@@ -29,6 +31,18 @@ public class StCapabilites {
 		addStoneMill(event);
 		addPorts(event);
 		addThermalContainers(event);
+		addBathBuckets(event);
+	}
+
+	/**
+     * NeoForge 默认只给原版 BucketItem 类绑定整桶装卸能力
+     */
+	private static void addBathBuckets(RegisterCapabilitiesEvent event) {
+		for (FluidEntry<?> bath : StFluids.BATHS) {
+			event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> {
+				return new FluidBucketWrapper(stack);
+			}, bath.getSource().getBucket());
+		}
 	}
 
 	/**
@@ -39,7 +53,7 @@ public class StCapabilites {
 	private static void addThermalContainers(RegisterCapabilitiesEvent event) {
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> {
 			return new ThermalContainerFluidHandler(stack);
-		}, StPotteryItems.CERAMIC_POT.get());
+		}, StPotteryItems.CERAMIC_POT.get(), StPotteryItems.GLAZED_POT.get());
 	}
 
 	/**

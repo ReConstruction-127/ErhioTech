@@ -157,6 +157,21 @@ public class StPotteryItems {
 	public static final ItemEntry<CeramicPotItem> CERAMIC_POT;
 
 	/**
+     * 灰釉
+     */
+	public static final ItemEntry<BasicItem> ASH_GLAZE;
+
+	/**
+     * 已上釉的陶罐
+     */
+	public static final ItemEntry<BasicItem> COATED_POT;
+
+	/**
+     * 复烧后的釉陶罐
+     */
+	public static final ItemEntry<CeramicPotItem> GLAZED_POT;
+
+	/**
 	 * 陶坩埚
 	 */
 	public static final ItemEntry<BasicItem> FIRED_CRUCIBLE;
@@ -258,6 +273,14 @@ public class StPotteryItems {
 				.model(ItemModelGen.generated("item/pottery/dry_pot"))
 				.tab(StCreativeTabs.MAIN.getKey())
 				.lang("Ceramic Pot")
+				.register();
+
+		ASH_GLAZE = register("ash_glaze", "Ash Glaze");
+		COATED_POT = register("coated_pot", "Glaze-Coated Pot");
+		GLAZED_POT = StApis.REGISTRATE.item("glazed_pot", CeramicPotItem::new)
+				.model(ItemModelGen.generated("item/pottery/glazed_pot"))
+				.tab(StCreativeTabs.MAIN.getKey())
+				.lang("Glazed Pot")
 				.register();
 
 		FIRED_CRUCIBLE = fired("ceramic_crucible", "Ceramic Crucible", DRY_CRUCIBLE);

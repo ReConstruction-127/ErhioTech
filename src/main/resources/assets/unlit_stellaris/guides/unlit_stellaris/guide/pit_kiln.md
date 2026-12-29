@@ -61,3 +61,5 @@ You can fire pots, crucibles, tuyeres, firebricks and molds for ingots, pickaxe 
 Fire a dry clay pot, then right-click a water source with the empty ceramic pot. Right-click a spot where you can place water to pour it all out. In Survival, you can refill the empty pot.
 
 A pot holds one bucket (1,000 mB) and withstands temperatures up to 1,000 K. Lava is too hot. Trying to scoop it up displays a warning and leaves the source in place.
+
+Fire a glaze-coated pot with dry pottery to make a glazed pot. See [Ash Glaze and Crude Potash](ash_glaze.md).

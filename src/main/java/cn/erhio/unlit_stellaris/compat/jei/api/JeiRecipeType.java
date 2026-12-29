@@ -2,8 +2,9 @@ package cn.erhio.unlit_stellaris.compat.jei.api;
 
 import cn.erhio.unlit_stellaris.common.recipe.drying.DryingRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.knapping.KnappingRecipe;
-import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.milling.MillingRecipe;
+import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
+import cn.erhio.unlit_stellaris.common.recipe.processing.ProcessingRecipe;
 import cn.erhio.unlit_stellaris.common.register.StRecipeTypes;
 import lombok.experimental.UtilityClass;
 import mezz.jei.api.recipe.RecipeType;
@@ -19,12 +20,14 @@ public class JeiRecipeType {
 	public final RecipeType<RecipeHolder<DryingRecipe>> DRYING;
 	public final RecipeType<RecipeHolder<PitKilnRecipe>> PIT_KILN;
 	public final RecipeType<RecipeHolder<MillingRecipe>> MILLING;
+	public final RecipeType<RecipeHolder<ProcessingRecipe>> PROCESSING;
 
 	static {
 		KNAPPING = addType(StRecipeTypes.KNAPPING.getRecipeType());
 		DRYING = addType(StRecipeTypes.DRYING.getRecipeType());
 		PIT_KILN = addType(StRecipeTypes.PIT_KILN.getRecipeType());
 		MILLING = addType(StRecipeTypes.MILLING.getRecipeType());
+		PROCESSING = addType(StRecipeTypes.PROCESSING.getRecipeType());
 	}
 
 	/**

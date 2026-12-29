@@ -2,9 +2,11 @@ package cn.erhio.unlit_stellaris.compat.jade;
 
 import cn.erhio.unlit_stellaris.common.block.drying_rack.DryingRackBlock;
 import cn.erhio.unlit_stellaris.common.block.pit_kiln.PitKilnBlock;
+import cn.erhio.unlit_stellaris.common.block.wooden_trough.WoodenTroughBlock;
 import cn.erhio.unlit_stellaris.compat.jade.provider.CampfireTimeProvider;
 import cn.erhio.unlit_stellaris.compat.jade.provider.DryingRackProvider;
 import cn.erhio.unlit_stellaris.compat.jade.provider.PitKilnProvider;
+import cn.erhio.unlit_stellaris.compat.jade.provider.TroughProvider;
 import net.minecraft.world.level.block.CampfireBlock;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaPlugin;
@@ -25,5 +27,6 @@ public class StJadePlugin implements IWailaPlugin {
 		registration.registerBlockComponent(new CampfireTimeProvider(), CampfireBlock.class);
 		registration.registerBlockComponent(new DryingRackProvider(), DryingRackBlock.class);
 		registration.registerBlockComponent(new PitKilnProvider(), PitKilnBlock.class);
+		registration.registerBlockComponent(new TroughProvider(), WoodenTroughBlock.class);
 	}
 }

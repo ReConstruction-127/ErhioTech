@@ -12,6 +12,8 @@ import cn.erhio.unlit_stellaris.common.recipe.milling.MillingRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.milling.MillingSerializer;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.unlit_stellaris.common.recipe.pit_kiln.PitKilnSerializer;
+import cn.erhio.unlit_stellaris.common.recipe.processing.ProcessingRecipe;
+import cn.erhio.unlit_stellaris.common.recipe.processing.ProcessingSerializer;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -45,7 +47,13 @@ public class StRecipeTypes {
 	 */
 	public static final RecipeEntry<MillingRecipe> MILLING;
 
+	/**
+     * 手工处理与木槽浸泡
+     */
+	public static final RecipeEntry<ProcessingRecipe> PROCESSING;
+
 	static {
+		PROCESSING = StApis.REGISTRATE.recipe("processing", ProcessingSerializer::new).register();
 		PIT_KILN = StApis.REGISTRATE.recipe("pit_kiln", PitKilnSerializer::new).register();
 		IMPRINTING = StApis.REGISTRATE
 				.<RecipeSerializer<?>, RecipeSerializer<ImprintingRecipe>>generic("imprinting", Registries.RECIPE_SERIALIZER, ImprintingSerializer::new)

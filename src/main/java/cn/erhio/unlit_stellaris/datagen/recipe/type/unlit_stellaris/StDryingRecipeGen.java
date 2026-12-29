@@ -3,6 +3,7 @@ package cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris;
 import cn.erhio.unlit_stellaris.api.data.recipe.builder.drying.DryingBuilder;
 import cn.erhio.unlit_stellaris.common.register.StItems;
 import cn.erhio.unlit_stellaris.common.register.item.StPotteryItems;
+import cn.erhio.unlit_stellaris.common.register.item.StProcessingItems;
 import cn.erhio.unlit_stellaris.datagen.recipe.StRecipeProvider;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.core.HolderLookup;
@@ -33,6 +34,10 @@ public class StDryingRecipeGen extends StRecipeProvider {
 	 */
 	public static void addRecipes(RecipeOutput output) {
 		addMaterial(output);
+		DryingBuilder.create(StProcessingItems.DRY_HIDE.get())
+				.ingredient(StProcessingItems.TANNED_HIDE)
+				.timeSeconds(120)
+				.save(output, save(DRYING + "dry_hide"));
 		DryingBuilder.create(StPotteryItems.STRAW_BUNDLE.get())
 				.ingredient(StItems.PLANT_FIBER)
 				.timeSeconds(15)

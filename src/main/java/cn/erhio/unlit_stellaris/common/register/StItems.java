@@ -7,6 +7,7 @@ import cn.erhio.unlit_stellaris.common.item.GuideBookItem;
 import cn.erhio.unlit_stellaris.common.register.item.StFoods;
 import cn.erhio.unlit_stellaris.common.register.item.StPieceItems;
 import cn.erhio.unlit_stellaris.common.register.item.StPotteryItems;
+import cn.erhio.unlit_stellaris.common.register.item.StProcessingItems;
 import cn.erhio.unlit_stellaris.common.register.item.StToolHeads;
 import cn.erhio.unlit_stellaris.common.register.item.StTools;
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -155,6 +156,7 @@ public class StItems {
 	 */
 	public static void init() {
 		StFoods.init();
+		StProcessingItems.init();
 		StPieceItems.init();
 		StPotteryItems.init();
 		StToolHeads.init();

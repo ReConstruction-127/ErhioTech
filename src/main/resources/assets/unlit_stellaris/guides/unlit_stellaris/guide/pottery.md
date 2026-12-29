@@ -27,6 +27,10 @@ Each wet piece takes 60 seconds to dry on a drying rack.
 
 Fire the shaped dry pieces in a [pit kiln](pit_kiln.md).
 
+## Ceramic tuyeres
+
+Fire both dry tuyeres alongside other dry pieces in a pit kiln. Use one for the [earth kiln controller](machines/earth_kiln.md) and keep the other as a spare. Once built, the earth kiln fires two dry tuyeres with one charcoal in 75 seconds.
+
 <Row>
     <RecipeFor id="unlit_stellaris:wet_pot"></RecipeFor>
     <RecipeFor id="unlit_stellaris:wet_crucible"></RecipeFor>

@@ -77,6 +77,11 @@ public class StoneAgeEvent {
 		BlockPos pos = event.getPos();
 		ItemStack stack = event.getItemStack();
 		BlockState state = level.getBlockState(pos);
+		if (ProcessingEvent.interact(event)) {
+			event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide()));
+			event.setCanceled(true);
+			return;
+		}
 		if (player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof StoneMillBlockEntity mill) {
 			if (!level.mayInteract(player, pos) || mill.getInput().isEmpty()) {
 				return;

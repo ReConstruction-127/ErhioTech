@@ -3,8 +3,9 @@ package cn.erhio.unlit_stellaris.datagen.recipe;
 import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StDryingRecipeGen;
 import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StKnappingRecipeGen;
-import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StPitKilnRecipeGen;
 import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StMillingRecipeGen;
+import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StPitKilnRecipeGen;
+import cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris.StProcessingRecipeGen;
 import cn.erhio.unlit_stellaris.datagen.recipe.type.vanilla.StCookingRecipeGen;
 import cn.erhio.unlit_stellaris.datagen.recipe.type.vanilla.StCraftingRecipeGen;
 import com.google.gson.JsonObject;
@@ -40,14 +41,39 @@ public class StRecipeProvider extends RecipeProvider {
 	/**
      * 同名覆盖原版配方, 保留模组命名空间内的替代配方
      */
-	private static final List<String> DISABLED_RECIPES = List.of(
-			"crafting_table", "furnace", "campfire", "bread", "brick",
-			"acacia_planks", "bamboo_planks", "birch_planks", "cherry_planks",
-			"crimson_planks", "dark_oak_planks", "jungle_planks", "mangrove_planks",
-			"oak_planks", "spruce_planks", "warped_planks",
-			"wooden_sword", "wooden_pickaxe", "wooden_axe", "wooden_shovel", "wooden_hoe",
-			"stone_sword", "stone_pickaxe", "stone_axe", "stone_shovel", "stone_hoe"
-	);
+	private static final List<String> DISABLED_RECIPES = disabledRecipes();
+
+	/**
+     * 按原版配方 ID 禁用直炼, 不影响装备回收
+     */
+	private static List<String> disabledRecipes() {
+		List<String> ids = new ArrayList<>(List.of(
+				"crafting_table", "furnace", "campfire", "bread", "brick",
+				"acacia_planks", "bamboo_planks", "birch_planks", "cherry_planks",
+				"crimson_planks", "dark_oak_planks", "jungle_planks", "mangrove_planks",
+				"oak_planks", "spruce_planks", "warped_planks",
+				"wooden_sword", "wooden_pickaxe", "wooden_axe", "wooden_shovel", "wooden_hoe",
+				"stone_sword", "stone_pickaxe", "stone_axe", "stone_shovel", "stone_hoe"
+		));
+		for (String method : List.of("smelting", "blasting")) {
+			for (String metal : List.of("copper", "iron", "gold")) {
+				String prefix = metal + "_ingot_from_" + method + "_";
+				ids.add(prefix + metal + "_ore");
+				ids.add(prefix + "deepslate_" + metal + "_ore");
+				ids.add(prefix + "raw_" + metal);
+			}
+			ids.add("gold_ingot_from_" + method + "_nether_gold_ore");
+			for (String ore : List.of("coal", "diamond", "emerald", "lapis", "redstone")) {
+				String result = ore.equals("lapis") ? "lapis_lazuli" : ore;
+				String prefix = result + "_from_" + method + "_";
+				ids.add(prefix + ore + "_ore");
+				ids.add(prefix + "deepslate_" + ore + "_ore");
+			}
+		}
+		// 下界石英和下界合金碎片使用独立命名
+		ids.addAll(List.of("quartz", "quartz_from_blasting", "netherite_scrap", "netherite_scrap_from_blasting"));
+		return List.copyOf(ids);
+	}
 
 	/**
 	 * 初始化配方生成器
@@ -102,5 +128,6 @@ public class StRecipeProvider extends RecipeProvider {
 		StDryingRecipeGen.addRecipes(output);
 		StPitKilnRecipeGen.addRecipes(output);
 		StMillingRecipeGen.addRecipes(output);
+		StProcessingRecipeGen.addRecipes(output);
 	}
 }

@@ -27,3 +27,5 @@ item_ids:
   <RecipeFor id="unlit_stellaris:stone_hoe"></RecipeFor>
   <RecipeFor id="unlit_stellaris:stone_sword"></RecipeFor>
 </Row>
+
+主手拿石锤，副手拿粗铜或粗锡，普通右击岩面 4 次。最后一击消耗 1 件粗矿和 1 点耐久，得到 8 份碎矿。换矿种会重新计次。

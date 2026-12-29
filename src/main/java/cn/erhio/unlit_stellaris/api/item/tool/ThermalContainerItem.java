@@ -4,6 +4,7 @@ import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.api.client.tooltip.TooltipsContext;
 import cn.erhio.unlit_stellaris.api.item.BasicItem;
 import cn.erhio.unlit_stellaris.common.register.StDataComponents;
+import cn.erhio.unlit_stellaris.common.register.StFluids;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -136,6 +137,10 @@ public abstract class ThermalContainerItem extends BasicItem {
 		}
 		if (contained.isEmpty()) {
 			return pickupFluid(level, player, stack, pos);
+		}
+		// 没有世界方块的浴液只能转入设备
+		if (StFluids.isBath(contained.getFluid())) {
+			return InteractionResultHolder.fail(stack);
 		}
 		if (isOverTemperature(stack, contained)) {
 			return tooHot(level, player, stack);

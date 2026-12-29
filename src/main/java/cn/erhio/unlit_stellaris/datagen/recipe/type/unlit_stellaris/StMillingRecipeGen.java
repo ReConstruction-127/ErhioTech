@@ -2,6 +2,8 @@ package cn.erhio.unlit_stellaris.datagen.recipe.type.unlit_stellaris;
 
 import cn.erhio.unlit_stellaris.api.data.recipe.builder.milling.MillingBuilder;
 import cn.erhio.unlit_stellaris.common.register.StItems;
+import cn.erhio.unlit_stellaris.common.register.StMaterials;
+import cn.erhio.unlit_stellaris.common.register.item.StProcessingItems;
 import cn.erhio.unlit_stellaris.datagen.recipe.StRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -25,9 +27,21 @@ public class StMillingRecipeGen extends StRecipeProvider {
 	 * 生成石磨的原料, 产量, 每件摇磨次数
 	 */
 	public static void addRecipes(RecipeOutput output) {
+		MillingBuilder.create(StProcessingItems.GROUND_BARK, 1)
+				.ingredient(StProcessingItems.BARK)
+				.turns(4)
+				.save(output, save(MILLING + "ground_bark"));
+		MillingBuilder.create(StProcessingItems.CRUSHED_COPPER, 10)
+				.ingredient(Items.RAW_COPPER)
+				.turns(8)
+				.save(output, save(MILLING + "crushed_copper"));
+		MillingBuilder.create(StProcessingItems.CRUSHED_TIN, 10)
+				.ingredient(StMaterials.TIN.getRawOre())
+				.turns(8)
+				.save(output, save(MILLING + "crushed_tin"));
 		MillingBuilder.create(StItems.WHEAT_FLOUR, 2)
 				.ingredient(Items.WHEAT)
-				.turns(5)
+				.turns(4)
 				.save(output, save(MILLING + "wheat_flour"));
 	}
 }

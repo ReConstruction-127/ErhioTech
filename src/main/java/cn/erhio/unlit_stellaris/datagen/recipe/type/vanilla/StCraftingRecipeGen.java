@@ -63,6 +63,39 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 		addShaped(output);
 		addShapeless(output);
 		addPottery(output);
+		addLeatherwork(output);
+	}
+
+	/**
+     * 木槽, 手工具与皮革制品
+     */
+	private static void addLeatherwork(RecipeOutput output) {
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, FunctionalBlocks.WOODEN_TROUGH)
+				.requires(ItemTags.PLANKS).requires(ItemTags.PLANKS).requires(ItemTags.PLANKS)
+				.requires(ItemTags.PLANKS).requires(ItemTags.PLANKS).requires(StItems.GRASS_ROPE, 2)
+				.unlockedBy("rope", has(StItems.GRASS_ROPE))
+				.save(output, save(SHAPELESS + "wooden_trough"));
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, StProcessingItems.FIBER_SIEVE)
+				.pattern("SFS").pattern("FRF").pattern("SFS")
+				.define('S', Items.STICK).define('F', StItems.PLANT_FIBER).define('R', StItems.GRASS_ROPE)
+				.unlockedBy("rope", has(StItems.GRASS_ROPE))
+				.save(output, save(SHAPED + "fiber_sieve"));
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, StItems.RAW_HIDE)
+				.requires(Items.RABBIT_HIDE, 4).requires(StProcessingItems.BONE_NEEDLE)
+				.unlockedBy("hide", has(Items.RABBIT_HIDE))
+				.save(output, save(SHAPELESS + "raw_hide"));
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.LEATHER)
+				.requires(StProcessingItems.DRY_HIDE).requires(StProcessingItems.ANIMAL_FAT)
+				.unlockedBy("hide", has(StProcessingItems.DRY_HIDE))
+				.save(output, save(SHAPELESS + "oiled_leather"));
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, StProcessingItems.LEATHER_STRIP, 4)
+				.requires(Items.LEATHER).requires(StTools.FLINT_KNIFE)
+				.unlockedBy("leather", has(Items.LEATHER))
+				.save(output, save(SHAPELESS + "leather_strip"));
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, StProcessingItems.BELLOWS_BAG)
+				.requires(Items.LEATHER, 2).requires(StItems.GRASS_ROPE, 2).requires(StProcessingItems.BONE_NEEDLE)
+				.unlockedBy("leather", has(Items.LEATHER))
+				.save(output, save(SHAPELESS + "bellows_bag"));
 	}
 
 	/**

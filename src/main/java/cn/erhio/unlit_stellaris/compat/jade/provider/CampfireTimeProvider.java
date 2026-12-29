@@ -3,6 +3,7 @@ package cn.erhio.unlit_stellaris.compat.jade.provider;
 import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.common.gameplay.CampfireFuel;
+import cn.erhio.unlit_stellaris.event.ProcessingEvent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -39,6 +40,10 @@ public class CampfireTimeProvider implements IBlockComponentProvider {
 		MutableComponent time = Component.literal(CampfireFuel.formatRemaining(fire))
 				.withStyle(lit ? ChatFormatting.GOLD : ChatFormatting.GRAY);
 		tooltip.add(Component.translatable(key, time));
+		int seconds = ProcessingEvent.seconds(fire);
+		if (seconds > 0) {
+			tooltip.add(Component.translatable("trough.unlit_stellaris.boil", seconds));
+		}
 		int count = CampfireFuel.ashCount(fire);
 		tooltip.add(Component.translatable(StTranKeys.langKey("campfire", "ash"), count, CampfireFuel.ASH_LIMIT));
 		if (!lit && count > 0 && CampfireFuel.remaining(fire) == 0 && !state.getValue(CampfireBlock.WATERLOGGED)) {

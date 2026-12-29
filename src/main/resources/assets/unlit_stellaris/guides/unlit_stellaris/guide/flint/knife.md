@@ -20,3 +20,5 @@ A flint knife is made from a flint flake, a stick and grass rope. Use the knife 
 The knife cuts beef, pork, mutton, chicken and rabbit into slices. Both raw and cooked meat can be sliced.
 
 <RecipeFor id="unlit_stellaris:flint_knife"></RecipeFor>
+
+Stripping a log drops two bark. Hold the knife in your main hand and a raw hide in your off hand, then right-click stone to scrape off animal fat.

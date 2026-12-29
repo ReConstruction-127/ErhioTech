@@ -32,3 +32,5 @@ Fuel burns in the order you add it. Every 90 seconds of burning plant fiber, sti
 When the fuel runs out, sneak and right-click with an empty hand to collect all whole portions. Partial progress carries over. A shovel or water pauses the burn. Drain any water, relight the fire and let the fuel run out before collecting.
 
 A campfire holds up to 16 wood ash. It can still cook when full, but excess ash is lost. Breaking it drops only whole portions and discards unused fuel and partial progress. Soul campfires produce no ash.
+
+Right-click a lit campfire with a pot of wood ash lye. After 120 seconds of continuous heat, collect the empty pot and crude potash.

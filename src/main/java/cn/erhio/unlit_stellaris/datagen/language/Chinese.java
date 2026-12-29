@@ -1,7 +1,7 @@
 package cn.erhio.unlit_stellaris.datagen.language;
 
-import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.api.client.lang.ChineseLangProvider;
+import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.api.register.builder.block.architecture.ArchitectureEntry;
 import cn.erhio.unlit_stellaris.api.register.builder.block.ore.OreEntry;
 import cn.erhio.unlit_stellaris.api.register.builder.item.tool.ToolType;
@@ -16,6 +16,7 @@ import cn.erhio.unlit_stellaris.common.register.block.SurfaceBlocks;
 import cn.erhio.unlit_stellaris.common.register.item.StFoods;
 import cn.erhio.unlit_stellaris.common.register.item.StPieceItems;
 import cn.erhio.unlit_stellaris.common.register.item.StPotteryItems;
+import cn.erhio.unlit_stellaris.common.register.item.StProcessingItems;
 import cn.erhio.unlit_stellaris.common.register.item.StToolHeads;
 import cn.erhio.unlit_stellaris.common.register.item.StTools;
 import cn.erhio.unlit_stellaris.common.register.multiblock.StMultiblocks;
@@ -46,6 +47,36 @@ public class Chinese {
 		addCreativeTab(provider);
 		addTag(provider);
 		addJade(provider);
+		provider.add("processing.unlit_stellaris.main", "主手");
+		provider.add("processing.unlit_stellaris.off", "副手");
+		provider.add("processing.unlit_stellaris.hold_main", "放在主手");
+		provider.add("processing.unlit_stellaris.hold_off", "放在副手");
+		provider.add("processing.unlit_stellaris.add", "投料");
+		provider.add("processing.unlit_stellaris.mix", "调制");
+		provider.add("processing.unlit_stellaris.soak", "浸泡");
+		provider.add("processing.unlit_stellaris.filter", "过滤");
+		provider.add("processing.unlit_stellaris.collect", "空手取");
+		provider.add("processing.unlit_stellaris.take", "得到");
+		provider.add("processing.unlit_stellaris.drain", "舀出");
+		provider.add("processing.unlit_stellaris.scoop", "用空桶舀取槽内液体");
+		provider.add("processing.unlit_stellaris.keep", "留槽");
+		provider.add("processing.unlit_stellaris.pot", "装罐");
+		provider.add("processing.unlit_stellaris.boil", "煮干");
+		provider.add("processing.unlit_stellaris.strip", "剥皮");
+		provider.add("processing.unlit_stellaris.stone", "右击");
+		provider.add("processing.unlit_stellaris.water", "清水");
+		provider.add("processing.unlit_stellaris.lye", "碱液");
+		provider.add("processing.unlit_stellaris.tannin", "鞣液");
+		provider.add("processing.unlit_stellaris.spent_lye", "废碱水");
+		provider.add("processing.unlit_stellaris.spent_tannin", "废鞣液");
+		provider.add("processing.unlit_stellaris.dirty_water", "污水");
+		provider.add("processing.unlit_stellaris.title", "手工与木槽加工");
+		provider.add("config.jade.plugin_unlit_stellaris.wooden_trough", "木槽");
+		provider.add("trough.unlit_stellaris.boil", "煮灰剩余 %s 秒");
+		provider.add("trough.unlit_stellaris.gravel", "砂砾渗坑 %s/4");
+		provider.add("trough.unlit_stellaris.take", "空手取出%s");
+		provider.add("trough.unlit_stellaris.filter", "用%s过滤");
+		provider.add("trough.unlit_stellaris.empty", "空槽 · 用水桶或装水的陶罐注水");
 		addTooltip(provider);
 		addMessage(provider);
 		addKnapping(provider);
@@ -61,6 +92,26 @@ public class Chinese {
 		provider.addItem(StItems.PLANT_FIBER, "植物纤维");
 		provider.addItem(StItems.WOOD_ASH, "草木灰");
 		provider.addItem(StItems.RAW_HIDE, "生兽皮");
+		provider.addItem(StProcessingItems.FIBER_SIEVE, "纤维筛");
+		provider.addItem(StProcessingItems.BONE_NEEDLE, "骨针");
+		provider.addItem(StProcessingItems.BARK, "树皮");
+		provider.addItem(StProcessingItems.GROUND_BARK, "碎树皮");
+		provider.addItem(StProcessingItems.FINE_ASH, "细草木灰");
+		provider.addItem(StProcessingItems.CHARCOAL_BITS, "炭屑");
+		provider.addItem(StProcessingItems.ASH_RESIDUE, "灰渣");
+		provider.addItem(StProcessingItems.FLESHED_HIDE, "去肉兽皮");
+		provider.addItem(StProcessingItems.ANIMAL_FAT, "动物脂肪");
+		provider.addItem(StProcessingItems.DEHAIRED_HIDE, "脱毛兽皮");
+		provider.addItem(StProcessingItems.ANIMAL_HAIR, "动物毛");
+		provider.addItem(StProcessingItems.CLEAN_HIDE, "洁净兽皮");
+		provider.addItem(StProcessingItems.SPENT_BARK, "废树皮");
+		provider.addItem(StProcessingItems.TANNED_HIDE, "鞣制兽皮");
+		provider.addItem(StProcessingItems.DRY_HIDE, "干鞣制兽皮");
+		provider.addItem(StProcessingItems.LEATHER_STRIP, "皮革条");
+		provider.addItem(StProcessingItems.BELLOWS_BAG, "风箱皮囊");
+		provider.addItem(StProcessingItems.CRUDE_POTASH, "粗钾碱");
+		provider.addItem(StProcessingItems.CRUSHED_COPPER, "碎铜矿");
+		provider.addItem(StProcessingItems.CRUSHED_TIN, "碎锡矿");
 		provider.addItem(StItems.GRASS_ROPE, "草绳");
 		provider.addItem(StItems.COKE_COAL, "焦煤");
 		provider.addItem(StItems.FLINT_FLAKE, "燧石石片");
@@ -142,6 +193,9 @@ public class Chinese {
 		provider.addItem(StPotteryItems.FIRE_CLAY_BALL, "耐火黏土球");
 		provider.addItem(StPotteryItems.STRAW_BUNDLE, "干草束");
 		provider.addItem(StPotteryItems.CERAMIC_POT, "陶罐");
+		provider.addItem(StPotteryItems.ASH_GLAZE, "灰釉");
+		provider.addItem(StPotteryItems.COATED_POT, "已上釉的陶罐");
+		provider.addItem(StPotteryItems.GLAZED_POT, "釉陶罐");
 		provider.addItem(StPotteryItems.FIRED_CRUCIBLE, "陶坩埚");
 		provider.addItem(StPotteryItems.FIRED_TUYERE, "陶鼓风管");
 		provider.addItem(StPotteryItems.FIRED_INGOT_MOLD, "陶制锭模");
@@ -167,12 +221,19 @@ public class Chinese {
 		provider.addBlock(FunctionalBlocks.DRYING_RACK, "晾晒架");
 		provider.addBlock(FunctionalBlocks.STONE_MILL, "手推石磨");
 		provider.addBlock(FunctionalBlocks.PIT_KILN, "坑窑");
+		provider.addBlock(FunctionalBlocks.WOODEN_TROUGH, "木槽");
+		provider.addBlock(FunctionalBlocks.SOAK_PIT, "砂砾渗坑");
 		addOre(provider, OreBlocks.TIN, "锡");
 		addArchitecture(provider, ArchitectureBlocks.COKE_OVEN_BRICKS, "焦炉砖");
 	}
 
 	private static void addFluid(ChineseLangProvider provider) {
 		provider.addFluid(StFluids.CREOSOTE, "杂酚油", "杂酚油桶");
+		provider.addFluid(StFluids.LYE, "草木灰碱液", "草木灰碱液桶");
+		provider.addFluid(StFluids.TANNIN, "树皮鞣液", "树皮鞣液桶");
+		provider.addFluid(StFluids.SPENT_LYE, "废碱水", "废碱水桶");
+		provider.addFluid(StFluids.DIRTY_WATER, "污水", "污水桶");
+		provider.addFluid(StFluids.SPENT_TANNIN, "废鞣液", "废鞣液桶");
 	}
 
 	/**

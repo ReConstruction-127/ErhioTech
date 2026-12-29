@@ -20,3 +20,5 @@ item_ids:
 小刀可以将牛肉、猪排、羊肉、鸡肉和兔肉切成肉片。生肉和熟肉都支持切片。
 
 <RecipeFor id="unlit_stellaris:flint_knife"></RecipeFor>
+
+每次成功剥皮掉落 2 份树皮。主手拿小刀，副手拿生兽皮，右击岩面刮下动物脂肪。

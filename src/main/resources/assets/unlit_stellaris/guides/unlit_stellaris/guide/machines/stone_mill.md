@@ -7,6 +7,8 @@ navigation:
 item_ids:
     - unlit_stellaris:stone_mill
     - unlit_stellaris:wheat_flour
+    - unlit_stellaris:crushed_copper
+    - unlit_stellaris:crushed_tin
 ---
 
 # Stone Mill
@@ -24,3 +26,11 @@ Bake eight portions of wheat flour with one charcoal in an earth kiln for 45 sec
 ## Crafting the mill
 
 <Recipe id="unlit_stellaris:crafting/shaped/workbench/stone_mill"></Recipe>
+
+## Bark and raw ore
+
+Wheat and bark each take four pushes per item. One bark yields one ground bark. Soak four in a wooden trough to make tanning liquor.
+
+Furnaces and blast furnaces can no longer process vanilla ores, raw metals or ancient debris. Mining drops and equipment recycling are unchanged.
+
+Each raw copper or raw tin takes eight pushes and yields ten pieces of crushed ore. For eight pieces, hold a stone hammer in your main hand and raw copper or raw tin in your off hand. Right-click a knapping surface four times without sneaking. Crushed ore cannot be milled again.

@@ -52,6 +52,7 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 
 		charcoal(output);
 		roastChicken(output);
+		fire(output, StPotteryItems.COATED_POT, StPotteryItems.GLAZED_POT);
 
 		forEachPottery((dry, result) -> {
 			fire(output, dry, result);
@@ -123,7 +124,7 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 	}
 
 	/**
-	 * 一件干坯对应一件烧成品
+	 * 每件干坯或已上釉的陶罐对应一件烧成品
 	 */
 	private static void fire(RecipeOutput output, ItemEntry<?> dry, ItemEntry<?> result) {
 		PitKilnBuilder.create(result)

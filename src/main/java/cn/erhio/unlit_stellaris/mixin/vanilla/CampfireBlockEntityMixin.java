@@ -1,6 +1,7 @@
 package cn.erhio.unlit_stellaris.mixin.vanilla;
 
 import cn.erhio.unlit_stellaris.common.gameplay.CampfireFuel;
+import cn.erhio.unlit_stellaris.event.ProcessingEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -65,6 +66,7 @@ public abstract class CampfireBlockEntityMixin {
 				data.putLong(CampfireFuel.TIMER, fire.getPersistentData().getLong(CampfireFuel.TIMER));
 			}
 			data.putInt(CampfireFuel.ASH, fire.getPersistentData().getInt(CampfireFuel.ASH));
+			ProcessingEvent.syncBoil(fire, data);
 			tag.put("NeoForgeData", data);
 		}
 	}

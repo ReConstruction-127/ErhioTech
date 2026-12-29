@@ -1,5 +1,6 @@
 package cn.erhio.unlit_stellaris.common.item.tool.flint;
 
+import cn.erhio.unlit_stellaris.common.recipe.processing.ProcessingRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
@@ -9,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -48,8 +50,19 @@ public class FlintKnifeItem extends FlintAxeItem {
 	 */
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
-		return context.getLevel().getBlockState(context.getClickedPos()).is(BlockTags.LOGS)
-				? super.useOn(context) : InteractionResult.PASS;
+		Level level = context.getLevel();
+		BlockPos pos = context.getClickedPos();
+		BlockState before = level.getBlockState(pos);
+		if (!before.is(BlockTags.LOGS)) {
+			return InteractionResult.PASS;
+		}
+		ProcessingRecipe recipe = ProcessingRecipe.find(level, "strip", new ItemStack(before.getBlock()));
+		boolean collect = recipe != null && context.getItemInHand().is(recipe.getTool().getItem());
+		InteractionResult result = super.useOn(context);
+		if (collect && !level.isClientSide() && result.consumesAction() && !level.getBlockState(pos).is(before.getBlock())) {
+			Block.popResource(level, pos, recipe.getResult().copy());
+		}
+		return result;
 	}
 
 	/**

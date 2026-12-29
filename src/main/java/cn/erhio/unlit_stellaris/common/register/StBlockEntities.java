@@ -7,6 +7,7 @@ import cn.erhio.unlit_stellaris.common.block.pit_kiln.PitKilnBlockEntity;
 import cn.erhio.unlit_stellaris.common.block.pit_kiln.PitKilnRenderer;
 import cn.erhio.unlit_stellaris.common.block.stone_mill.StoneMillBlockEntity;
 import cn.erhio.unlit_stellaris.common.block.stone_mill.StoneMillRenderer;
+import cn.erhio.unlit_stellaris.common.block.wooden_trough.WoodenTroughBlockEntity;
 import cn.erhio.unlit_stellaris.common.register.block.FunctionalBlocks;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
@@ -29,7 +30,16 @@ public class StBlockEntities {
 	 */
 	public static final BlockEntityEntry<StoneMillBlockEntity> STONE_MILL;
 
+	/**
+     * 木槽库存与浴液
+     */
+	public static final BlockEntityEntry<WoodenTroughBlockEntity> WOODEN_TROUGH;
+
 	static {
+		WOODEN_TROUGH = StApis.REGISTRATE.blockEntity("wooden_trough", WoodenTroughBlockEntity::new)
+				.validBlock(FunctionalBlocks.WOODEN_TROUGH)
+				.register();
+
 		// 坑窑
 		PIT_KILN = StApis.REGISTRATE.blockEntity("pit_kiln", PitKilnBlockEntity::new)
 				.renderer(() -> {

@@ -3,6 +3,7 @@ package cn.erhio.unlit_stellaris.common.gameplay;
 import cn.erhio.unlit_stellaris.api.StApis;
 import cn.erhio.unlit_stellaris.api.client.lang.StTranKeys;
 import cn.erhio.unlit_stellaris.common.register.StItems;
+import cn.erhio.unlit_stellaris.event.ProcessingEvent;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
@@ -179,6 +180,7 @@ public class CampfireFuel {
 	 * 拆除时只掉落已烧成的整份灰
 	 */
 	public static void dropAsh(CampfireBlockEntity fire) {
+		ProcessingEvent.heat(fire, false, true);
 		settle(fire, remaining(fire));
 		int count = ashCount(fire);
 		CompoundTag data = fire.getPersistentData();
@@ -216,6 +218,7 @@ public class CampfireFuel {
 	 * @return 仍有燃料并可继续烹饪时返回 {@code true}
 	 */
 	public static boolean tick(CampfireBlockEntity fire) {
+		ProcessingEvent.heat(fire, true, false);
 		Level level = fire.getLevel();
 		long ticks = remaining(fire);
 		// 每秒更新灰量, 添料, 暂停和拆除时另行结算到当前刻
@@ -246,6 +249,7 @@ public class CampfireFuel {
 	 * @param fire 营火方块实体
 	 */
 	public static void pause(CampfireBlockEntity fire) {
+		ProcessingEvent.heat(fire, false, false);
 		if (fire.getPersistentData().getLong(TIMER) > 0) {
 			long ticks = remaining(fire);
 			settle(fire, ticks);

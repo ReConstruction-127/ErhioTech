@@ -23,4 +23,4 @@ Right-click the rack with a drying ingredient to place it. Right-click to take f
 
 Rain or snow pauses a covered rack. An exposed rack loses one second of progress per second of direct precipitation, down to the starting point. Waterlogging the rack immediately clears unfinished progress and continues counting moisture exposure.
 
-A tanned hide normally takes 120 seconds to dry. Craft the dried hide with animal fat for leather.
+A tanned hide normally takes 60 seconds to dry. Craft the dried hide with animal fat for leather.

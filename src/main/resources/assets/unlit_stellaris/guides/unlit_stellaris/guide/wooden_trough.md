@@ -50,14 +50,14 @@ Right-click a knapping surface without sneaking for both steps.
 
 ## Three pots of water for two leather
 
-1. Add two fine wood ash to the first pot of water. After 60 seconds, right-click the trough with the sieve in your main hand. Remove the residue by hand and leave the lye in the trough. Soak two fleshed hides for 120 seconds. Collect two dehaired hides and two animal hair, then drain the spent lye.
-2. Wash both hides in the second pot of water for 30 seconds. Take the clean hides and drain the dirty water.
-3. Strip two fresh logs with a flint knife and mill all four pieces of bark. Soak the ground bark in the third pot of water for 90 seconds. Remove the spent bark and leave the tanning liquor. Add both clean hides. After 240 seconds, collect the tanned hides and drain the spent liquor.
+1. Add two fine wood ash to the first pot of water. After 30 seconds, right-click the trough with the sieve in your main hand. Remove the residue by hand and leave the lye in the trough. Soak two fleshed hides for 60 seconds. Collect two dehaired hides and two animal hair, then drain the spent lye.
+2. Wash both hides in the second pot of water for 15 seconds. Take the clean hides and drain the dirty water.
+3. Strip two fresh logs with a flint knife and mill all four pieces of bark. Soak the ground bark in the third pot of water for 45 seconds. Remove the spent bark and leave the tanning liquor. Add both clean hides. After 90 seconds, collect the tanned hides and drain the spent liquor.
 
 Scoop up spent lye, dirty water or spent tanning liquor with an empty bucket or pot. Right-click gravel to drain it and recover the empty container. Each gravel block absorbs four buckets. Dig it up and replace it when full. Used gravel cannot be recovered.
 
 ## Drying and sewing
 
-Dry each tanned hide on a rack for 120 seconds under normal conditions. Craft each dried hide with one animal fat for leather. Cut one leather into four strips with a flint knife, or sew two leather and two grass ropes with a bone needle to make a bellows bag.
+Dry each tanned hide on a rack for 60 seconds under normal conditions. Craft each dried hide with one animal fat for leather. Cut one leather into four strips with a flint knife, or sew two leather and two grass ropes with a bone needle to make a bellows bag.
 
 <RecipeFor id="unlit_stellaris:bellows_bag"></RecipeFor>

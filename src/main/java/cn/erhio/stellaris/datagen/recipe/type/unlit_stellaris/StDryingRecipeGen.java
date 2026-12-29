@@ -36,7 +36,7 @@ public class StDryingRecipeGen extends StRecipeProvider {
 		addMaterial(output);
 		DryingBuilder.create(StProcessingItems.DRY_HIDE.get())
 				.ingredient(StProcessingItems.TANNED_HIDE)
-				.timeSeconds(120)
+				.timeSeconds(60)
 				.save(output, save(DRYING + "dry_hide"));
 		DryingBuilder.create(StPotteryItems.STRAW_BUNDLE.get())
 				.ingredient(StItems.PLANT_FIBER)

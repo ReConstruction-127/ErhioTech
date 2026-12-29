@@ -39,15 +39,15 @@ public class StProcessingRecipeGen {
 
 		Fluid lye = StFluids.LYE.getSource();
 		Fluid tannin = StFluids.TANNIN.getSource();
-		bath(output, "leach", StProcessingItems.FINE_ASH, 2, Fluids.WATER, lye, 60,
+		bath(output, "leach", StProcessingItems.FINE_ASH, 2, Fluids.WATER, lye, 30,
 				StProcessingItems.ASH_RESIDUE.asStack(), ItemStack.EMPTY, StProcessingItems.FIBER_SIEVE.asStack());
-		bath(output, "dehair", StProcessingItems.FLESHED_HIDE, 2, lye, StFluids.SPENT_LYE.getSource(), 120,
+		bath(output, "dehair", StProcessingItems.FLESHED_HIDE, 2, lye, StFluids.SPENT_LYE.getSource(), 60,
 				StProcessingItems.DEHAIRED_HIDE.asStack(2), StProcessingItems.ANIMAL_HAIR.asStack(2), ItemStack.EMPTY);
-		bath(output, "wash", StProcessingItems.DEHAIRED_HIDE, 2, Fluids.WATER, StFluids.DIRTY_WATER.getSource(), 30,
+		bath(output, "wash", StProcessingItems.DEHAIRED_HIDE, 2, Fluids.WATER, StFluids.DIRTY_WATER.getSource(), 15,
 				StProcessingItems.CLEAN_HIDE.asStack(2), ItemStack.EMPTY, ItemStack.EMPTY);
-		bath(output, "tannin", StProcessingItems.GROUND_BARK, 4, Fluids.WATER, tannin, 90,
+		bath(output, "tannin", StProcessingItems.GROUND_BARK, 4, Fluids.WATER, tannin, 45,
 				StProcessingItems.SPENT_BARK.asStack(), ItemStack.EMPTY, ItemStack.EMPTY);
-		bath(output, "tan", StProcessingItems.CLEAN_HIDE, 2, tannin, StFluids.SPENT_TANNIN.getSource(), 240,
+		bath(output, "tan", StProcessingItems.CLEAN_HIDE, 2, tannin, StFluids.SPENT_TANNIN.getSource(), 90,
 				StProcessingItems.TANNED_HIDE.asStack(2), ItemStack.EMPTY, ItemStack.EMPTY);
 
 		save(output, "glaze", new ProcessingRecipe("trough", Ingredient.of(Items.CLAY_BALL), 1,

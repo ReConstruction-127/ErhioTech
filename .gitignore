@@ -25,3 +25,6 @@ build
 /run/saves/Test/data/mezz_config/server-id.txt
 /run/saves/Test/serverconfig/jei/jei-server.ini
 /run/saves/Test/serverconfig/readme.txt
+
+# codex
+/.codex-preview/

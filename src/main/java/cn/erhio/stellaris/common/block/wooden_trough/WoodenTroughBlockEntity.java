@@ -50,10 +50,6 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 		return accepts(stack);
 	});
 
-	/**
-	 * -- GETTER --
-	 * 暴露给自动化设备的流体能力
-	 */
 	@Getter
 	private final IFluidHandler fluidHandler = new WoodenTroughFluidHandler(this);
 

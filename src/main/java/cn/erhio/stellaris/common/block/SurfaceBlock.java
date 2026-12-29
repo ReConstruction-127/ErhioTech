@@ -121,7 +121,7 @@ public class SurfaceBlock extends BasicBlock {
 	 */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!level.isClientSide && level.removeBlock(pos, false)) {
+		if (!level.isClientSide() && level.removeBlock(pos, false)) {
 			ItemStack stack = new ItemStack(resource);
 			if (!player.addItem(stack)) {
 				player.drop(stack, false);

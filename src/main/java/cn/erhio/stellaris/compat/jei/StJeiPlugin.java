@@ -76,17 +76,19 @@ public class StJeiPlugin implements IModPlugin {
 		if (level == null) {
 			return;
 		}
+		RecipeManager manager = level.getRecipeManager();
+
 		registration.addRecipes(JeiRecipeType.KNAPPING, KnappingRecipe.all(level));
 		registration.addRecipes(JeiRecipeType.DRYING, DryingRecipe.all(level));
 		List<RecipeHolder<PitKilnRecipe>> recipes = new ArrayList<>();
-		for (RecipeHolder<PitKilnRecipe> recipe : level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
+		for (RecipeHolder<PitKilnRecipe> recipe : manager.getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
 			if (!recipe.value().isBatch() && PitKilnBatchRecipe.find(level, recipe.value().getBatchId()) != null) {
 				recipes.add(recipe);
 			}
 		}
 		registration.addRecipes(JeiRecipeType.PIT_KILN, recipes);
-		registration.addRecipes(JeiRecipeType.MILLING, level.getRecipeManager().getAllRecipesFor(StRecipeTypes.MILLING.getRecipeType()));
-		registration.addRecipes(JeiRecipeType.PROCESSING, level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PROCESSING.getRecipeType()));
+		registration.addRecipes(JeiRecipeType.MILLING, manager.getAllRecipesFor(StRecipeTypes.MILLING.getRecipeType()));
+		registration.addRecipes(JeiRecipeType.PROCESSING, manager.getAllRecipesFor(StRecipeTypes.PROCESSING.getRecipeType()));
 	}
 
 	/**

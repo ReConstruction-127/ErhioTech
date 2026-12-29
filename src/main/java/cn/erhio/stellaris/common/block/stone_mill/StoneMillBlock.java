@@ -36,8 +36,10 @@ public class StoneMillBlock extends BasicEntityBlock<StoneMillBlockEntity> {
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return Shapes.or(
 				box(0, 0, 0, 16, 4, 16),
-				box(1, 4, 3, 15, 8, 13), box(3, 4, 1, 13, 8, 15),
-				box(2, 8, 4, 14, 12, 12), box(4, 8, 2, 12, 12, 14),
+				box(1, 4, 3, 15, 8, 13),
+				box(3, 4, 1, 13, 8, 15),
+				box(2, 8, 4, 14, 12, 12),
+				box(4, 8, 2, 12, 12, 14),
 				box(10, 12, 5, 12, 16, 7)
 		);
 	}

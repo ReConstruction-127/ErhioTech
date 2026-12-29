@@ -97,6 +97,7 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
     /**
      * 槽液槽位
      */
+	static final int[] MIX = {19, 65, 111, 159};
 	static final int[] BATH = {19, 51, 83, 121, 159};
     /**
      * 过滤槽位
@@ -172,10 +173,12 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 		IRecipeSlotBuilder ingredient = slot(builder, RecipeIngredientRole.INPUT, x[1]);
 		ingredient.addItemStacks(inputs);
 		if (recipe.getTime() == 0) {
-			hand(ingredient, true);
-			tool(builder, recipe, x[2]);
-			slot(builder, RecipeIngredientRole.CATALYST, x[3]).addItemStack(FunctionalBlocks.WOODEN_TROUGH.asStack());
-			outputs(builder, recipe, x[4]);
+			if (!recipe.getTool().isEmpty()) {
+				hand(ingredient, true);
+				tool(builder, recipe, x[2]);
+			}
+			slot(builder, RecipeIngredientRole.CATALYST, x[x.length - 2]).addItemStack(FunctionalBlocks.WOODEN_TROUGH.asStack());
+			outputs(builder, recipe, x[x.length - 1]);
 			return;
 		}
 		slot(builder, RecipeIngredientRole.CATALYST, x[2]).addItemStack(FunctionalBlocks.WOODEN_TROUGH.asStack());
@@ -197,10 +200,13 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 	}
 
 	/**
-     * 过滤步骤额外占一列
+     * 即时调制按需显示副手槽, 浸泡按需显示过滤槽
      */
 	static int[] columns(ProcessingRecipe recipe) {
-		return recipe.getTime() > 0 && !recipe.getTool().isEmpty() ? FILTER : BATH;
+		if (recipe.getTime() == 0) {
+			return recipe.getTool().isEmpty() ? MIX : BATH;
+		}
+		return recipe.getTool().isEmpty() ? BATH : FILTER;
 	}
 
 	/**

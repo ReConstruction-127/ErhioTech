@@ -5,6 +5,7 @@ navigation:
     position: 17
 item_ids:
     - unlit_stellaris:wooden_trough
+    - minecraft:mud
     - unlit_stellaris:lye_bucket
     - unlit_stellaris:tannin_bucket
     - unlit_stellaris:spent_lye_bucket
@@ -36,6 +37,10 @@ item_ids:
 手持整批原料右击投料。浸泡时可以离开，右击查看剩余时间。完成后空手右击取走固体，再用空桶或空罐舀出液体。不满 1,000 mB 时不能舀取。
 
 <RecipeFor id="unlit_stellaris:wooden_trough"></RecipeFor>
+
+## 制作泥巴
+
+给木槽注入 1,000 mB 清水，手持至少 8 块泥土右击木槽，再空手右击取出 8 块泥巴。每批用完一桶水，无需等待。泥巴与小麦可合成泥坯，再用泥坯合成[土窑](machines/earth_kiln.md)所需的泥砖。
 
 ## 备皮和筛灰
 

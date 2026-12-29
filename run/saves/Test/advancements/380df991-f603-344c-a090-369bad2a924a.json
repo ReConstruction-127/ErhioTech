@@ -1565,5 +1565,11 @@
     },
     "done": true
   },
+  "minecraft:recipes/building_blocks/packed_mud": {
+    "criteria": {
+      "has_mud": "2026-12-30 00:51:14 +0800"
+    },
+    "done": true
+  },
   "DataVersion": 3955
 }

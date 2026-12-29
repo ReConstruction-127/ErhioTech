@@ -5,6 +5,7 @@ navigation:
     position: 17
 item_ids:
     - unlit_stellaris:wooden_trough
+    - minecraft:mud
     - unlit_stellaris:lye_bucket
     - unlit_stellaris:tannin_bucket
     - unlit_stellaris:spent_lye_bucket
@@ -36,6 +37,10 @@ Right-click an empty trough with a water bucket or a water-filled ceramic or gla
 Right-click with the entire batch of ingredients. You can leave while it soaks. Right-click to see the time left. Collect solids with an empty hand before drawing 1,000 mB with an empty bucket or pot. Smaller amounts cannot be drawn.
 
 <RecipeFor id="unlit_stellaris:wooden_trough"></RecipeFor>
+
+## Making mud
+
+Fill the trough with 1,000 mB of water. Right-click it with at least 8 dirt blocks, then right-click with an empty hand to collect 8 mud blocks immediately. Each batch uses one bucket of water. Craft mud with wheat to make packed mud, then turn it into mud bricks for the [earth kiln](machines/earth_kiln.md).
 
 ## Preparing hides and ash
 

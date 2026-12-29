@@ -75,10 +75,14 @@ public class ProcessingInfoElement extends UIElement {
 		caption(graphics, liquidName(recipe.getBath()), x[0]);
 		text(graphics, Component.literal(recipe.getAmount() + " mB"), x[0] + 2, 38);
 		if (recipe.getTime() == 0) {
-			caption(graphics, StTranKeys.PROCESSING_MAIN, x[1]);
-			caption(graphics, StTranKeys.PROCESSING_OFF, x[2]);
-			caption(graphics, StTranKeys.PROCESSING_MIX, x[3]);
-			caption(graphics, StTranKeys.PROCESSING_TAKE, x[4]);
+			if (recipe.getTool().isEmpty()) {
+				caption(graphics, StTranKeys.PROCESSING_ADD, x[1]);
+			} else {
+				caption(graphics, StTranKeys.PROCESSING_MAIN, x[1]);
+				caption(graphics, StTranKeys.PROCESSING_OFF, x[2]);
+			}
+			caption(graphics, StTranKeys.PROCESSING_MIX, x[x.length - 2]);
+			caption(graphics, StTranKeys.PROCESSING_TAKE, x[x.length - 1]);
 		} else {
 			caption(graphics, StTranKeys.PROCESSING_ADD, x[1]);
 			caption(graphics, StTranKeys.PROCESSING_SOAK, x[2]);
@@ -96,7 +100,7 @@ public class ProcessingInfoElement extends UIElement {
 		}
 		for (int i = 1; i < x.length; i++) {
 			int mid = (x[i - 1] + x[i]) / 2;
-			if (recipe.getTime() == 0 && i == 2) {
+			if (recipe.getTime() == 0 && !recipe.getTool().isEmpty() && i == 2) {
 				plus(graphics, mid);
 			} else {
 				if (!recipe.getSecondary().isEmpty()) {

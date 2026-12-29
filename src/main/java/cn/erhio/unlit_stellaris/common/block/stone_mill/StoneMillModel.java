@@ -9,16 +9,12 @@ import software.bernie.geckolib.model.GeoModel;
  * 方块和物品共用完整石磨, 仅上盘和摇柄转动
  */
 public class StoneMillModel extends GeoModel<StoneMillBlockEntity> {
-	private static final ResourceLocation MODEL = StApis.loadResource("geo/stone_mill.geo.json");
-	private static final ResourceLocation TEXTURE = StApis.loadResource("textures/block/stone_mill.png");
-	private static final ResourceLocation ANIMATION = StApis.loadResource("animations/stone_mill.animation.json");
-
 	/**
 	 * 加载含固定底座和旋转上盘的石磨
 	 */
 	@Override
 	public ResourceLocation getModelResource(StoneMillBlockEntity mill) {
-		return MODEL;
+		return StApis.loadResource("geo/stone_mill.geo.json");
 	}
 
 	/**
@@ -26,7 +22,7 @@ public class StoneMillModel extends GeoModel<StoneMillBlockEntity> {
 	 */
 	@Override
 	public ResourceLocation getTextureResource(StoneMillBlockEntity mill) {
-		return TEXTURE;
+		return StApis.loadResource("textures/block/stone_mill.png");
 	}
 
 	/**
@@ -45,6 +41,6 @@ public class StoneMillModel extends GeoModel<StoneMillBlockEntity> {
 	 */
 	@Override
 	public ResourceLocation getAnimationResource(StoneMillBlockEntity mill) {
-		return ANIMATION;
+		return StApis.loadResource("animations/stone_mill.animation.json");
 	}
 }

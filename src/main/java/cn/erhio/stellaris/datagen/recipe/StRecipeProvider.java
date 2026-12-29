@@ -4,6 +4,7 @@ import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris.StDryingRecipeGen;
 import cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris.StKnappingRecipeGen;
 import cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris.StMillingRecipeGen;
+import cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris.StMultiblockRecipeGen;
 import cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris.StPitKilnRecipeGen;
 import cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris.StProcessingRecipeGen;
 import cn.erhio.stellaris.datagen.recipe.type.vanilla.StCookingRecipeGen;
@@ -37,15 +38,18 @@ public class StRecipeProvider extends RecipeProvider {
 	protected static final String DRYING = "drying/";
 	protected static final String MILLING = "milling/";
 	protected static final String PIT_KILN = "pit_kiln/";
+	protected static final String COKE_OVEN = "coke_oven/";
+	protected static final String EARTH_KILN = "earth_kiln/";
 
 	/**
-     * 同名覆盖原版配方, 保留模组命名空间内的替代配方
-     */
+	 * 同名覆盖原版配方, 保留模组命名空间内的替代配方
+	 */
 	private static final List<String> DISABLED_RECIPES = disabledRecipes();
+	private final PackOutput packOutput;
 
 	/**
-     * 按原版配方 ID 禁用直炼, 不影响装备回收
-     */
+	 * 按原版配方 ID 禁用直炼, 不影响装备回收
+	 */
 	private static List<String> disabledRecipes() {
 		List<String> ids = new ArrayList<>(List.of(
 				"crafting_table", "furnace", "campfire", "bread", "brick",
@@ -83,11 +87,12 @@ public class StRecipeProvider extends RecipeProvider {
 	 */
 	public StRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
 		super(output, future);
+		packOutput = output;
 	}
 
 	/**
-     * 生成恒假条件, 用配方加载器校验后写入原版路径
-     */
+	 * 生成配方, 禁用条件和多方块配方
+	 */
 	@Override
 	protected CompletableFuture<?> run(@NotNull CachedOutput output, HolderLookup.Provider registries) {
 		JsonObject disabled = new JsonObject();
@@ -99,6 +104,9 @@ public class StRecipeProvider extends RecipeProvider {
 
 		List<CompletableFuture<?>> writes = new ArrayList<>();
 		writes.add(super.run(output, registries));
+		MultiblockRecipeOutput multiblock = new MultiblockRecipeOutput(output, registries, packOutput);
+		StMultiblockRecipeGen.addRecipes(multiblock);
+		writes.add(multiblock.finish());
 		for (String id : DISABLED_RECIPES) {
 			writes.add(DataProvider.saveStable(output, disabled, recipePathProvider.json(StApis.loadVanilla(id))));
 		}

@@ -2,6 +2,7 @@ package cn.erhio.stellaris.compat.jade.provider;
 
 import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.common.block.wooden_trough.WoodenTroughBlockEntity;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
@@ -18,7 +19,10 @@ public class TroughProvider implements IBlockComponentProvider {
 	@Override
 	public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
 		if (accessor.getBlockEntity() instanceof WoodenTroughBlockEntity trough) {
-			tooltip.add(trough.getStatus());
+			Component status = trough.getStatus();
+			if (!status.getString().isBlank()) {
+				tooltip.add(status);
+			}
 		}
 	}
 

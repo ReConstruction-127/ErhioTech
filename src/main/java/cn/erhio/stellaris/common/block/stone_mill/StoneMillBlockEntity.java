@@ -1,5 +1,6 @@
 package cn.erhio.stellaris.common.block.stone_mill;
 
+import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.api.block.entity.BasicBlockEntity;
 import cn.erhio.stellaris.api.block.entity.ITickableBlockEntity;
 import cn.erhio.stellaris.common.recipe.milling.MillingRecipe;
@@ -35,7 +36,7 @@ public class StoneMillBlockEntity extends BasicBlockEntity implements GeoBlockEn
 	/**
 	 * 石磨方块成品物品标签
 	 */
-	private static final String PRODUCT = "unlit_stellaris:mill_product";
+	private static final String PRODUCT = StApis.loadResource("mill_product").toString();
 
 	/**
 	 * 客户端每圈用时, 不限制服务端交互

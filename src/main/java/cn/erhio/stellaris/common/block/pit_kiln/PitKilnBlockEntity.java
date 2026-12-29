@@ -239,7 +239,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 */
 	private int igniteNearby(ItemStack igniter, PitKilnBatchRecipe batch) {
 		int limit = Math.max(0, igniter.getMaxDamage() - igniter.getDamageValue());
-		if (limit <= 0 || !ignite(batch)) {
+		if (limit == 0 || !ignite(batch)) {
 			return 0;
 		}
 		int ignited = 1;

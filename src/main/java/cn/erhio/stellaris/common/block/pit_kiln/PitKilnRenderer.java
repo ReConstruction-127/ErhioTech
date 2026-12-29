@@ -34,7 +34,7 @@ public class PitKilnRenderer implements BlockEntityRenderer<PitKilnBlockEntity> 
 				continue;
 			}
 			pose.pushPose();
-			pose.translate(0.25F + (i % 2) * 0.5F, 0.045F, 0.25F + (i / 2) * 0.5F);
+			pose.translate(0.25F + (i % 2) * 0.5F, 0.045F, 0.25F + ((float) i / 2) * 0.5F);
 			pose.mulPose(Axis.XP.rotationDegrees(90.0F));
 			pose.scale(0.46F, 0.46F, 0.46F);
 			items.renderStatic(kiln.stack(i), ItemDisplayContext.FIXED, light, overlay, pose, source, kiln.getLevel(), i);

@@ -6,7 +6,6 @@ import cn.erhio.stellaris.api.register.builder.block.architecture.ArchitectureEn
 import cn.erhio.stellaris.api.register.builder.block.ore.OreEntry;
 import cn.erhio.stellaris.api.register.builder.item.tool.ToolType;
 import cn.erhio.stellaris.common.block.ore.OreBlock;
-import cn.erhio.stellaris.common.register.StCreativeTabs;
 import cn.erhio.stellaris.common.register.StFluids;
 import cn.erhio.stellaris.common.register.StItems;
 import cn.erhio.stellaris.common.register.block.ArchitectureBlocks;
@@ -47,36 +46,36 @@ public class Chinese {
 		addCreativeTab(provider);
 		addTag(provider);
 		addJade(provider);
-		provider.add("processing.unlit_stellaris.main", "主手");
-		provider.add("processing.unlit_stellaris.off", "副手");
-		provider.add("processing.unlit_stellaris.hold_main", "放在主手");
-		provider.add("processing.unlit_stellaris.hold_off", "放在副手");
-		provider.add("processing.unlit_stellaris.add", "投料");
-		provider.add("processing.unlit_stellaris.mix", "调制");
-		provider.add("processing.unlit_stellaris.soak", "浸泡");
-		provider.add("processing.unlit_stellaris.filter", "过滤");
-		provider.add("processing.unlit_stellaris.collect", "空手取");
-		provider.add("processing.unlit_stellaris.take", "得到");
-		provider.add("processing.unlit_stellaris.drain", "舀出");
-		provider.add("processing.unlit_stellaris.scoop", "用空桶舀取槽内液体");
-		provider.add("processing.unlit_stellaris.keep", "留槽");
-		provider.add("processing.unlit_stellaris.pot", "装罐");
-		provider.add("processing.unlit_stellaris.boil", "煮干");
-		provider.add("processing.unlit_stellaris.strip", "剥皮");
-		provider.add("processing.unlit_stellaris.stone", "右击");
-		provider.add("processing.unlit_stellaris.water", "清水");
-		provider.add("processing.unlit_stellaris.lye", "碱液");
-		provider.add("processing.unlit_stellaris.tannin", "鞣液");
-		provider.add("processing.unlit_stellaris.spent_lye", "废碱水");
-		provider.add("processing.unlit_stellaris.spent_tannin", "废鞣液");
-		provider.add("processing.unlit_stellaris.dirty_water", "污水");
-		provider.add("processing.unlit_stellaris.title", "手工与木槽加工");
-		provider.add("config.jade.plugin_unlit_stellaris.wooden_trough", "木槽");
-		provider.add("trough.unlit_stellaris.boil", "煮灰剩余 %s 秒");
-		provider.add("trough.unlit_stellaris.gravel", "砂砾渗坑 %s/4");
-		provider.add("trough.unlit_stellaris.take", "空手取出%s");
-		provider.add("trough.unlit_stellaris.filter", "用%s过滤");
-		provider.add("trough.unlit_stellaris.empty", "空槽 · 用水桶或装水的陶罐注水");
+		provider.add(StTranKeys.PROCESSING_MAIN, "主手");
+		provider.add(StTranKeys.PROCESSING_OFF, "副手");
+		provider.add(StTranKeys.PROCESSING_HOLD_MAIN, "放在主手");
+		provider.add(StTranKeys.PROCESSING_HOLD_OFF, "放在副手");
+		provider.add(StTranKeys.PROCESSING_ADD, "投料");
+		provider.add(StTranKeys.PROCESSING_MIX, "调制");
+		provider.add(StTranKeys.PROCESSING_SOAK, "浸泡");
+		provider.add(StTranKeys.PROCESSING_FILTER, "过滤");
+		provider.add(StTranKeys.PROCESSING_COLLECT, "空手取");
+		provider.add(StTranKeys.PROCESSING_TAKE, "得到");
+		provider.add(StTranKeys.PROCESSING_DRAIN, "舀出");
+		provider.add(StTranKeys.PROCESSING_SCOOP, "用空桶舀取槽内液体");
+		provider.add(StTranKeys.PROCESSING_KEEP, "留槽");
+		provider.add(StTranKeys.PROCESSING_POT, "装罐");
+		provider.add(StTranKeys.PROCESSING_BOIL, "煮干");
+		provider.add(StTranKeys.PROCESSING_STRIP, "剥皮");
+		provider.add(StTranKeys.PROCESSING_STONE, "右击");
+		provider.add(StTranKeys.PROCESSING_WATER, "清水");
+		provider.add(StTranKeys.PROCESSING_LYE, "碱液");
+		provider.add(StTranKeys.PROCESSING_TANNIN, "鞣液");
+		provider.add(StTranKeys.PROCESSING_SPENT_LYE, "废碱水");
+		provider.add(StTranKeys.PROCESSING_SPENT_TANNIN, "废鞣液");
+		provider.add(StTranKeys.PROCESSING_DIRTY_WATER, "污水");
+		provider.add(StTranKeys.PROCESSING_TITLE, "手工与木槽加工");
+		provider.add(StTranKeys.JADE_WOODEN_TROUGH, "木槽");
+		provider.add(StTranKeys.TROUGH_BOIL, "煮灰剩余 %s 秒");
+		provider.add(StTranKeys.TROUGH_GRAVEL, "砂砾渗坑 %s/4");
+		provider.add(StTranKeys.TROUGH_TAKE, "空手取出%s");
+		provider.add(StTranKeys.TROUGH_FILTER, "用%s过滤");
+		provider.add(StTranKeys.TROUGH_EMPTY, "空槽 · 用水桶或装水的陶罐注水");
 		addTooltip(provider);
 		addMessage(provider);
 		addKnapping(provider);
@@ -312,6 +311,9 @@ public class Chinese {
 	private static void addMachine(ChineseLangProvider provider) {
 		provider.addBlock(StPorts.COKE_OVEN_BUS.getBlock(), "焦炉仓");
 		provider.addBlock(StPorts.EARTH_KILN_BUS.getBlock(), "土窑仓");
+		provider.addBlock(StPorts.FUEL_INPUT_PORT.getBlock(), "燃料输入端口");
+		provider.add(StTranKeys.JEI_REQUIRES_FUEL, "需要燃料");
+		provider.add(StTranKeys.FAILURE_MISSING_FUEL, "缺少燃料");
 	}
 
 	/**
@@ -320,12 +322,12 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addCreativeTab(ChineseLangProvider provider) {
-		provider.addCreativeTab(StCreativeTabs.MAIN, "致尚未点燃的群星");
-		provider.addCreativeTab(StCreativeTabs.TOOLS, "致尚未点燃的群星 - 工具");
-		provider.addCreativeTab(StCreativeTabs.ARCHITECTURES, "致尚未点燃的群星 - 建筑方块");
-		provider.addCreativeTab(StCreativeTabs.FOOD, "致尚未点燃的群星 - 食物");
-		provider.addCreativeTab(StCreativeTabs.FUNCTIONAL, "致尚未点燃的群星 - 功能方块");
-		provider.addCreativeTab(StCreativeTabs.MACHINES, "致尚未点燃的群星 - 机器");
+		provider.add(StTranKeys.MAIN_TAB, "致尚未点燃的群星");
+		provider.add(StTranKeys.TOOLS_TAB, "致尚未点燃的群星 - 工具");
+		provider.add(StTranKeys.ARCHITECTURE_TAB, "致尚未点燃的群星 - 建筑方块");
+		provider.add(StTranKeys.FOOD_TAB, "致尚未点燃的群星 - 食物");
+		provider.add(StTranKeys.FUNCTIONAL_TAB, "致尚未点燃的群星 - 功能方块");
+		provider.add(StTranKeys.MACHINE_TAB, "致尚未点燃的群星 - 机器");
 	}
 
 	/**
@@ -355,7 +357,7 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addJade(ChineseLangProvider provider) {
-		provider.add(StTranKeys.JADE_PLUGIN + ".pit_kiln", "坑窑");
+		provider.add(StTranKeys.JADE_PIT_KILN, "坑窑");
 		provider.add(StTranKeys.JADE_PLUGIN, "致尚未点燃的群星");
 		provider.add(StTranKeys.JADE_CAMPFIRE_TIME, "营火燃烧时间");
 		provider.add(StTranKeys.JADE_DRYING_RACK, "晾晒架");
@@ -380,8 +382,8 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addMessage(ChineseLangProvider provider) {
-		provider.add(StTranKeys.langKey("campfire", "ash"), "草木灰 %s/%s");
-		provider.add(StTranKeys.langKey("campfire", "collect"), "潜行空手右击收灰");
+		provider.add(StTranKeys.CAMPFIRE_ASH, "草木灰 %s/%s");
+		provider.add(StTranKeys.CAMPFIRE_COLLECT, "潜行空手右击收灰");
 		provider.add(StTranKeys.MESSAGE_NEEDS_FUEL, "请先给营火添加燃料");
 		provider.add(StTranKeys.MESSAGE_TOO_HOT, "这个流体太热了!");
 	}
@@ -392,26 +394,26 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addKnapping(ChineseLangProvider provider) {
-		provider.add(StTranKeys.langKey("knapping", "title"), "石器打制");
-		provider.add(StTranKeys.langKey("knapping", "left"), "剩余 %s 格");
-		provider.add(StTranKeys.langKey("knapping", "tolerance"), "还可误击 %s 次");
-		provider.add(StTranKeys.langKey("knapping", "hint"), "从外向内左键敲击灰色格子，保留金色区域。");
-		provider.add(StTranKeys.langKey("knapping", "preview"), "首次敲击消耗材料，中途退出会损失石坯。");
-		provider.add(StTranKeys.langKey("knapping", "exit"), "打制中途退出会损失石坯。");
-		provider.add(StTranKeys.langKey("knapping", "shortage"), "材料不足或工具不匹配，请检查背包和主手工具。");
-		provider.add(StTranKeys.langKey("knapping", "crack"), "石坯已开裂！再敲到金色区域就会碎。");
-		provider.add(StTranKeys.langKey("knapping", "broken"), "石坯已破碎。请只敲击灰色格子。");
-		provider.add(StTranKeys.langKey("knapping", "jei"), "手持工具，潜行右击岩石顶面");
+		provider.add(StTranKeys.KNAPPING_TITLE, "石器打制");
+		provider.add(StTranKeys.KNAPPING_LEFT, "剩余 %s 格");
+		provider.add(StTranKeys.KNAPPING_TOLERANCE, "还可误击 %s 次");
+		provider.add(StTranKeys.KNAPPING_HINT, "从外向内左键敲击灰色格子，保留金色区域。");
+		provider.add(StTranKeys.KNAPPING_PREVIEW, "首次敲击消耗材料，中途退出会损失石坯。");
+		provider.add(StTranKeys.KNAPPING_EXIT, "打制中途退出会损失石坯。");
+		provider.add(StTranKeys.KNAPPING_SHORTAGE, "材料不足或工具不匹配，请检查背包和主手工具。");
+		provider.add(StTranKeys.KNAPPING_CRACK, "石坯已开裂！再敲到金色区域就会碎。");
+		provider.add(StTranKeys.KNAPPING_BROKEN, "石坯已破碎。请只敲击灰色格子。");
+		provider.add(StTranKeys.KNAPPING_JEI, "手持工具，潜行右击岩石顶面");
 	}
 
 	/**
 	 * 添加坑窑状态与整窑用料提示
 	 */
 	private static void addPitKiln(ChineseLangProvider provider) {
-		provider.add(StTranKeys.langKey("pit_kiln", "contents"), "原料 %s/%s  铺底 %s/%s  燃料 %s/%s");
-		provider.add(StTranKeys.langKey("pit_kiln", "missing"), "方案失效，潜行空手右击取回材料");
-		provider.add(StTranKeys.langKey("pit_kiln", "ready"), "已备好，可以点火");
-		provider.add(StTranKeys.langKey("pit_kiln", "finished"), "已烧成 %s 件，空手右击领取");
-		provider.add(StTranKeys.langKey("pit_kiln", "batch"), "每窑 1～%s 件 · %s 秒 · %s °C");
+		provider.add(StTranKeys.PIT_KILN_CONTENTS, "原料 %s/%s  铺底 %s/%s  燃料 %s/%s");
+		provider.add(StTranKeys.PIT_KILN_MISSING, "方案失效，潜行空手右击取回材料");
+		provider.add(StTranKeys.PIT_KILN_READY, "已备好，可以点火");
+		provider.add(StTranKeys.PIT_KILN_FINISHED, "已烧成 %s 件，空手右击领取");
+		provider.add(StTranKeys.PIT_KILN_BATCH, "每窑 1～%s 件 · %s 秒 · %s °C");
 	}
 }

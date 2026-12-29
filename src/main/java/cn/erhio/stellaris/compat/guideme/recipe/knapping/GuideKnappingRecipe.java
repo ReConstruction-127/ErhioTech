@@ -1,5 +1,6 @@
 package cn.erhio.stellaris.compat.guideme.recipe.knapping;
 
+import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.client.knapping.KnappingScreen;
 import cn.erhio.stellaris.common.recipe.knapping.KnappingCatalyst;
 import cn.erhio.stellaris.common.recipe.knapping.KnappingRecipe;
@@ -30,7 +31,7 @@ public class GuideKnappingRecipe {
 
 		return LytStandardRecipeBox.builder()
 				.icon(StTools.STONE_HAMMER.asStack())
-				.title(KnappingScreen.text("title").getString())
+				.title(KnappingScreen.text(StTranKeys.KNAPPING_TITLE).getString())
 				.customBody(createBody(recipe))
 				.build(holder);
 	}

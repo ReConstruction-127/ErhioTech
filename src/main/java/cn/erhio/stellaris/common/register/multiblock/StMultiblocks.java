@@ -1,7 +1,7 @@
 package cn.erhio.stellaris.common.register.multiblock;
 
-import cn.erhio.stellaris.UnlitStellaris;
 import cn.erhio.stellaris.api.StApis;
+import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.api.register.builder.multiblock.MultiblockEntry;
 import cn.erhio.stellaris.common.register.StCreativeTabs;
 import cn.erhio.stellaris.common.register.block.ArchitectureBlocks;
@@ -33,7 +33,7 @@ public class StMultiblocks {
 		// 焦炉
 		COKE_OVEN = StApis.REGISTRATE.multiblock("coke_oven")
 				.machine((draft) -> {
-					draft.displayNameKey(setName("coke_oven"));
+					draft.displayNameKey(StTranKeys.machine(StApis.loadResource("coke_oven")));
 					draft.recipePool(StApis.loadResource("coke_oven"));
 					draft.appearance((appearance) -> {
 						appearance.controllerBaseTexture(StApis.loadMachine("coke_oven/bricks"));
@@ -79,8 +79,11 @@ public class StMultiblocks {
 
 		EARTH_KILN = StApis.REGISTRATE.multiblock("earth_kiln")
 				.machine((draft) -> {
-					draft.displayNameKey(setName("earth_kiln"));
-					draft.recipePool(StApis.loadResource("earth_kiln"));
+					draft.displayNameKey(StTranKeys.machine(StApis.loadResource("earth_kiln")));
+					draft.recipePool(
+							StApis.loadResource("earth_kiln"),
+							StApis.loadVanilla("smoking")
+					);
 					draft.appearance((appearance) -> {
 						appearance.controllerBaseTexture(StApis.loadVanilla("block/mud_bricks"));
 						appearance.controllerIdleOverlayTexture(StApis.loadMachine("earth_kiln/off"));
@@ -94,6 +97,7 @@ public class StMultiblocks {
 					draft.fullStructure((structure) -> {
 						structure.ports((builder) -> {
 							builder.range("earth_kiln_bus", 2, 4);
+							builder.range("fuel_input_port", 1, 1);
 						});
 						structure.pattern((pattern) -> {
 							pattern.layer("XAX", "BDE", "FGH", "   ")
@@ -101,7 +105,8 @@ public class StMultiblocks {
 									.layer("XAX", "MCN", "JAK", " L ")
 									.where('X', BlockConditions.any(
 											BlockConditions.block(Blocks.MUD_BRICKS),
-											BlockConditions.port(StPorts.EARTH_KILN_BUS.getBlockId())
+											BlockConditions.port(StPorts.EARTH_KILN_BUS.getBlockId()),
+											BlockConditions.port(StPorts.FUEL_INPUT_PORT.getBlockId())
 									))
 									.where('A', BlockConditions.block(Blocks.MUD_BRICKS))
 									.where('B', BlockConditions.blockState(earthKilnWallState(WallSide.TALL, WallSide.NONE, WallSide.TALL, WallSide.NONE, true)))
@@ -125,16 +130,6 @@ public class StMultiblocks {
 	}
 
 	public static void init() {
-	}
-
-	/**
-	 * 拼接多方块机器的显示名称翻译键
-	 *
-	 * @param name 机器注册名称
-	 * @return 形如 {@code machine.unlit_stellaris.coke_oven} 的翻译键
-	 */
-	private static String setName(String name) {
-		return "machine.%s.%s".formatted(UnlitStellaris.MODID, name);
 	}
 
 	/**

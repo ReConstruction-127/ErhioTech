@@ -1,5 +1,6 @@
 package cn.erhio.stellaris.compat.jei.category.knapping;
 
+import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.client.knapping.KnappingScreen;
 import cn.erhio.stellaris.common.recipe.knapping.KnappingRecipe;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -30,7 +31,7 @@ public class KnappingInfoElement extends UIElement {
 		Font font = Minecraft.getInstance().font;
 
 		graphics.drawString(font, "→", 114, 28, 0xFF38332B, false);
-		graphics.drawString(font, KnappingScreen.text("jei"), 2, 82, 0xFF38332B, false);
+		graphics.drawString(font, KnappingScreen.text(StTranKeys.KNAPPING_JEI), 2, 82, 0xFF38332B, false);
 		List<SizedIngredient> materials = recipe.getMaterials();
 	}
 }

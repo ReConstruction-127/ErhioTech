@@ -1,5 +1,6 @@
 package cn.erhio.stellaris.compat.jei.category.processing;
 
+import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.common.block.wooden_trough.WoodenTroughBlockEntity;
 import cn.erhio.stellaris.common.recipe.processing.ProcessingRecipe;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -31,32 +32,32 @@ public class ProcessingInfoElement extends UIElement {
 		switch (recipe.getAction()) {
 			case "trough" -> drawBath(graphics, recipe);
 			case "boil" -> {
-				caption(graphics, "lye", 20);
-				caption(graphics, "pot", 60);
-				caption(graphics, "boil", 100);
-				caption(graphics, "take", 147);
+				caption(graphics, StTranKeys.PROCESSING_LYE, 20);
+				caption(graphics, StTranKeys.PROCESSING_POT, 60);
+				caption(graphics, StTranKeys.PROCESSING_BOIL, 100);
+				caption(graphics, StTranKeys.PROCESSING_TAKE, 147);
 				arrow(graphics, 40);
 				arrow(graphics, 80);
 				arrow(graphics, 119);
 				time(graphics, recipe, 100);
 			}
 			case "strip" -> {
-				caption(graphics, "main", 31);
-				caption(graphics, "strip", 89);
-				caption(graphics, "take", 147);
+				caption(graphics, StTranKeys.PROCESSING_MAIN, 31);
+				caption(graphics, StTranKeys.PROCESSING_STRIP, 89);
+				caption(graphics, StTranKeys.PROCESSING_TAKE, 147);
 				arrow(graphics, 60);
 				arrow(graphics, 118);
 			}
 			default -> {
 				if (recipe.getTool().isEmpty()) {
-					caption(graphics, "main", 40);
+					caption(graphics, StTranKeys.PROCESSING_MAIN, 40);
 				} else {
-					caption(graphics, "main", 21);
+					caption(graphics, StTranKeys.PROCESSING_MAIN, 21);
 					plus(graphics, 40);
-					caption(graphics, "off", 59);
+					caption(graphics, StTranKeys.PROCESSING_OFF, 59);
 				}
-				caption(graphics, "stone", 97);
-				caption(graphics, "take", 146);
+				caption(graphics, StTranKeys.PROCESSING_STONE, 97);
+				caption(graphics, StTranKeys.PROCESSING_TAKE, 146);
 				arrow(graphics, 78);
 				arrow(graphics, 117);
 				if (recipe.getStrikes() > 1) {
@@ -74,23 +75,23 @@ public class ProcessingInfoElement extends UIElement {
 		caption(graphics, liquidName(recipe.getBath()), x[0]);
 		text(graphics, Component.literal(recipe.getAmount() + " mB"), x[0] + 2, 38);
 		if (recipe.getTime() == 0) {
-			caption(graphics, "main", x[1]);
-			caption(graphics, "off", x[2]);
-			caption(graphics, "mix", x[3]);
-			caption(graphics, "take", x[4]);
+			caption(graphics, StTranKeys.PROCESSING_MAIN, x[1]);
+			caption(graphics, StTranKeys.PROCESSING_OFF, x[2]);
+			caption(graphics, StTranKeys.PROCESSING_MIX, x[3]);
+			caption(graphics, StTranKeys.PROCESSING_TAKE, x[4]);
 		} else {
-			caption(graphics, "add", x[1]);
-			caption(graphics, "soak", x[2]);
+			caption(graphics, StTranKeys.PROCESSING_ADD, x[1]);
+			caption(graphics, StTranKeys.PROCESSING_SOAK, x[2]);
 			time(graphics, recipe, x[2]);
 			if (!recipe.getTool().isEmpty()) {
-				caption(graphics, "filter", x[3]);
+				caption(graphics, StTranKeys.PROCESSING_FILTER, x[3]);
 			}
-			caption(graphics, "collect", x[x.length - 2]);
+			caption(graphics, StTranKeys.PROCESSING_COLLECT, x[x.length - 2]);
 			if (recipe.getLiquid() != Fluids.EMPTY) {
 				int end = x[x.length - 1];
 				caption(graphics, liquidName(recipe.getLiquid()), end);
-				text(graphics, Component.translatable("processing.unlit_stellaris." +
-						(WoodenTroughBlockEntity.waste(recipe.getLiquid()) ? "drain" : "keep")), end, 39);
+				text(graphics, Component.translatable(WoodenTroughBlockEntity.waste(recipe.getLiquid())
+						? StTranKeys.PROCESSING_DRAIN : StTranKeys.PROCESSING_KEEP), end, 39);
 			}
 		}
 		for (int i = 1; i < x.length; i++) {
@@ -110,7 +111,7 @@ public class ProcessingInfoElement extends UIElement {
 	 * 采用短液名, 完整流体信息留在原生槽位
 	 */
 	private static String liquidName(Fluid fluid) {
-		return BuiltInRegistries.FLUID.getKey(fluid).getPath();
+		return StTranKeys.processing(BuiltInRegistries.FLUID.getKey(fluid).getPath());
 	}
 
 	/**
@@ -124,7 +125,7 @@ public class ProcessingInfoElement extends UIElement {
 	 * 将操作名放在所属槽位正上方
 	 */
 	private static void caption(GuiGraphics graphics, String key, int x) {
-		text(graphics, Component.translatable("processing.unlit_stellaris." + key), x, 4);
+		text(graphics, Component.translatable(key), x, 4);
 	}
 
 	/**

@@ -44,9 +44,9 @@ public class ProcessingRecipe implements Recipe<SingleRecipeInput> {
 	private final int time;
 	private final int strikes;
 
-    /**
-     * 加工配方编码器
-     */
+	/**
+	 * 加工配方编码器
+	 */
 	public static final MapCodec<ProcessingRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
 		return instance.group(
 				Codec.STRING.fieldOf("action").forGetter(ProcessingRecipe::getAction),
@@ -63,9 +63,9 @@ public class ProcessingRecipe implements Recipe<SingleRecipeInput> {
 		).apply(instance, ProcessingRecipe::new);
 	});
 
-    /**
-     * 加工配方流编码器
-     */
+	/**
+	 * 加工配方流编码器
+	 */
 	public static final StreamCodec<RegistryFriendlyByteBuf, ProcessingRecipe> STREAM_CODEC =
 			ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
 

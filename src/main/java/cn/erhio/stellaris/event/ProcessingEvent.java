@@ -1,5 +1,6 @@
 package cn.erhio.stellaris.event;
 
+import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.api.item.tool.ThermalContainerItem;
 import cn.erhio.stellaris.common.block.wooden_trough.SoakPitBlock;
 import cn.erhio.stellaris.common.block.wooden_trough.WoodenTroughBlockEntity;
@@ -56,7 +57,7 @@ public class ProcessingEvent {
 		if (stack.isEmpty() && !player.isShiftKeyDown() && state.is(Blocks.CAMPFIRE)
 				&& level.getBlockEntity(pos) instanceof CampfireBlockEntity fire && seconds(fire) > 0) {
 			if (!level.isClientSide()) {
-				player.displayClientMessage(Component.translatable("trough.unlit_stellaris.boil", seconds(fire)), true);
+				player.displayClientMessage(Component.translatable(StTranKeys.TROUGH_BOIL, seconds(fire)), true);
 			}
 			return true;
 		}
@@ -98,7 +99,7 @@ public class ProcessingEvent {
 			WoodenTroughBlockEntity.transfer(player, event.getHand(), Fluids.EMPTY);
 			load++;
 		}
-		player.displayClientMessage(Component.translatable("trough.unlit_stellaris.gravel", load), true);
+		player.displayClientMessage(Component.translatable(StTranKeys.TROUGH_GRAVEL, load), true);
 	}
 
 	/**
@@ -172,7 +173,7 @@ public class ProcessingEvent {
 			updateFire(fire);
 			fire.setChanged();
 		}
-		player.displayClientMessage(Component.translatable("trough.unlit_stellaris.boil", seconds(fire)), true);
+		player.displayClientMessage(Component.translatable(StTranKeys.TROUGH_BOIL, seconds(fire)), true);
 	}
 
 	/**

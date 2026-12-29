@@ -56,11 +56,8 @@ public interface ILangSugar {
 	}
 
 	default void addMultiblock(MultiblockEntry multiblock, String name) {
-		// 获取 namespace:multiblock 后将 ":" 替换成 "." 从而实现 type.namespace.multiblock
-		String key = multiblock.getId().toString().replace(':', '.');
-
 		addBlock(multiblock.getController(), name);
-		add("machine.%s".formatted(key), name);
-		add("recipe_pool.%s".formatted(key), name);
+		add(StTranKeys.machine(multiblock.getId()), name);
+		add(StTranKeys.recipePool(multiblock.getId()), name);
 	}
 }

@@ -5,6 +5,7 @@ import cn.erhio.stellaris.common.item.GuideBookItem;
 import cn.erhio.stellaris.common.register.*;
 import cn.erhio.stellaris.common.register.multiblock.StMultiblocks;
 import cn.erhio.stellaris.common.register.multiblock.StPorts;
+import cn.erhio.stellaris.common.register.multiblock.StRequirements;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import org.apache.logging.log4j.LogManager;
@@ -23,6 +24,7 @@ public class UnlitStellaris {
 
 	private static void register(IEventBus bus) {
 		GuideBookItem.getBuilder();
+		StRequirements.init();
 		StPorts.init();
 		StMultiblocks.init();
 		StBlocks.init();

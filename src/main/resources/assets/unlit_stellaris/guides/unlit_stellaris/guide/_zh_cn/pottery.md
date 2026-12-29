@@ -29,7 +29,7 @@ item_ids:
 
 ## 陶鼓风管
 
-取 2 根晾干的鼓风管坯，在坑窑与其他干坯一起烧。留 1 根制作[土窑控制器](machines/earth_kiln.md)，另一根可以留作备用。建好土窑后，每炉用 2 根干鼓风管坯和 1 个木炭，75 秒烧成 2 根陶鼓风管。
+取 2 根晾干的鼓风管坯，在坑窑与其他干坯一起烧。留 1 根制作[土窑控制器](machines/earth_kiln.md)，另一根可以留作备用。建好土窑后，每炉用 2 根干鼓风管坯，75 秒烧成 2 根陶鼓风管。
 
 <Row>
     <RecipeFor id="unlit_stellaris:wet_pot"></RecipeFor>

@@ -22,8 +22,8 @@ import net.minecraft.world.level.material.Fluids;
  */
 public class StProcessingRecipeGen {
 	/**
-     * 按单次操作或整槽列出投入与产物
-     */
+	 * 按单次操作或整槽列出投入与产物
+	 */
 	public static void addRecipes(RecipeOutput output) {
 		stone(output, "needle", Items.BONE, 1, ItemStack.EMPTY, StProcessingItems.BONE_NEEDLE.asStack(2), ItemStack.EMPTY, 1);
 		stone(output, "sift", StItems.WOOD_ASH, 2, StProcessingItems.FIBER_SIEVE.asStack(),
@@ -60,26 +60,26 @@ public class StProcessingRecipeGen {
 	}
 
 	/**
-     * 石面加工按最后一次操作结算
-     */
+	 * 石面加工按最后一次操作结算
+	 */
 	private static void stone(RecipeOutput output, String id, ItemLike input, int count, ItemStack tool,
-							  ItemStack result, ItemStack extra, int strikes) {
+	                          ItemStack result, ItemStack extra, int strikes) {
 		save(output, id, new ProcessingRecipe("stone", Ingredient.of(input), count, tool, result, extra,
 				Fluids.EMPTY, 0, Fluids.EMPTY, 0, strikes));
 	}
 
 	/**
-     * 整桶浸泡后保留等量浴液, 秒换算为刻
-     */
+	 * 整桶浸泡后保留等量浴液, 秒换算为刻
+	 */
 	private static void bath(RecipeOutput output, String id, ItemLike input, int count, Fluid bath,
-							 Fluid liquid, int seconds, ItemStack result, ItemStack extra, ItemStack filter) {
+	                         Fluid liquid, int seconds, ItemStack result, ItemStack extra, ItemStack filter) {
 		save(output, id, new ProcessingRecipe("trough", Ingredient.of(input), count, filter, result, extra,
 				bath, 1000, liquid, seconds * 20, 1));
 	}
 
 	/**
-     * 将工艺交给原版配方输出
-     */
+	 * 将工艺交给原版配方输出
+	 */
 	private static void save(RecipeOutput output, String id, ProcessingRecipe recipe) {
 		output.accept(StApis.loadResource("processing/" + id), recipe, null);
 	}

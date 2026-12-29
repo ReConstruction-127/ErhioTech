@@ -3,6 +3,7 @@ package cn.erhio.stellaris.common.register;
 import cn.erhio.stellaris.UnlitStellaris;
 import cn.erhio.stellaris.api.item.tool.capability.ThermalContainerFluidHandler;
 import cn.erhio.stellaris.api.register.builder.port.PortEntry;
+import cn.erhio.stellaris.common.multiblock.port.FuelInputPortBlockEntity;
 import cn.erhio.stellaris.common.multiblock.port.StPortBlockEntity;
 import cn.erhio.stellaris.common.register.item.StPotteryItems;
 import cn.howxu.mmcr.registry.ModBlockEntities;
@@ -100,6 +101,9 @@ public class StCapabilites {
 				continue;
 			}
 			event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, holder.get(), (entity, direction) -> {
+				if (entity instanceof FuelInputPortBlockEntity fuel) {
+					return fuel.itemHandler();
+				}
 				if (entity instanceof StPortBlockEntity port) {
 					return port.itemHandler();
 				}

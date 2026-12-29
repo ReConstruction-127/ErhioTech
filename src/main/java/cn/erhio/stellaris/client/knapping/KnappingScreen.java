@@ -86,7 +86,7 @@ public class KnappingScreen extends ModularUIScreen {
 	private KnappingScreen(UIElement root, int session, List<RecipeHolder<KnappingRecipe>> recipes) {
 		super(ModularUI.of(UI.of(root, (size) -> {
 			return size;
-		})), text("title"));
+		})), text(StTranKeys.KNAPPING_TITLE));
 		this.root = root;
 		this.session = session;
 		this.recipes = recipes;
@@ -222,7 +222,7 @@ public class KnappingScreen extends ModularUIScreen {
 		drawStonePanel(graphics, x, y);
 		graphics.drawString(font, title, x + 14, y + 12, GOLD, false);
 		KnappingRecipe recipe = target.value();
-		graphics.drawString(font, text("left", recipe.remaining(mask)), x + RIGHT_X, y + 12, GOLD, false);
+		graphics.drawString(font, text(StTranKeys.KNAPPING_LEFT, recipe.remaining(mask)), x + RIGHT_X, y + 12, GOLD, false);
 		drawKnappingBoard(graphics, x, y);
 		for (int row = 0; row < VISIBLE; row++) {
 			int index = offset + row;
@@ -239,9 +239,9 @@ public class KnappingScreen extends ModularUIScreen {
 			graphics.drawString(font, font.substrByWidth(stack.getHoverName(), 111).getString(), x + RIGHT_X + 22, line + 6, PAPER, false);
 		}
 		drawMaterials(graphics, x, y, recipe);
-		graphics.drawString(font, text("tolerance", tolerance(recipe)), x + RIGHT_X, y + 162, 0xFFE4EBD9, false);
-		graphics.drawString(font, text("hint"), x + 12, y + 178, 0xFFE4EBD9, false);
-		String status = notice != null ? notice : started() ? "exit" : "preview";
+		graphics.drawString(font, text(StTranKeys.KNAPPING_TOLERANCE, tolerance(recipe)), x + RIGHT_X, y + 162, 0xFFE4EBD9, false);
+		graphics.drawString(font, text(StTranKeys.KNAPPING_HINT), x + 12, y + 178, 0xFFE4EBD9, false);
+		String status = notice != null ? notice : started() ? StTranKeys.KNAPPING_EXIT : StTranKeys.KNAPPING_PREVIEW;
 		graphics.drawString(font, text(status), x + 12, y + 191, notice == null ? GOLD : 0xFFFF9473, false);
 	}
 
@@ -356,13 +356,13 @@ public class KnappingScreen extends ModularUIScreen {
 			grid.update(target.value(), mask);
 		}
 		switch (packet.getAction()) {
-			case KnappingPayload.SHORTAGE -> notice = "shortage";
-			case KnappingPayload.CRACK -> notice = "crack";
+			case KnappingPayload.SHORTAGE -> notice = StTranKeys.KNAPPING_SHORTAGE;
+			case KnappingPayload.CRACK -> notice = StTranKeys.KNAPPING_CRACK;
 			case KnappingPayload.DONE, KnappingPayload.BROKEN, KnappingPayload.CLOSE -> {
 				finished = true;
 				onClose();
 				if (packet.getAction() == KnappingPayload.BROKEN) {
-					minecraft.player.displayClientMessage(text("broken"), true);
+					minecraft.player.displayClientMessage(text(StTranKeys.KNAPPING_BROKEN), true);
 				}
 			}
 			default -> notice = null;
@@ -392,11 +392,11 @@ public class KnappingScreen extends ModularUIScreen {
 	/**
 	 * 创建打制界面与 JEI 共用的本地化文本
 	 *
-	 * @param key  打制翻译键的后缀
+	 * @param key  完整的打制翻译键
 	 * @param args 翻译文本的格式化参数
 	 * @return 可翻译的文本组件
 	 */
 	public static Component text(String key, Object... args) {
-		return Component.translatable(StTranKeys.langKey("knapping", key), args);
+		return Component.translatable(key, args);
 	}
 }

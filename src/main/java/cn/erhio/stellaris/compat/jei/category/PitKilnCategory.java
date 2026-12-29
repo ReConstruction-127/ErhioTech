@@ -128,7 +128,7 @@ public class PitKilnCategory extends ModularUIRecipeCategory<RecipeHolder<PitKil
 		PitKilnBatchRecipe rules = batch(holder);
 		if (rules != null) {
 			Component batch = Component.translatable(
-					StTranKeys.langKey("pit_kiln", "batch"),
+					StTranKeys.PIT_KILN_BATCH,
 					PitKilnBlockEntity.CAPACITY,
 					(rules.getTime() + 19L) / 20,
 					rules.getPeakTemperature()

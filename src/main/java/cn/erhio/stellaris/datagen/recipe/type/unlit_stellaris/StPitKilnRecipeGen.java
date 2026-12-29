@@ -105,8 +105,8 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 	}
 
 	/**
-     * 生鸡肉单独成窑, 每件原料烤成一份窑鸡
-     */
+	 * 生鸡肉单独成窑, 每件原料烤成一份窑鸡
+	 */
 	private static void roastChicken(RecipeOutput output) {
 		ResourceLocation batchId = save("pit_kiln_batch/charcoal_roasted_chicken");
 		PitKilnBatchBuilder.create()

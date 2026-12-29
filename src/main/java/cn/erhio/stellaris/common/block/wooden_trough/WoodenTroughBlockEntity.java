@@ -2,6 +2,7 @@ package cn.erhio.stellaris.common.block.wooden_trough;
 
 import cn.erhio.stellaris.api.block.entity.BasicBlockEntity;
 import cn.erhio.stellaris.api.block.entity.ITickableBlockEntity;
+import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.api.item.tool.ThermalContainerItem;
 import cn.erhio.stellaris.common.block.wooden_trough.capability.WoodenTroughFluidHandler;
 import cn.erhio.stellaris.common.item.tool.CeramicPotItem;
@@ -332,15 +333,15 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	public Component getStatus() {
 		FluidStack fluid = tank.getFluid();
 		if (fluid.isEmpty() && result.isEmpty()) {
-			return Component.translatable("trough.unlit_stellaris.empty");
+			return Component.translatable(StTranKeys.TROUGH_EMPTY);
 		}
 		MutableComponent line = Component.empty();
 		if (remaining > 0) {
 			line.append(input.getHoverName()).append(" " + (remaining + 19) / 20 + " s");
 		} else if (!input.isEmpty()) {
-			line.append(Component.translatable("trough.unlit_stellaris.filter", filter.getHoverName()));
+			line.append(Component.translatable(StTranKeys.TROUGH_FILTER, filter.getHoverName()));
 		} else if (!result.isEmpty()) {
-			line.append(Component.translatable("trough.unlit_stellaris.take", result.getHoverName()));
+			line.append(Component.translatable(StTranKeys.TROUGH_TAKE, result.getHoverName()));
 		}
 		return line;
 	}

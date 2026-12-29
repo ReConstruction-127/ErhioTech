@@ -42,12 +42,12 @@ public class CampfireTimeProvider implements IBlockComponentProvider {
 		tooltip.add(Component.translatable(key, time));
 		int seconds = ProcessingEvent.seconds(fire);
 		if (seconds > 0) {
-			tooltip.add(Component.translatable("trough.unlit_stellaris.boil", seconds));
+			tooltip.add(Component.translatable(StTranKeys.TROUGH_BOIL, seconds));
 		}
 		int count = CampfireFuel.ashCount(fire);
-		tooltip.add(Component.translatable(StTranKeys.langKey("campfire", "ash"), count, CampfireFuel.ASH_LIMIT));
+		tooltip.add(Component.translatable(StTranKeys.CAMPFIRE_ASH, count, CampfireFuel.ASH_LIMIT));
 		if (!lit && count > 0 && CampfireFuel.remaining(fire) == 0 && !state.getValue(CampfireBlock.WATERLOGGED)) {
-			tooltip.add(Component.translatable(StTranKeys.langKey("campfire", "collect")).withStyle(ChatFormatting.GREEN));
+			tooltip.add(Component.translatable(StTranKeys.CAMPFIRE_COLLECT).withStyle(ChatFormatting.GREEN));
 		}
 	}
 

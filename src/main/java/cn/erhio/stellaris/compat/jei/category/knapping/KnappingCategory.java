@@ -1,5 +1,6 @@
 package cn.erhio.stellaris.compat.jei.category.knapping;
 
+import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.client.knapping.KnappingGrid;
 import cn.erhio.stellaris.client.knapping.KnappingScreen;
 import cn.erhio.stellaris.common.recipe.knapping.KnappingCatalyst;
@@ -64,7 +65,7 @@ public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<Knapp
 	 */
 	@Override
 	public Component getTitle() {
-		return KnappingScreen.text("title");
+		return KnappingScreen.text(StTranKeys.KNAPPING_TITLE);
 	}
 
 	/**

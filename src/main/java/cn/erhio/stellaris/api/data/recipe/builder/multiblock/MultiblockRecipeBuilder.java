@@ -1,6 +1,8 @@
 package cn.erhio.stellaris.api.data.recipe.builder.multiblock;
 
 import cn.erhio.stellaris.api.data.recipe.builder.IRecipeBuilderSugar;
+import cn.erhio.stellaris.api.multiblock.recipe.fuel.FuelRequirement;
+import cn.erhio.stellaris.api.register.builder.multiblock.MultiblockEntry;
 import cn.howxu.mmcr.api.compat.ae2lt.LightningTier;
 import cn.howxu.mmcr.api.recipe.CustomRecipeIo;
 import cn.howxu.mmcr.api.recipe.MachineRecipe;
@@ -55,12 +57,20 @@ public class MultiblockRecipeBuilder implements IRecipeBuilderSugar<MultiblockRe
 		return this;
 	}
 
+	public MultiblockRecipeBuilder recipePool(MultiblockEntry pool) {
+		return recipePool(pool.getId());
+	}
+
 	/**
 	 * 设置单次加工的耗时, 单位 tick
 	 */
 	public MultiblockRecipeBuilder duration(int duration) {
 		delegate.duration(duration);
 		return this;
+	}
+
+	public MultiblockRecipeBuilder durationSeconds(int seconds) {
+		return duration(20 * seconds);
 	}
 
 	/**
@@ -333,6 +343,25 @@ public class MultiblockRecipeBuilder implements IRecipeBuilderSugar<MultiblockRe
 	public MultiblockRecipeBuilder outputStress(double stress, double rpm, List<String> tags) {
 		delegate.outputStress(stress, rpm, tags);
 		return this;
+	}
+
+	/**
+	 * 每个加工刻消耗一刻燃烧时间
+	 *
+	 * @return
+	 */
+	public MultiblockRecipeBuilder fuel() {
+		return fuel(1);
+	}
+
+	/**
+	 * 指定每个加工刻消耗的燃烧时间
+	 *
+	 * @param burnTimePerTick
+	 * @return
+	 */
+	public MultiblockRecipeBuilder fuel(int burnTimePerTick) {
+		return requirement(new FuelRequirement(burnTimePerTick));
 	}
 
 	/**

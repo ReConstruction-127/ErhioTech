@@ -1,5 +1,6 @@
 package cn.erhio.stellaris.compat.jei.category.processing;
 
+import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.common.recipe.processing.ProcessingRecipe;
 import cn.erhio.stellaris.common.register.StDataComponents;
 import cn.erhio.stellaris.common.register.block.FunctionalBlocks;
@@ -69,7 +70,7 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 	 */
 	@Override
 	public Component getTitle() {
-		return Component.translatable("processing.unlit_stellaris.title");
+		return Component.translatable(StTranKeys.PROCESSING_TITLE);
 	}
 
 	/**
@@ -189,7 +190,7 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 				builder.addSlot(RecipeIngredientRole.OUTPUT, end - 8, 50).setStandardSlotBackground()
 						.addItemStack(new ItemStack(recipe.getLiquid().getBucket()))
 						.addRichTooltipCallback((view, tooltip) -> {
-							tooltip.add(Component.translatable("processing.unlit_stellaris.scoop").withStyle(ChatFormatting.GOLD));
+							tooltip.add(Component.translatable(StTranKeys.PROCESSING_SCOOP).withStyle(ChatFormatting.GOLD));
 						});
 			}
 		}
@@ -232,7 +233,7 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
      * 悬停时明确当前材料应放入哪只手
      */
 	private static IRecipeSlotBuilder hand(IRecipeSlotBuilder slot, boolean main) {
-		String key = main ? "processing.unlit_stellaris.hold_main" : "processing.unlit_stellaris.hold_off";
+		String key = main ? StTranKeys.PROCESSING_HOLD_MAIN : StTranKeys.PROCESSING_HOLD_OFF;
 		return slot.addRichTooltipCallback((view, tooltip) -> {
 			tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GOLD));
 		});

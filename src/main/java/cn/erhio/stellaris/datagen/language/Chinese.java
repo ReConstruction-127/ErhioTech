@@ -400,6 +400,7 @@ public class Chinese {
 		provider.add(StTranKeys.KNAPPING_HINT, "从外向内左键敲击灰色格子，保留金色区域。");
 		provider.add(StTranKeys.KNAPPING_PREVIEW, "首次敲击消耗材料，中途退出会损失石坯。");
 		provider.add(StTranKeys.KNAPPING_EXIT, "打制中途退出会损失石坯。");
+		provider.add(StTranKeys.KNAPPING_NO_MATERIAL, "石料不足 · 请在背包里备好石块");
 		provider.add(StTranKeys.KNAPPING_SHORTAGE, "材料不足或工具不匹配，请检查背包和主手工具。");
 		provider.add(StTranKeys.KNAPPING_CRACK, "石坯已开裂！再敲到金色区域就会碎。");
 		provider.add(StTranKeys.KNAPPING_BROKEN, "石坯已破碎。请只敲击灰色格子。");

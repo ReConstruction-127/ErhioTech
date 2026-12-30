@@ -168,6 +168,7 @@ public class English {
 		provider.add(StTranKeys.KNAPPING_HINT, "Left-click gray cells from the outside in.");
 		provider.add(StTranKeys.KNAPPING_PREVIEW, "First hit uses materials. Leaving breaks the blank.");
 		provider.add(StTranKeys.KNAPPING_EXIT, "Leaving now will destroy the blank.");
+		provider.add(StTranKeys.KNAPPING_NO_MATERIAL, "Not enough stone · Gather more stone pieces");
 		provider.add(StTranKeys.KNAPPING_SHORTAGE, "Not enough materials or wrong tool.");
 		provider.add(StTranKeys.KNAPPING_CRACK, "Cracked! Hit gold again and the blank breaks.");
 		provider.add(StTranKeys.KNAPPING_BROKEN, "The blank broke. Strike only the gray cells.");

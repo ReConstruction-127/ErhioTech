@@ -1571,5 +1571,227 @@
     },
     "done": true
   },
+  "unlit_stellaris:recipes/tools/crafting/shaped/tools/stone/hammer": {
+    "criteria": {
+      "has_head": "2026-12-30 12:28:06 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/tools/crafting/shaped/fiber_sieve": {
+    "criteria": {
+      "rope": "2026-12-30 12:28:28 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shapeless/wooden_trough": {
+    "criteria": {
+      "rope": "2026-12-30 12:28:28 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/decorations/crafting/shaped/pottery/drying_rack": {
+    "criteria": {
+      "rope": "2026-12-30 12:28:28 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/tools/crafting/shaped/tools/stone/axe": {
+    "criteria": {
+      "has_head": "2026-12-30 12:29:46 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/clay": {
+    "criteria": {
+      "has_clay_ball": "2026-12-30 12:32:15 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shaped/pottery/wet_crucible": {
+    "criteria": {
+      "clay": "2026-12-30 12:32:15 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shapeless/pottery/fire_clay_ball": {
+    "criteria": {
+      "clay": "2026-12-30 12:32:15 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shaped/pottery/wet_tuyere": {
+    "criteria": {
+      "clay": "2026-12-30 12:32:15 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/brick": {
+    "criteria": {
+      "has_clay_ball": "2026-12-30 12:32:15 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shaped/pottery/wet_mold_blank": {
+    "criteria": {
+      "clay": "2026-12-30 12:32:15 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shaped/pottery/wet_ingot_mold": {
+    "criteria": {
+      "clay": "2026-12-30 12:32:15 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shaped/pottery/wet_pot": {
+    "criteria": {
+      "clay": "2026-12-30 12:32:15 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shapeless/pottery/wet_hoe_mold": {
+    "criteria": {
+      "blank": "2026-12-30 12:32:25 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shapeless/pottery/wet_shovel_mold": {
+    "criteria": {
+      "blank": "2026-12-30 12:32:25 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shapeless/pottery/wet_axe_mold": {
+    "criteria": {
+      "blank": "2026-12-30 12:32:25 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shapeless/pottery/wet_pickaxe_mold": {
+    "criteria": {
+      "blank": "2026-12-30 12:32:25 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shapeless/pottery/wet_saw_mold": {
+    "criteria": {
+      "blank": "2026-12-30 12:32:25 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shapeless/pottery/wet_sword_mold": {
+    "criteria": {
+      "blank": "2026-12-30 12:32:25 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shapeless/pottery/wet_hammer_mold": {
+    "criteria": {
+      "blank": "2026-12-30 12:32:25 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_chicken_from_campfire_cooking": {
+    "criteria": {
+      "has_chicken": "2026-12-30 12:38:05 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_chicken": {
+    "criteria": {
+      "has_chicken": "2026-12-30 12:38:05 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/food/crafting/shapeless/food/slice/chicken_slice": {
+    "criteria": {
+      "chicken": "2026-12-30 12:38:05 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_chicken_from_smoking": {
+    "criteria": {
+      "has_chicken": "2026-12-30 12:38:05 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/oak_sign": {
+    "criteria": {
+      "has_planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/redstone/oak_trapdoor": {
+    "criteria": {
+      "has_planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/tools/crafting/shapeless/tools/brick_mold": {
+    "criteria": {
+      "planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/stick": {
+    "criteria": {
+      "has_planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/oak_stairs": {
+    "criteria": {
+      "has_planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/oak_fence": {
+    "criteria": {
+      "has_planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/redstone/oak_button": {
+    "criteria": {
+      "has_planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/oak_slab": {
+    "criteria": {
+      "has_planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/misc/crafting/shaped/workbench/crafting_table": {
+    "criteria": {
+      "planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/redstone/oak_fence_gate": {
+    "criteria": {
+      "has_planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/redstone/oak_pressure_plate": {
+    "criteria": {
+      "has_planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "minecraft:recipes/redstone/oak_door": {
+    "criteria": {
+      "has_planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/tools/crafting/shaped/tools/fire_drill": {
+    "criteria": {
+      "planks": "2026-12-30 12:53:13 +0800"
+    },
+    "done": true
+  },
   "DataVersion": 3955
 }

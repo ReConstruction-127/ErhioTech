@@ -208,7 +208,7 @@ public class KnappingScreen extends ModularUIScreen {
 	 */
 	private void scroll(int delta) {
 		int max = Math.max(0, recipes.size() - VISIBLE);
-		offset = Math.clamp(max, 0, offset + delta);
+		offset = Math.clamp(offset + delta, 0, max);
 	}
 
 	/**

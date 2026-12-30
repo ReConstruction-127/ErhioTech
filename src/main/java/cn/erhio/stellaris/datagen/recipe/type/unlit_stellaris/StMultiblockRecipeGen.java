@@ -3,6 +3,7 @@ package cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris;
 import cn.erhio.stellaris.api.data.recipe.builder.multiblock.MultiblockRecipeBuilder;
 import cn.erhio.stellaris.common.register.StFluids;
 import cn.erhio.stellaris.common.register.StItems;
+import cn.erhio.stellaris.common.register.item.StFoods;
 import cn.erhio.stellaris.common.register.item.StPotteryItems;
 import cn.erhio.stellaris.common.register.multiblock.StMultiblocks;
 import cn.erhio.stellaris.datagen.recipe.StRecipeProvider;
@@ -83,6 +84,15 @@ public class StMultiblockRecipeGen extends StRecipeProvider {
 				.recipePool(StMultiblocks.EARTH_KILN)
 				.inputItem(StItems.WHEAT_FLOUR.get(), 2)
 				.outputItem(Items.BREAD, 1)
+				.durationSeconds(8)
+				.fuel()
+				.save(output);
+
+		// 生鸡肉 => 炭香窑鸡
+		MultiblockRecipeBuilder.create(save(EARTH_KILN + "charcoal_roasted_chicken"))
+				.recipePool(StMultiblocks.EARTH_KILN)
+				.inputItem(Items.CHICKEN, 1)
+				.outputItem(StFoods.CHARCOAL_ROASTED_CHICKEN.get(), 1)
 				.durationSeconds(8)
 				.fuel()
 				.save(output);

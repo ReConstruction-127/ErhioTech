@@ -1,6 +1,7 @@
 package cn.erhio.stellaris.common.gameplay;
 
 import cn.erhio.stellaris.UnlitStellaris;
+import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.common.recipe.knapping.KnappingCatalyst;
 import cn.erhio.stellaris.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.stellaris.event.StoneAgeEvent;
@@ -8,6 +9,7 @@ import cn.erhio.stellaris.network.KnappingPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -65,9 +67,25 @@ public class KnappingSession {
 	 * @param pos    用于打制的岩面坐标
 	 */
 	public static void open(ServerPlayer player, BlockPos pos) {
+		if (!player.isCreative() && !canStart(player)) {
+			player.displayClientMessage(Component.translatable(StTranKeys.KNAPPING_NO_MATERIAL), true);
+			return;
+		}
 		KnappingSession session = new KnappingSession(player, pos);
 		ACTIVE.put(player, session);
 		session.send(player, KnappingPayload.OPEN);
+	}
+
+	/**
+	 * 主手工具有任一配方备料充足时允许预览, 此处不扣料
+	 */
+	private static boolean canStart(ServerPlayer player) {
+		for (RecipeHolder<KnappingRecipe> recipe : KnappingRecipe.collect(player.level(), player.getMainHandItem())) {
+			if (pick(player, recipe.value()) != null) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -149,7 +167,7 @@ public class KnappingSession {
 	 * @param recipe 当前打制配方
 	 * @return 第一个满足数量要求的材料, 无匹配时为 null
 	 */
-	private SizedIngredient pick(ServerPlayer player, KnappingRecipe recipe) {
+	private static SizedIngredient pick(ServerPlayer player, KnappingRecipe recipe) {
 		for (SizedIngredient material : recipe.getMaterials()) {
 			if (total(player, material) >= material.count()) {
 				return material;
@@ -165,7 +183,7 @@ public class KnappingSession {
 	 * @param material 配方所需的材料及数量
 	 * @return 匹配物品的总数
 	 */
-	private int total(ServerPlayer player, SizedIngredient material) {
+	private static int total(ServerPlayer player, SizedIngredient material) {
 		int total = 0;
 		for (ItemStack stack : player.getInventory().items) {
 			if (material.ingredient().test(stack)) {

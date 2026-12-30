@@ -17,6 +17,8 @@ item_ids:
 
 Hold a flint flake or stone hammer, sneak and use the top face of stone, cobblestone, andesite, basalt, granite, diorite or deepslate.
 
+In Survival, carry enough stone pieces for at least one tool head. Each pattern needs 2 to 4 pieces. If you have too few, a message appears above the hotbar and the knapping screen stays closed.
+
 Choose a pattern. Strike exposed grey cells from the outside inward and keep the gold outline. The first strike consumes the stone pieces and the flint flake or hammer durability. A flint flake has no mistake tolerance. A stone hammer tolerates one mistake.
 
 <Row>

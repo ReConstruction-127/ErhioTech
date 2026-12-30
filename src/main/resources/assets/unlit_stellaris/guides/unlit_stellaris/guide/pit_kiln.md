@@ -34,7 +34,7 @@ After about 2 minutes and 30 seconds, each log under the straw yields one charco
 
 ## Charcoal-Roasted Chicken
 
-Place one to four raw chicken in the pit. Keep logs and pottery out of this layer. Sneak and right-click to add four straw bundles, then two burnable logs. Light the kiln and wait 60 seconds. Each raw chicken yields one Charcoal-Roasted Chicken.
+Place one to four raw chicken in the pit. Keep logs and pottery out of this layer. Sneak and right-click to add four straw bundles, then two burnable logs. Light the kiln and wait 60 seconds. Each raw chicken yields one Charcoal-Roasted Chicken. An [earth kiln](machines/earth_kiln.md) cooks one serving in 8 seconds.
 
 Each serving restores 10 hunger and 12 saturation.
 

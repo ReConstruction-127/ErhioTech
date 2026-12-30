@@ -6,6 +6,8 @@ import cn.erhio.stellaris.api.item.BasicItem;
 import cn.erhio.stellaris.common.item.tool.CeramicPotItem;
 import cn.erhio.stellaris.common.register.StCreativeTabs;
 import com.tterrag.registrate.util.entry.ItemEntry;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
 
 /**
  * 黏土塑形, 晾晒和烧陶材料的注册入口
@@ -227,73 +229,83 @@ public class StPotteryItems {
 	public static final ItemEntry<BasicItem> FIRED_FIREBRICK;
 
 	static {
-		WET_POT = register("wet_pot", "Wet Clay Pot");
-		DRY_POT = register("dry_pot", "Dry Clay Pot");
+		ResourceKey<CreativeModeTab> tools = StCreativeTabs.TOOLS.getKey();
+		ResourceKey<CreativeModeTab> main = StCreativeTabs.MAIN.getKey();
 
-		WET_CRUCIBLE = register("wet_crucible", "Wet Clay Crucible");
-		DRY_CRUCIBLE = register("dry_crucible", "Dry Clay Crucible");
+		WET_POT = register("wet_pot", "Wet Clay Pot", main);
+		DRY_POT = register("dry_pot", "Dry Clay Pot", main);
 
-		WET_TUYERE = register("wet_tuyere", "Wet Clay Tuyere");
-		DRY_TUYERE = register("dry_tuyere", "Dry Clay Tuyere");
+		WET_CRUCIBLE = register("wet_crucible", "Wet Clay Crucible", main);
+		DRY_CRUCIBLE = register("dry_crucible", "Dry Clay Crucible", main);
 
-		WET_MOLD_BLANK = register("wet_mold_blank", "Wet Clay Mold Blank");
-		DRY_MOLD_BLANK = register("dry_mold_blank", "Dry Clay Mold Blank");
+		WET_TUYERE = register("wet_tuyere", "Wet Clay Tuyere", main);
+		DRY_TUYERE = register("dry_tuyere", "Dry Clay Tuyere", main);
 
-		WET_INGOT_MOLD = register("wet_ingot_mold", "Wet Clay Ingot Mold");
-		DRY_INGOT_MOLD = register("dry_ingot_mold", "Dry Clay Ingot Mold");
+		WET_MOLD_BLANK = register("wet_mold_blank", "Wet Clay Mold Blank", main);
+		DRY_MOLD_BLANK = register("dry_mold_blank", "Dry Clay Mold Blank", main);
 
-		WET_PICKAXE_MOLD = register("wet_pickaxe_mold", "Wet Clay Pickaxe Head Mold");
-		DRY_PICKAXE_MOLD = register("dry_pickaxe_mold", "Dry Clay Pickaxe Head Mold");
+		WET_INGOT_MOLD = register("wet_ingot_mold", "Wet Clay Ingot Mold", main);
+		DRY_INGOT_MOLD = register("dry_ingot_mold", "Dry Clay Ingot Mold", main);
 
-		WET_AXE_MOLD = register("wet_axe_mold", "Wet Clay Axe Head Mold");
-		DRY_AXE_MOLD = register("dry_axe_mold", "Dry Clay Axe Head Mold");
+		WET_PICKAXE_MOLD = register("wet_pickaxe_mold", "Wet Clay Pickaxe Head Mold", main);
+		DRY_PICKAXE_MOLD = register("dry_pickaxe_mold", "Dry Clay Pickaxe Head Mold", main);
 
-		WET_HAMMER_MOLD = register("wet_hammer_mold", "Wet Clay Hammer Head Mold");
-		DRY_HAMMER_MOLD = register("dry_hammer_mold", "Dry Clay Hammer Head Mold");
+		WET_AXE_MOLD = register("wet_axe_mold", "Wet Clay Axe Head Mold", main);
+		DRY_AXE_MOLD = register("dry_axe_mold", "Dry Clay Axe Head Mold", main);
 
-		WET_SHOVEL_MOLD = register("wet_shovel_mold", "Wet Clay Shovel Head Mold");
-		DRY_SHOVEL_MOLD = register("dry_shovel_mold", "Dry Clay Shovel Head Mold");
+		WET_HAMMER_MOLD = register("wet_hammer_mold", "Wet Clay Hammer Head Mold", main);
+		DRY_HAMMER_MOLD = register("dry_hammer_mold", "Dry Clay Hammer Head Mold", main);
 
-		WET_HOE_MOLD = register("wet_hoe_mold", "Wet Clay Hoe Head Mold");
-		DRY_HOE_MOLD = register("dry_hoe_mold", "Dry Clay Hoe Head Mold");
+		WET_SHOVEL_MOLD = register("wet_shovel_mold", "Wet Clay Shovel Head Mold", main);
+		DRY_SHOVEL_MOLD = register("dry_shovel_mold", "Dry Clay Shovel Head Mold", main);
 
-		WET_SWORD_MOLD = register("wet_sword_mold", "Wet Clay Sword Blade Mold");
-		DRY_SWORD_MOLD = register("dry_sword_mold", "Dry Clay Sword Blade Mold");
+		WET_HOE_MOLD = register("wet_hoe_mold", "Wet Clay Hoe Head Mold", main);
+		DRY_HOE_MOLD = register("dry_hoe_mold", "Dry Clay Hoe Head Mold", main);
 
-		WET_SAW_MOLD = register("wet_saw_mold", "Wet Clay Saw Blade Mold");
-		DRY_SAW_MOLD = register("dry_saw_mold", "Dry Clay Saw Blade Mold");
+		WET_SWORD_MOLD = register("wet_sword_mold", "Wet Clay Sword Blade Mold", main);
+		DRY_SWORD_MOLD = register("dry_sword_mold", "Dry Clay Sword Blade Mold", main);
 
-		WET_FIREBRICK = register("wet_firebrick", "Wet Firebrick");
-		DRY_FIREBRICK = register("dry_firebrick", "Dry Firebrick");
+		WET_SAW_MOLD = register("wet_saw_mold", "Wet Clay Saw Blade Mold", main);
+		DRY_SAW_MOLD = register("dry_saw_mold", "Dry Clay Saw Blade Mold", main);
 
-		FIRE_CLAY_BALL = register("fire_clay_ball", "Fire Clay Ball");
-		STRAW_BUNDLE = register("straw_bundle", "Bundle of Straw");
+		WET_FIREBRICK = register("wet_firebrick", "Wet Firebrick", main);
+		DRY_FIREBRICK = register("dry_firebrick", "Dry Firebrick", main);
+
+		FIRE_CLAY_BALL = register("fire_clay_ball", "Fire Clay Ball", main);
+		STRAW_BUNDLE = register("straw_bundle", "Bundle of Straw", main);
 
 		CERAMIC_POT = StApis.REGISTRATE.item("ceramic_pot", CeramicPotItem::new)
 				.model(ItemModelGen.generated("item/pottery/dry_pot"))
-				.tab(StCreativeTabs.MAIN.getKey())
+				.color(() -> {
+					return () -> {
+						return (stack, layer) -> {
+							return 0xFFFF9672;
+						};
+					};
+				})
+				.tab(tools)
 				.lang("Ceramic Pot")
 				.register();
 
-		ASH_GLAZE = register("ash_glaze", "Ash Glaze");
-		COATED_POT = register("coated_pot", "Glaze-Coated Pot");
+		ASH_GLAZE = register("ash_glaze", "Ash Glaze", main);
+		COATED_POT = register("coated_pot", "Glaze-Coated Pot", tools);
 		GLAZED_POT = StApis.REGISTRATE.item("glazed_pot", CeramicPotItem::new)
 				.model(ItemModelGen.generated("item/pottery/glazed_pot"))
-				.tab(StCreativeTabs.MAIN.getKey())
+				.tab(tools)
 				.lang("Glazed Pot")
 				.register();
 
-		FIRED_CRUCIBLE = fired("ceramic_crucible", "Ceramic Crucible", DRY_CRUCIBLE);
-		FIRED_TUYERE = fired("ceramic_tuyere", "Ceramic Tuyere", DRY_TUYERE);
-		FIRED_INGOT_MOLD = fired("ceramic_ingot_mold", "Ceramic Ingot Mold", DRY_INGOT_MOLD);
-		FIRED_PICKAXE_MOLD = fired("ceramic_pickaxe_mold", "Ceramic Pickaxe Head Mold", DRY_PICKAXE_MOLD);
-		FIRED_AXE_MOLD = fired("ceramic_axe_mold", "Ceramic Axe Head Mold", DRY_AXE_MOLD);
-		FIRED_HAMMER_MOLD = fired("ceramic_hammer_mold", "Ceramic Hammer Head Mold", DRY_HAMMER_MOLD);
-		FIRED_SHOVEL_MOLD = fired("ceramic_shovel_mold", "Ceramic Shovel Head Mold", DRY_SHOVEL_MOLD);
-		FIRED_HOE_MOLD = fired("ceramic_hoe_mold", "Ceramic Hoe Head Mold", DRY_HOE_MOLD);
-		FIRED_SWORD_MOLD = fired("ceramic_sword_mold", "Ceramic Sword Blade Mold", DRY_SWORD_MOLD);
-		FIRED_SAW_MOLD = fired("ceramic_saw_mold", "Ceramic Saw Blade Mold", DRY_SAW_MOLD);
-		FIRED_FIREBRICK = fired("firebrick", "Firebrick", DRY_FIREBRICK);
+		FIRED_CRUCIBLE = fired("ceramic_crucible", "Ceramic Crucible", DRY_CRUCIBLE, tools);
+		FIRED_TUYERE = fired("ceramic_tuyere", "Ceramic Tuyere", DRY_TUYERE, main);
+		FIRED_INGOT_MOLD = fired("ceramic_ingot_mold", "Ceramic Ingot Mold", DRY_INGOT_MOLD, tools);
+		FIRED_PICKAXE_MOLD = fired("ceramic_pickaxe_mold", "Ceramic Pickaxe Head Mold", DRY_PICKAXE_MOLD, tools);
+		FIRED_AXE_MOLD = fired("ceramic_axe_mold", "Ceramic Axe Head Mold", DRY_AXE_MOLD, tools);
+		FIRED_HAMMER_MOLD = fired("ceramic_hammer_mold", "Ceramic Hammer Head Mold", DRY_HAMMER_MOLD, tools);
+		FIRED_SHOVEL_MOLD = fired("ceramic_shovel_mold", "Ceramic Shovel Head Mold", DRY_SHOVEL_MOLD, tools);
+		FIRED_HOE_MOLD = fired("ceramic_hoe_mold", "Ceramic Hoe Head Mold", DRY_HOE_MOLD, tools);
+		FIRED_SWORD_MOLD = fired("ceramic_sword_mold", "Ceramic Sword Blade Mold", DRY_SWORD_MOLD, tools);
+		FIRED_SAW_MOLD = fired("ceramic_saw_mold", "Ceramic Saw Blade Mold", DRY_SAW_MOLD, tools);
+		FIRED_FIREBRICK = fired("firebrick", "Firebrick", DRY_FIREBRICK, main);
 	}
 
 	/**
@@ -301,12 +313,13 @@ public class StPotteryItems {
 	 *
 	 * @param path 物品路径
 	 * @param name 英文名称
+	 * @param tab  创造模式标签页
 	 * @return 已注册的物品条目
 	 */
-	private static ItemEntry<BasicItem> register(String path, String name) {
+	private static ItemEntry<BasicItem> register(String path, String name, ResourceKey<CreativeModeTab> tab) {
 		return StApis.REGISTRATE.item(path, BasicItem::new)
 				.model(ItemModelGen.generated("item/pottery/" + path))
-				.tab(StCreativeTabs.MAIN.getKey())
+				.tab(tab)
 				.lang(name)
 				.register();
 	}
@@ -314,7 +327,7 @@ public class StPotteryItems {
 	/**
 	 * 沿用干坯轮廓, 以赤陶色区分烧成品
 	 */
-	private static ItemEntry<BasicItem> fired(String path, String name, ItemEntry<BasicItem> dry) {
+	private static ItemEntry<BasicItem> fired(String path, String name, ItemEntry<BasicItem> dry, ResourceKey<CreativeModeTab> tab) {
 		return StApis.REGISTRATE.item(path, BasicItem::new)
 				.model(ItemModelGen.generated("item/pottery/" + dry.getId().getPath()))
 				.color(() -> {
@@ -324,7 +337,7 @@ public class StPotteryItems {
 						};
 					};
 				})
-				.tab(StCreativeTabs.MAIN.getKey())
+				.tab(tab)
 				.lang(name)
 				.register();
 	}

@@ -58,6 +58,10 @@ Put four burnable logs and one straw bundle in the bins. Collect 10 charcoal aft
 
 <Recipe id="unlit_stellaris:crafting/shapeless/clay_brick"></Recipe>
 
+## Charcoal-Roasted Chicken
+
+Add fuel to the Fuel Input Port and put one raw chicken in an Earth Kiln Bin. After 8 seconds, collect one Charcoal-Roasted Chicken. One piece of charcoal lasts for 10 servings.
+
 ## Baking bread
 
 Mill one wheat into two portions of wheat flour. Load both into a bin and bake for 8 seconds to get one loaf. Wheat can no longer be crafted directly into bread.

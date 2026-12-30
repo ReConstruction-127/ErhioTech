@@ -58,6 +58,10 @@ item_ids:
 
 <Recipe id="unlit_stellaris:crafting/shapeless/clay_brick"></Recipe>
 
+## 炭香窑鸡
+
+给燃料输入端口添燃料，把 1 个生鸡肉放进土窑仓，烤 8 秒得到 1 份炭香窑鸡。1 个木炭够连续烤 10 份。
+
 ## 烤面包
 
 用石磨磨 1 个小麦，把得到的 2 份小麦粉放进土窑仓。烤 8 秒，得到 1 个面包。小麦不能再直接合成面包。

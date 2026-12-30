@@ -80,6 +80,7 @@ public class StTranKeys {
 			KNAPPING_HINT,
 			KNAPPING_PREVIEW,
 			KNAPPING_EXIT,
+			KNAPPING_NO_MATERIAL,
 			KNAPPING_SHORTAGE,
 			KNAPPING_CRACK,
 			KNAPPING_BROKEN,
@@ -160,6 +161,7 @@ public class StTranKeys {
 		KNAPPING_HINT = langKey("knapping", "hint");
 		KNAPPING_PREVIEW = langKey("knapping", "preview");
 		KNAPPING_EXIT = langKey("knapping", "exit");
+		KNAPPING_NO_MATERIAL = langKey("knapping", "no_material");
 		KNAPPING_SHORTAGE = langKey("knapping", "shortage");
 		KNAPPING_CRACK = langKey("knapping", "crack");
 		KNAPPING_BROKEN = langKey("knapping", "broken");

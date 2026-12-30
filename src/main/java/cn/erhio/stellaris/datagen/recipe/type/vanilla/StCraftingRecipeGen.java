@@ -152,14 +152,6 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 				.unlockedBy("clay", has(Items.CLAY_BALL))
 				.save(output, save(SHAPELESS + "pottery/fire_clay_ball"));
 
-		// 湿耐火泥砖坯
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, StPotteryItems.WET_FIREBRICK, 2)
-				.pattern("CC")
-				.pattern("CC")
-				.define('C', StPotteryItems.FIRE_CLAY_BALL)
-				.unlockedBy("fire_clay", has(StPotteryItems.FIRE_CLAY_BALL))
-				.save(output, save(SHAPED + "pottery/wet_firebrick"));
-
 		// 晾晒架
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, FunctionalBlocks.DRYING_RACK)
 				.pattern("S S")
@@ -269,11 +261,19 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 		addFood(output);
 		addPlanks(output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, StItems.CLAY_BRICK)
+		moldBrick(output, Items.CLAY_BALL, StItems.CLAY_BRICK, "clay_brick");
+		moldBrick(output, StPotteryItems.FIRE_CLAY_BALL, StPotteryItems.WET_FIREBRICK, "pottery/wet_firebrick");
+	}
+
+	/**
+	 * 用可重复使用的砖模具将四个同种黏土球压成一块砖
+	 */
+	private static void moldBrick(RecipeOutput output, ItemLike clay, ItemLike brick, String path) {
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, brick)
 				.requires(StTools.BRICK_MOLD)
-				.requires(Items.CLAY_BALL, 4)
+				.requires(clay, 4)
 				.unlockedBy("mold", has(StTools.BRICK_MOLD))
-				.save(output, save(SHAPELESS + "clay_brick"));
+				.save(output, save(SHAPELESS + path));
 	}
 
 	/**

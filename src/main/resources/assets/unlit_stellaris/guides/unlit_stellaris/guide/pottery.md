@@ -10,6 +10,8 @@ item_ids:
     - unlit_stellaris:dry_crucible
     - unlit_stellaris:wet_tuyere
     - unlit_stellaris:dry_tuyere
+    - unlit_stellaris:brick_mold
+    - unlit_stellaris:clay_brick
     - unlit_stellaris:wet_firebrick
     - unlit_stellaris:dry_firebrick
     - unlit_stellaris:fire_clay_ball
@@ -19,13 +21,14 @@ item_ids:
 
 Shape clay balls on a crafting table. A shallow U of five makes a pot. Add another pair of sides for a seven-ball crucible. Fill the top and bottom rows and leave the middle empty for two tuyeres.
 
-## Firebricks
+## Shaping bricks
 
-Mix two clay balls with one gravel and one sand for four fire clay balls. Arrange them in a square to make two wet firebricks.
+Craft a brick mold with one plank and a knife. Place the mold and four clay balls of the same type anywhere on a crafting table. The mold stays in the grid for the next brick.
 
-Each wet piece takes 60 seconds to dry on a drying rack.
+- Four clay balls make one clay brick. Fire it directly in the [earth kiln](machines/earth_kiln.md) to get a brick.
+- Four fire clay balls make one wet firebrick. Mix two clay balls, one gravel and one sand to make enough fire clay for one brick.
 
-Fire the shaped dry pieces in a [pit kiln](pit_kiln.md).
+Like other wet clay pieces, wet firebricks take 60 seconds on a drying rack before you can fire them in a [pit kiln](pit_kiln.md).
 
 ## Ceramic tuyeres
 
@@ -35,6 +38,11 @@ Fire both dry tuyeres alongside other dry pieces in a pit kiln. Use one for the 
     <RecipeFor id="unlit_stellaris:wet_pot"></RecipeFor>
     <RecipeFor id="unlit_stellaris:wet_crucible"></RecipeFor>
     <RecipeFor id="unlit_stellaris:wet_tuyere"></RecipeFor>
+</Row>
+
+<Row>
+    <RecipeFor id="unlit_stellaris:brick_mold"></RecipeFor>
+    <RecipeFor id="unlit_stellaris:clay_brick"></RecipeFor>
 </Row>
 
 <Row>

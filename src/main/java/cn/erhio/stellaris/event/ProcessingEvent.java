@@ -2,6 +2,7 @@ package cn.erhio.stellaris.event;
 
 import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.api.item.tool.ThermalContainerItem;
+import cn.erhio.stellaris.common.block.fermentation_barrel.FermentationBarrelBlockEntity;
 import cn.erhio.stellaris.common.block.wooden_trough.SoakPitBlock;
 import cn.erhio.stellaris.common.block.wooden_trough.WoodenTroughBlockEntity;
 import cn.erhio.stellaris.common.item.tool.CeramicPotItem;
@@ -47,6 +48,12 @@ public class ProcessingEvent {
 		BlockState state = level.getBlockState(pos);
 		if (!level.mayInteract(player, pos)) {
 			return false;
+		}
+		if (level.getBlockEntity(pos) instanceof FermentationBarrelBlockEntity barrel && WoodenTroughBlockEntity.isContainer(stack)) {
+			if (!level.isClientSide()) {
+				barrel.exchange(player, event.getHand());
+			}
+			return true;
 		}
 		if (level.getBlockEntity(pos) instanceof WoodenTroughBlockEntity trough) {
 			if (!level.isClientSide()) {

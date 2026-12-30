@@ -3,6 +3,8 @@ package cn.erhio.stellaris.common.register;
 import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.common.block.drying_rack.DryingRackBlockEntity;
 import cn.erhio.stellaris.common.block.drying_rack.DryingRackRenderer;
+import cn.erhio.stellaris.common.block.fermentation_barrel.FermentationBarrelBlockEntity;
+import cn.erhio.stellaris.common.block.fermentation_barrel.FermentationBarrelRenderer;
 import cn.erhio.stellaris.common.block.pit_kiln.PitKilnBlockEntity;
 import cn.erhio.stellaris.common.block.pit_kiln.PitKilnRenderer;
 import cn.erhio.stellaris.common.block.stone_mill.StoneMillBlockEntity;
@@ -36,7 +38,17 @@ public class StBlockEntities {
 	 */
 	public static final BlockEntityEntry<WoodenTroughBlockEntity> WOODEN_TROUGH;
 
+	/**
+	 * 木桶
+     */
+	public static final BlockEntityEntry<FermentationBarrelBlockEntity> FERMENTATION_BARREL;
+
 	static {
+		FERMENTATION_BARREL = StApis.REGISTRATE.blockEntity("fermentation_barrel", FermentationBarrelBlockEntity::new)
+				.renderer(() -> FermentationBarrelRenderer::new)
+				.validBlock(FunctionalBlocks.FERMENTATION_BARREL)
+				.register();
+
 		WOODEN_TROUGH = StApis.REGISTRATE.blockEntity("wooden_trough", WoodenTroughBlockEntity::new)
 				.renderer(() -> WoodenTroughRenderer::new)
 				.validBlock(FunctionalBlocks.WOODEN_TROUGH)

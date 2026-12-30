@@ -123,9 +123,9 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 					extra = ItemStack.EMPTY;
 				}
 			} else if (isContainer(held)) {
-				exchange(player, hand, held);
+				exchange(player, hand, held, tank);
 			} else if (held.isEmpty() && hand == InteractionHand.MAIN_HAND && isContainer(player.getOffhandItem())) {
-				exchange(player, InteractionHand.OFF_HAND, player.getOffhandItem());
+				exchange(player, InteractionHand.OFF_HAND, player.getOffhandItem(), tank);
 			} else if (!held.isEmpty()) {
 				start(player, hand, held);
 			}
@@ -137,7 +137,7 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	/**
 	 * 只识别木槽可处理的桶和陶罐
 	 */
-	private static boolean isContainer(ItemStack stack) {
+	public static boolean isContainer(ItemStack stack) {
 		return stack.getItem() instanceof CeramicPotItem || stack.is(Items.BUCKET)
 				|| (stack.getItem() instanceof BucketItem bucket && stack.is(bucket.content.getBucket()));
 	}
@@ -257,7 +257,7 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	/**
 	 * 桶与陶罐均按整桶取液, 废液只能送入渗坑
 	 */
-	private void exchange(Player player, InteractionHand hand, ItemStack held) {
+	public static void exchange(Player player, InteractionHand hand, ItemStack held, FluidTank tank) {
 		FluidStack fluid = contents(held);
 		FluidStack bath = tank.getFluid();
 		if (fluid.isEmpty() && bath.getAmount() == CAPACITY) {
@@ -266,7 +266,7 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 			}
 			transfer(player, hand, bath);
 			tank.setFluid(FluidStack.EMPTY);
-		} else if (bath.isEmpty() && fluid.getAmount() == CAPACITY && accepts(fluid)) {
+		} else if (bath.isEmpty() && fluid.getAmount() == CAPACITY && tank.isFluidValid(fluid)) {
 			tank.setFluid(fluid.copy());
 			transfer(player, hand, FluidStack.EMPTY);
 		}

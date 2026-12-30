@@ -76,6 +76,16 @@ public class StItems {
 	 */
 	public static final ItemEntry<BasicItem> DOUGH;
 
+	/**
+     * 老面
+     */
+	public static final ItemEntry<BasicItem> SOURDOUGH_STARTER;
+
+	/**
+     * 发酵面团
+     */
+	public static final ItemEntry<BasicItem> FERMENTED_DOUGH;
+
 	static {
 		// 指南书
 		GUIDE_BOOK = StApis.REGISTRATE.item("guide_book", GuideBookItem::new)
@@ -160,6 +170,20 @@ public class StItems {
 				.model(ItemModelGen.generated("item/food/dough"))
 				.tab(StCreativeTabs.FOOD.getKey())
 				.lang("Dough")
+				.register();
+
+		// 老面
+		SOURDOUGH_STARTER = StApis.REGISTRATE.item("sourdough_starter", BasicItem::new)
+				.model(ItemModelGen.generated("item/food/sourdough_starter"))
+				.tab(StCreativeTabs.FOOD.getKey())
+				.lang("Sourdough Starter")
+				.register();
+
+		// 发酵面团
+		FERMENTED_DOUGH = StApis.REGISTRATE.item("fermented_dough", BasicItem::new)
+				.model(ItemModelGen.generated("item/food/fermented_dough"))
+				.tab(StCreativeTabs.FOOD.getKey())
+				.lang("Fermented Dough")
 				.register();
 	}
 

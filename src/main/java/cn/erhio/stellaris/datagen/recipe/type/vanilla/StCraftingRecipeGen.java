@@ -203,6 +203,17 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	 * @param output 配方输出
 	 */
 	private static void addShaped(RecipeOutput output) {
+		// 木桶
+		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, FunctionalBlocks.FERMENTATION_BARREL)
+				.pattern("PSP")
+				.pattern("PRP")
+				.pattern("PRP")
+				.define('P', ItemTags.PLANKS)
+				.define('S', ItemTags.WOODEN_SLABS)
+				.define('R', StItems.GRASS_ROPE)
+				.unlockedBy("rope", has(StItems.GRASS_ROPE))
+				.save(output, save(SHAPED + "fermentation_barrel"));
+
 		addTools(output);
 		addMaterial(output);
 		addWorkbench(output);

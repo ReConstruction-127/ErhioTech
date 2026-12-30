@@ -8,11 +8,12 @@ import cn.erhio.stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.stellaris.common.register.StRecipeTypes;
 import cn.erhio.stellaris.common.register.block.FunctionalBlocks;
 import cn.erhio.stellaris.compat.jei.api.JeiRecipeType;
+import cn.erhio.stellaris.compat.jei.category.BarrelCategory;
 import cn.erhio.stellaris.compat.jei.category.DryingCategory;
 import cn.erhio.stellaris.compat.jei.category.MillingCategory;
 import cn.erhio.stellaris.compat.jei.category.PitKilnCategory;
-import cn.erhio.stellaris.compat.jei.category.processing.ProcessingCategory;
 import cn.erhio.stellaris.compat.jei.category.knapping.KnappingCategory;
+import cn.erhio.stellaris.compat.jei.category.processing.ProcessingCategory;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -61,6 +62,7 @@ public class StJeiPlugin implements IModPlugin {
 		registration.addRecipeCategories(new KnappingCategory(helper));
 		registration.addRecipeCategories(new DryingCategory(helper));
 		registration.addRecipeCategories(new PitKilnCategory(helper));
+		registration.addRecipeCategories(new BarrelCategory(helper));
 		registration.addRecipeCategories(new MillingCategory(helper));
 		registration.addRecipeCategories(new ProcessingCategory(helper));
 	}
@@ -87,6 +89,7 @@ public class StJeiPlugin implements IModPlugin {
 			}
 		}
 		registration.addRecipes(JeiRecipeType.PIT_KILN, recipes);
+		registration.addRecipes(JeiRecipeType.BARREL, manager.getAllRecipesFor(StRecipeTypes.BARREL.getRecipeType()));
 		registration.addRecipes(JeiRecipeType.MILLING, manager.getAllRecipesFor(StRecipeTypes.MILLING.getRecipeType()));
 		registration.addRecipes(JeiRecipeType.PROCESSING, manager.getAllRecipesFor(StRecipeTypes.PROCESSING.getRecipeType()));
 	}
@@ -100,9 +103,14 @@ public class StJeiPlugin implements IModPlugin {
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		registration.addRecipeCatalyst(FunctionalBlocks.DRYING_RACK.asStack(), JeiRecipeType.DRYING);
 		pitKilnCatalysts(registration);
+		registration.addRecipeCatalyst(FunctionalBlocks.WOODEN_TROUGH.asStack(), JeiRecipeType.PROCESSING);
+		registration.addRecipeCatalyst(FunctionalBlocks.FERMENTATION_BARREL.asStack(), JeiRecipeType.BARREL);
 		registration.addRecipeCatalyst(FunctionalBlocks.STONE_MILL.asStack(), JeiRecipeType.MILLING);
 	}
 
+	/**
+     * 按整窑方案收集点火工具并去重
+     */
 	private void pitKilnCatalysts(IRecipeCatalystRegistration registration) {
 		Level level = Minecraft.getInstance().level;
 		if (level == null) {

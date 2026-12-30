@@ -2,6 +2,8 @@ package cn.erhio.stellaris.common.register;
 
 import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.api.register.builder.recipe.RecipeEntry;
+import cn.erhio.stellaris.common.recipe.barrel.BarrelRecipe;
+import cn.erhio.stellaris.common.recipe.barrel.BarrelSerializer;
 import cn.erhio.stellaris.common.recipe.drying.DryingRecipe;
 import cn.erhio.stellaris.common.recipe.drying.DryingSerializer;
 import cn.erhio.stellaris.common.recipe.imprinting.ImprintingRecipe;
@@ -43,8 +45,13 @@ public class StRecipeTypes {
 	public static final RecipeEntry<PitKilnRecipe> PIT_KILN;
 
 	/**
-	 * 手推石磨配方
+	 * 木桶配方
 	 */
+	public static final RecipeEntry<BarrelRecipe> BARREL;
+
+	/**
+     * 手推石磨配方
+     */
 	public static final RecipeEntry<MillingRecipe> MILLING;
 
 	/**
@@ -62,6 +69,7 @@ public class StRecipeTypes {
 				.register();
 		DRYING = StApis.REGISTRATE.recipe("drying", DryingSerializer::new)
 				.register();
+		BARREL = StApis.REGISTRATE.recipe("barrel", BarrelSerializer::new).register();
 		MILLING = StApis.REGISTRATE.recipe("milling", MillingSerializer::new)
 				.register();
 	}

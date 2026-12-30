@@ -67,7 +67,19 @@ public class Chinese {
 		provider.add(StTranKeys.PROCESSING_SPENT_LYE, "废碱水");
 		provider.add(StTranKeys.PROCESSING_SPENT_TANNIN, "废鞣液");
 		provider.add(StTranKeys.PROCESSING_DIRTY_WATER, "污水");
-		provider.add(StTranKeys.PROCESSING_TITLE, "手工与木槽加工");
+		provider.add(StTranKeys.PROCESSING_TITLE, "手工与浸泡加工");
+		provider.add(StTranKeys.JADE_WOODEN_BARREL, "木桶");
+		provider.add(StTranKeys.BARREL_SOAK_TIME, "浸泡剩余 %s 秒");
+		provider.add(StTranKeys.FERMENT_WARNING, "提前开盖会变质");
+		provider.add(StTranKeys.FERMENT_PAUSED, "已暂停，剩余 %s 秒");
+		provider.add(StTranKeys.FERMENT_TIME, "发酵剩余 %s 秒");
+		provider.add(StTranKeys.FERMENT_READY, "发酵完成，开盖取出");
+		provider.add(StTranKeys.FERMENT_OPEN, "已开盖");
+		provider.add(StTranKeys.FERMENT_CLOSED, "已合盖");
+		provider.add(StTranKeys.FERMENT_BATCH, "每批 1～%s 份 · 图示为单份");
+		provider.add(StTranKeys.FERMENT_SEALED, "密封 %s 秒");
+		provider.add(StTranKeys.BARREL_SOAK, "浸泡 %s 秒");
+		provider.add(StTranKeys.FERMENT_FAIL, "提前开盖得到 %s");
 		provider.add(StTranKeys.JADE_WOODEN_TROUGH, "木槽");
 		provider.add(StTranKeys.TROUGH_BOIL, "煮灰剩余 %s 秒");
 		provider.add(StTranKeys.TROUGH_GRAVEL, "砂砾渗坑 %s/4");
@@ -154,6 +166,8 @@ public class Chinese {
 		provider.addItem(StItems.COKE_OVEN_BRICK, "焦炉砖");
 		provider.addItem(StItems.WHEAT_FLOUR, "小麦粉");
 		provider.addItem(StItems.DOUGH, "面团");
+		provider.addItem(StItems.FERMENTED_DOUGH, "发酵面团");
+		provider.addItem(StItems.SOURDOUGH_STARTER, "老面");
 	}
 
 	/**
@@ -217,6 +231,7 @@ public class Chinese {
 		provider.addBlock(SurfaceBlocks.ROCK_FLINT, "地表燧石");
 		provider.addBlock(SurfaceBlocks.LOOSE_STONE, "地表石块");
 		provider.addBlock(FunctionalBlocks.DRYING_RACK, "晾晒架");
+		provider.addBlock(FunctionalBlocks.FERMENTATION_BARREL, "木桶");
 		provider.addBlock(FunctionalBlocks.STONE_MILL, "手推石磨");
 		provider.addBlock(FunctionalBlocks.PIT_KILN, "坑窑");
 		provider.addBlock(FunctionalBlocks.WOODEN_TROUGH, "木槽");
@@ -228,6 +243,7 @@ public class Chinese {
 	private static void addFluid(ChineseLangProvider provider) {
 		provider.addFluid(StFluids.CREOSOTE, "杂酚油", "杂酚油桶");
 		provider.addFluid(StFluids.LYE, "草木灰碱液", "草木灰碱液桶");
+		provider.addFluid(StFluids.YEAST_LIQUID, "酵母液", "酵母液桶");
 		provider.addFluid(StFluids.TANNIN, "树皮鞣液", "树皮鞣液桶");
 		provider.addFluid(StFluids.SPENT_LYE, "废碱水", "废碱水桶");
 		provider.addFluid(StFluids.DIRTY_WATER, "污水", "污水桶");

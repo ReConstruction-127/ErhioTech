@@ -41,6 +41,11 @@ public class StFluids {
 	 */
 	public static final FluidEntry<BaseFlowingFluid.Flowing> SPENT_TANNIN;
 
+	/**
+     * 老面浸出的酵母液
+     */
+	public static final FluidEntry<BaseFlowingFluid.Flowing> YEAST_LIQUID;
+
 	private static FluidEntry<BaseFlowingFluid.Flowing> bath(String id, String name, int tint, int index) {
 		if (index == 1) {
 			return StApis.REGISTRATE.fluid(id, StFluidTextures.THIN)
@@ -65,6 +70,8 @@ public class StFluids {
 				.build()
 				.tag(StFluidTags.CREOSOTE)
 				.register();
+
+		YEAST_LIQUID = bath("yeast_liquid", "Yeast Liquid", 0xFFDEB875, 2);
 
 		LYE = bath("lye", "Wood Ash Lye", 0xFFC3B361, 1);
 
@@ -93,6 +100,7 @@ public class StFluids {
 	 * 木槽和桶的能力注册共用同一组流体
 	 */
 	public static final List<FluidEntry<?>> BATHS = List.of(
+			YEAST_LIQUID,
 			LYE,
 			TANNIN,
 			SPENT_LYE,

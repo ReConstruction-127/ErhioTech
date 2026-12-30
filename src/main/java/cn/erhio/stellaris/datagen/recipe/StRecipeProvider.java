@@ -1,6 +1,7 @@
 package cn.erhio.stellaris.datagen.recipe;
 
 import cn.erhio.stellaris.api.StApis;
+import cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris.StBarrelRecipeGen;
 import cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris.StDryingRecipeGen;
 import cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris.StKnappingRecipeGen;
 import cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris.StMillingRecipeGen;
@@ -36,6 +37,7 @@ public class StRecipeProvider extends RecipeProvider {
 	protected static final String COOKING = "cooking/campfire/";
 	protected static final String KNAPPING = "knapping/";
 	protected static final String DRYING = "drying/";
+	protected static final String BARREL = "barrel/";
 	protected static final String MILLING = "milling/";
 	protected static final String PROCESSING = "processing/";
 	protected static final String PIT_KILN = "pit_kiln/";
@@ -136,6 +138,7 @@ public class StRecipeProvider extends RecipeProvider {
 		StKnappingRecipeGen.addRecipes(output);
 		StDryingRecipeGen.addRecipes(output);
 		StPitKilnRecipeGen.addRecipes(output);
+		StBarrelRecipeGen.addRecipes(output);
 		StMillingRecipeGen.addRecipes(output);
 		StProcessingRecipeGen.addRecipes(output);
 	}

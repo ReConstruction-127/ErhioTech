@@ -31,6 +31,7 @@ public class StCapabilites {
 		addDryingRack(event);
 		addStoneMill(event);
 		addWoodenTrough(event);
+		addWoodenBarrel(event);
 		addPorts(event);
 		addThermalContainers(event);
 		addBathBuckets(event);
@@ -85,6 +86,15 @@ public class StCapabilites {
 	 */
 	private static void addWoodenTrough(RegisterCapabilitiesEvent event) {
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, StBlockEntities.WOODEN_TROUGH.get(), (entity, direction) -> {
+			return entity.getFluidHandler();
+		});
+	}
+
+	/**
+     * 将木桶的浸泡液体能力交给自动化设备
+     */
+	private static void addWoodenBarrel(RegisterCapabilitiesEvent event) {
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, StBlockEntities.FERMENTATION_BARREL.get(), (entity, direction) -> {
 			return entity.getFluidHandler();
 		});
 	}

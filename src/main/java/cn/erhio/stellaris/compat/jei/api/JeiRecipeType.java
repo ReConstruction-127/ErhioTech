@@ -1,5 +1,6 @@
 package cn.erhio.stellaris.compat.jei.api;
 
+import cn.erhio.stellaris.common.recipe.barrel.BarrelRecipe;
 import cn.erhio.stellaris.common.recipe.drying.DryingRecipe;
 import cn.erhio.stellaris.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.stellaris.common.recipe.milling.MillingRecipe;
@@ -19,6 +20,7 @@ public class JeiRecipeType {
 	public final RecipeType<RecipeHolder<KnappingRecipe>> KNAPPING;
 	public final RecipeType<RecipeHolder<DryingRecipe>> DRYING;
 	public final RecipeType<RecipeHolder<PitKilnRecipe>> PIT_KILN;
+	public final RecipeType<RecipeHolder<BarrelRecipe>> BARREL;
 	public final RecipeType<RecipeHolder<MillingRecipe>> MILLING;
 	public final RecipeType<RecipeHolder<ProcessingRecipe>> PROCESSING;
 
@@ -26,6 +28,7 @@ public class JeiRecipeType {
 		KNAPPING = addType(StRecipeTypes.KNAPPING.getRecipeType());
 		DRYING = addType(StRecipeTypes.DRYING.getRecipeType());
 		PIT_KILN = addType(StRecipeTypes.PIT_KILN.getRecipeType());
+		BARREL = addType(StRecipeTypes.BARREL.getRecipeType());
 		MILLING = addType(StRecipeTypes.MILLING.getRecipeType());
 		PROCESSING = addType(StRecipeTypes.PROCESSING.getRecipeType());
 	}

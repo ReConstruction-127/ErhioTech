@@ -4,6 +4,7 @@ import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.api.block.BasicBlock;
 import cn.erhio.stellaris.api.client.model.ItemModelGen;
 import cn.erhio.stellaris.common.block.drying_rack.DryingRackBlock;
+import cn.erhio.stellaris.common.block.fermentation_barrel.FermentationBarrelBlock;
 import cn.erhio.stellaris.common.block.pit_kiln.PitKilnBlock;
 import cn.erhio.stellaris.common.block.stone_mill.StoneMillBlock;
 import cn.erhio.stellaris.common.block.wooden_trough.SoakPitBlock;
@@ -41,7 +42,23 @@ public class FunctionalBlocks {
      */
 	public static final BlockEntry<SoakPitBlock> SOAK_PIT;
 
+	/**
+	 * 木桶
+     */
+	public static final BlockEntry<FermentationBarrelBlock> FERMENTATION_BARREL;
+
 	static {
+		FERMENTATION_BARREL = StApis.REGISTRATE.block("fermentation_barrel", FermentationBarrelBlock::new)
+				.blockstate(FermentationBarrelBlock.genBlockState())
+				.loot(BasicBlock.genSelfLoot())
+				.item()
+				.tab(StCreativeTabs.FUNCTIONAL.getKey())
+				.model(ItemModelGen.withModel("block/fermentation_barrel/closed"))
+				.build()
+				.tag(MiningTypes.AXE.tag())
+				.lang("Wooden Barrel")
+				.register();
+
 		WOODEN_TROUGH = StApis.REGISTRATE.block("wooden_trough", WoodenTroughBlock::new)
 				.blockstate(WoodenTroughBlock.genBlockState())
 				.loot(BasicBlock.genSelfLoot())

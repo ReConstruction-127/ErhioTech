@@ -31,13 +31,20 @@ public class WoodenTroughRenderer implements BlockEntityRenderer<WoodenTroughBlo
 	 */
 	@Override
 	public void render(WoodenTroughBlockEntity trough, float partialTick, PoseStack pose, MultiBufferSource source, int light, int overlay) {
-		FluidStack bath = trough.bath();
+		renderFluid(trough.getLevel(), trough.getBlockPos(), trough.bath(), pose, source, light);
+	}
+
+	/**
+     * 复用木槽的液面绘制到其他木制液体容器
+     */
+	public static void renderFluid(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
+			FluidStack bath, PoseStack pose, MultiBufferSource source, int light) {
 		if (bath.isEmpty()) {
 			return;
 		}
 		FluidState state = bath.getFluid().defaultFluidState();
-		TextureAtlasSprite sprite = FluidSpriteCache.getFluidSprites(trough.getLevel(), trough.getBlockPos(), state)[0];
-		int tint = IClientFluidTypeExtensions.of(state).getTintColor(state, trough.getLevel(), trough.getBlockPos());
+		TextureAtlasSprite sprite = FluidSpriteCache.getFluidSprites(level, pos, state)[0];
+		int tint = IClientFluidTypeExtensions.of(state).getTintColor(state, level, pos);
 		float red = (tint >> 16 & 0xFF) / 255.0F;
 		float green = (tint >> 8 & 0xFF) / 255.0F;
 		float blue = (tint & 0xFF) / 255.0F;

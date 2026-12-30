@@ -17,6 +17,7 @@ public class StTranKeys {
 			JADE_CAMPFIRE_TIME,
 			JADE_DRYING_RACK,
 			JADE_PIT_KILN,
+			JADE_WOODEN_BARREL,
 			JADE_WOODEN_TROUGH;
 
 	public static final String
@@ -91,7 +92,32 @@ public class StTranKeys {
 			PIT_KILN_FINISHED,
 			PIT_KILN_BATCH;
 
+	public static final String
+			BARREL_SOAK_TIME,
+			FERMENT_WARNING,
+			FERMENT_PAUSED,
+			FERMENT_TIME,
+			FERMENT_READY,
+			FERMENT_OPEN,
+			FERMENT_CLOSED,
+			FERMENT_BATCH,
+			FERMENT_SEALED,
+			BARREL_SOAK,
+			FERMENT_FAIL;
+
 	static {
+		BARREL_SOAK_TIME = langKey("barrel", "soak_time");
+		FERMENT_WARNING = langKey("fermentation", "warning");
+		FERMENT_PAUSED = langKey("fermentation", "paused");
+		FERMENT_TIME = langKey("fermentation", "time");
+		FERMENT_READY = langKey("fermentation", "ready");
+		FERMENT_OPEN = langKey("fermentation", "open");
+		FERMENT_CLOSED = langKey("fermentation", "closed");
+		FERMENT_BATCH = langKey("fermentation", "batch");
+		FERMENT_SEALED = langKey("fermentation", "sealed");
+		BARREL_SOAK = langKey("barrel", "soak");
+		FERMENT_FAIL = langKey("fermentation", "fail");
+
 		MAIN_TAB = setCreativeTabKey("main");
 		TOOLS_TAB = setCreativeTabKey("tools");
 		ARCHITECTURE_TAB = setCreativeTabKey("architecture");
@@ -105,6 +131,7 @@ public class StTranKeys {
 
 		JADE_PIT_KILN = JADE_PLUGIN + ".pit_kiln";
 		JADE_WOODEN_TROUGH = JADE_PLUGIN + ".wooden_trough";
+		JADE_WOODEN_BARREL = JADE_PLUGIN + ".wooden_barrel";
 
 		TOOLTIP_BURN_REMAINING = langKey("tooltip", "burn_remaining");
 		TOOLTIP_BURN_AVAILABLE = langKey("tooltip", "burn_available");

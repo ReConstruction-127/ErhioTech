@@ -105,6 +105,13 @@ public class StProcessingRecipeGen extends StRecipeProvider {
 				.fluidInput(FluidTags.WATER, 1000)
 				.save(output, save(PROCESSING + "mud"));
 
+		// 小麦粉和水揉成面团
+		ProcessingBuilder.trough(StItems.DOUGH.asStack())
+				.ingredient(StItems.WHEAT_FLOUR, 2)
+				.fluidInput(FluidTags.WATER, 250)
+				.timeSeconds(10)
+				.save(output, save(PROCESSING + "dough"));
+
 		// 草木灰碱液, 灰渣
 		ProcessingBuilder.trough(StProcessingItems.ASH_RESIDUE.asStack())
 				.ingredient(StProcessingItems.FINE_ASH, 2)

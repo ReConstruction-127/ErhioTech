@@ -7,6 +7,7 @@ navigation:
 item_ids:
     - unlit_stellaris:stone_mill
     - unlit_stellaris:wheat_flour
+    - unlit_stellaris:dough
     - unlit_stellaris:crushed_copper
     - unlit_stellaris:crushed_tin
 ---
@@ -21,7 +22,7 @@ Hold the use button or right-click repeatedly to turn the upper stone. Each full
 
 Each full revolution turns one wheat into two portions of wheat flour. Stop whenever you have enough and take back the remaining wheat.
 
-Put two portions of wheat flour in an [earth kiln](earth_kiln.md) bin and add fuel to the Fuel Input Port. Bake for 8 seconds to get one loaf.
+Knead two portions of wheat flour with 250 mB of water in a [wooden trough](../wooden_trough.md) for 10 seconds to make dough. Bake one dough in an [earth kiln](earth_kiln.md) for 8 seconds to get one loaf.
 
 ## Crafting the mill
 

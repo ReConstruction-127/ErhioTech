@@ -1,7 +1,6 @@
 package cn.erhio.stellaris.compat.jei.category.processing;
 
 import cn.erhio.stellaris.api.client.lang.StTranKeys;
-import cn.erhio.stellaris.common.block.wooden_trough.WoodenTroughBlockEntity;
 import cn.erhio.stellaris.common.recipe.processing.ProcessingRecipe;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.rendering.GUIContext;
@@ -79,38 +78,32 @@ public class ProcessingInfoElement extends UIElement {
 		int[] x = ProcessingCategory.columns(recipe);
 		caption(graphics, bathName(), x[0]);
 		text(graphics, Component.literal(recipe.getAmount() + " mB"), x[0] + 2, 38);
-		if (recipe.getTime() == 0) {
-			if (recipe.getTool().isEmpty()) {
-				caption(graphics, StTranKeys.PROCESSING_ADD, x[1]);
-			} else {
-				caption(graphics, StTranKeys.PROCESSING_MAIN, x[1]);
-				caption(graphics, StTranKeys.PROCESSING_OFF, x[2]);
-			}
-			caption(graphics, StTranKeys.PROCESSING_MIX, x[x.length - 2]);
-			caption(graphics, StTranKeys.PROCESSING_TAKE, x[x.length - 1]);
-		} else {
-			caption(graphics, StTranKeys.PROCESSING_ADD, x[1]);
+		int result = x.length - 1;
+		boolean timed = recipe.getTime() > 0;
+		boolean offHand = !timed && !recipe.getTool().isEmpty();
+		caption(graphics, offHand ? StTranKeys.PROCESSING_MAIN : StTranKeys.PROCESSING_ADD, x[1]);
+		if (offHand) {
+			caption(graphics, StTranKeys.PROCESSING_OFF, x[2]);
+		}
+		if (timed) {
 			caption(graphics, StTranKeys.PROCESSING_SOAK, x[2]);
 			time(graphics, recipe, x[2]);
 			if (!recipe.getTool().isEmpty()) {
 				caption(graphics, StTranKeys.PROCESSING_FILTER, x[3]);
 			}
-			caption(graphics, StTranKeys.PROCESSING_COLLECT, x[x.length - 2]);
-			if (recipe.getLiquid() != Fluids.EMPTY) {
-				int end = x[x.length - 1];
-				caption(graphics, liquidName(recipe.getLiquid()), end);
-				text(graphics, Component.translatable(WoodenTroughBlockEntity.waste(recipe.getLiquid())
-						? StTranKeys.PROCESSING_DRAIN : StTranKeys.PROCESSING_KEEP), end, 39);
-			}
+		} else {
+			caption(graphics, StTranKeys.PROCESSING_MIX, x[offHand ? 3 : 2]);
 		}
-		for (int i = 1; i < x.length; i++) {
-			int mid = (x[i - 1] + x[i]) / 2;
-			if (recipe.getTime() == 0 && !recipe.getTool().isEmpty() && i == 2) {
+		caption(graphics, timed ? StTranKeys.PROCESSING_COLLECT : StTranKeys.PROCESSING_TAKE, x[result]);
+		if (recipe.getLiquid() != Fluids.EMPTY) {
+			drawLiquidBranch(graphics, recipe.getLiquid(), x[offHand ? 3 : 2]);
+		}
+		for (int i = 1; i <= result; i++) {
+			int next = i == result ? x[i] - ProcessingCategory.outputOffset(recipe) : x[i];
+			int mid = (x[i - 1] + next) / 2;
+			if (offHand && i == 2) {
 				plus(graphics, mid);
 			} else {
-				if (!recipe.getSecondary().isEmpty()) {
-					mid += i == x.length - 2 ? -5 : i == x.length - 1 ? 5 : 0;
-				}
 				arrow(graphics, mid);
 			}
 		}
@@ -127,6 +120,19 @@ public class ProcessingInfoElement extends UIElement {
 			}
 		}
 		return StTranKeys.PROCESSING_FLUID;
+	}
+
+	/**
+	 * 从木槽下方引出剩余槽液, 与空手领取的固体分开
+	 */
+	private static void drawLiquidBranch(GuiGraphics graphics, Fluid liquid, int trough) {
+		int y = ProcessingCategory.LIQUID_ROW + 8;
+		int tip = ProcessingCategory.FLUID_CENTER - 12;
+		int labelY = ProcessingCategory.LIQUID_ROW - 13;
+		graphics.fill(trough, 49, trough + 1, y + 1, 0xFF554F45);
+		graphics.fill(trough, y, tip, y + 1, 0xFF554F45);
+		arrowHead(graphics, tip, y);
+		text(graphics, Component.translatable(liquidName(liquid)), ProcessingCategory.FLUID_CENTER, labelY);
 	}
 
 	/**
@@ -163,9 +169,17 @@ public class ProcessingInfoElement extends UIElement {
 	 */
 	private static void arrow(GuiGraphics graphics, int x) {
 		int y = ProcessingCategory.ROW + 8;
-		graphics.fill(x - 4, y - 1, x + 1, y + 2, 0xFF554F45);
+		graphics.fill(x - 5, y, x + 5, y + 1, 0xFF554F45);
+		arrowHead(graphics, x + 4, y);
+	}
+
+	/**
+	 * 主行和槽液分支共用像素箭头
+	 */
+	private static void arrowHead(GuiGraphics graphics, int tip, int y) {
 		for (int i = 0; i < 4; i++) {
-			graphics.fill(x + i, y - 3 + i, x + i + 1, y + 4 - i, 0xFF554F45);
+			graphics.fill(tip - i - 1, y - i, tip - i + 1, y - i + 1, 0xFF554F45);
+			graphics.fill(tip - i - 1, y + i, tip - i + 1, y + i + 1, 0xFF554F45);
 		}
 	}
 

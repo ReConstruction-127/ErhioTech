@@ -56,9 +56,6 @@ public class Chinese {
 		provider.add(StTranKeys.PROCESSING_FILTER, "过滤");
 		provider.add(StTranKeys.PROCESSING_COLLECT, "空手取");
 		provider.add(StTranKeys.PROCESSING_TAKE, "得到");
-		provider.add(StTranKeys.PROCESSING_DRAIN, "舀出");
-		provider.add(StTranKeys.PROCESSING_SCOOP, "用空桶舀取槽内液体");
-		provider.add(StTranKeys.PROCESSING_KEEP, "留槽");
 		provider.add(StTranKeys.PROCESSING_POT, "装罐");
 		provider.add(StTranKeys.PROCESSING_BOIL, "煮干");
 		provider.add(StTranKeys.PROCESSING_STRIP, "剥皮");
@@ -156,6 +153,7 @@ public class Chinese {
 		provider.addItem(StItems.CLAY_BRICK, "黏土砖");
 		provider.addItem(StItems.COKE_OVEN_BRICK, "焦炉砖");
 		provider.addItem(StItems.WHEAT_FLOUR, "小麦粉");
+		provider.addItem(StItems.DOUGH, "面团");
 	}
 
 	/**

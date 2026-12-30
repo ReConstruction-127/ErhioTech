@@ -35,9 +35,6 @@ public class English {
 		provider.add(StTranKeys.PROCESSING_FILTER, "Sift");
 		provider.add(StTranKeys.PROCESSING_COLLECT, "Take");
 		provider.add(StTranKeys.PROCESSING_TAKE, "Result");
-		provider.add(StTranKeys.PROCESSING_DRAIN, "Drain");
-		provider.add(StTranKeys.PROCESSING_SCOOP, "Scoop from the trough with an empty bucket");
-		provider.add(StTranKeys.PROCESSING_KEEP, "Keep");
 		provider.add(StTranKeys.PROCESSING_POT, "Fill");
 		provider.add(StTranKeys.PROCESSING_BOIL, "Boil");
 		provider.add(StTranKeys.PROCESSING_STRIP, "Strip");

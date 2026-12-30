@@ -8,6 +8,8 @@ item_ids:
     - mmcr:earth_kiln_controller
     - mmcr:earth_kiln_bus
     - mmcr:fuel_input_port
+    - unlit_stellaris:dough
+    - minecraft:bread
 ---
 
 # 土窑
@@ -64,4 +66,4 @@ item_ids:
 
 ## 烤面包
 
-用石磨磨 1 个小麦，把得到的 2 份小麦粉放进土窑仓。烤 8 秒，得到 1 个面包。小麦不能再直接合成面包。
+用石磨磨 1 个小麦得到 2 份小麦粉，在木槽中加入 250 mB 水揉成面团，耗时 10 秒。把面团放进土窑仓，烤 8 秒得到 1 个面包。小麦不能再直接合成面包。

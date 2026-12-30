@@ -8,6 +8,8 @@ item_ids:
     - mmcr:earth_kiln_controller
     - mmcr:earth_kiln_bus
     - mmcr:fuel_input_port
+    - unlit_stellaris:dough
+    - minecraft:bread
 ---
 
 # Earth Kiln
@@ -64,4 +66,4 @@ Add fuel to the Fuel Input Port and put one raw chicken in an Earth Kiln Bin. Af
 
 ## Baking bread
 
-Mill one wheat into two portions of wheat flour. Load both into a bin and bake for 8 seconds to get one loaf. Wheat can no longer be crafted directly into bread.
+Mill one wheat into two portions of wheat flour. Knead both portions with 250 mB of water in a wooden trough for 10 seconds. Load the dough into a bin and bake for 8 seconds to get one loaf. Wheat can no longer be crafted directly into bread.

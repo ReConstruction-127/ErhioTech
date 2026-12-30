@@ -7,6 +7,7 @@ navigation:
 item_ids:
     - unlit_stellaris:stone_mill
     - unlit_stellaris:wheat_flour
+    - unlit_stellaris:dough
     - unlit_stellaris:crushed_copper
     - unlit_stellaris:crushed_tin
 ---
@@ -21,7 +22,7 @@ item_ids:
 
 每转一圈消耗 1 个小麦，得到 2 份小麦粉。只想磨少量时，可以随时停下，取回剩余小麦。
 
-把 2 份小麦粉放入[土窑](earth_kiln.md)的仓里，给燃料输入端口添燃料，烤 8 秒得到 1 个面包。
+把 2 份小麦粉和 250 mB 水放入[木槽](../wooden_trough.md)，加工 10 秒得到面团。再把 1 个面团放入[土窑](earth_kiln.md)，烤 8 秒得到 1 个面包。
 
 ## 制作石磨
 

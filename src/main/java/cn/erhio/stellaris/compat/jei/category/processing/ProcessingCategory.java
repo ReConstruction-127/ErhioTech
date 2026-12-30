@@ -44,7 +44,7 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 	/**
 	 * 配方页高度
 	 */
-	private static final int HEIGHT = 68;
+	private static final int HEIGHT = 72;
 
 	@Getter
 	private final IDrawable icon;
@@ -89,24 +89,19 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 		return HEIGHT;
 	}
 
-    /**
-     * 槽液槽位
-     */
 	static final int ROW = 18;
 
-    /**
-     * 槽液槽位
-     */
-	static final int[] MIX = {19, 65, 111, 159};
-	static final int[] BATH = {19, 51, 83, 121, 159};
-    /**
-     * 过滤槽位
-     */
-    static final int[] FILTER = {19, 47, 75, 103, 131, 159};
+	// 下排左侧展示注液容器, 右侧展示产出流体
+	static final int LIQUID_ROW = 52;
+	static final int FLUID_CENTER = 150;
+
+	// 主行只排列操作和固体产物, 末列预留双产物宽度
+	private static final int[] FOUR_COLUMNS = {19, 59, 99, 150};
+	private static final int[] FIVE_COLUMNS = {19, 50, 81, 112, 155};
 
 	/**
-     * 按实际操作次序放置可查询的原生槽位
-     */
+	 * 按实际操作次序放置可查询的原生槽位
+	 */
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<ProcessingRecipe> holder, IFocusGroup focuses) {
 		ProcessingRecipe recipe = holder.value();
@@ -191,45 +186,35 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 			}
 		}
 		if (!containers.isEmpty()) {
-			builder.addSlot(RecipeIngredientRole.CATALYST, x[0] - 8, 50).setStandardSlotBackground().addItemStacks(containers);
+			builder.addSlot(RecipeIngredientRole.CATALYST, x[0] - 8, LIQUID_ROW).setStandardSlotBackground().addItemStacks(containers);
 		}
 		IRecipeSlotBuilder ingredient = slot(builder, RecipeIngredientRole.INPUT, x[1]);
 		ingredient.addItemStacks(inputs);
-		if (recipe.getTime() == 0) {
-			if (!recipe.getTool().isEmpty()) {
-				hand(ingredient, true);
-				tool(builder, recipe, x[2]);
-			}
-			slot(builder, RecipeIngredientRole.CATALYST, x[x.length - 2]).addItemStack(FunctionalBlocks.WOODEN_TROUGH.asStack());
-			outputs(builder, recipe, x[x.length - 1]);
-			return;
+		boolean offHand = recipe.getTime() == 0 && !recipe.getTool().isEmpty();
+		if (offHand) {
+			hand(ingredient, true);
 		}
-		slot(builder, RecipeIngredientRole.CATALYST, x[2]).addItemStack(FunctionalBlocks.WOODEN_TROUGH.asStack());
 		if (!recipe.getTool().isEmpty()) {
-			tool(builder, recipe, x[3]);
+			tool(builder, recipe, x[offHand ? 2 : 3]);
 		}
-		outputs(builder, recipe, x[x.length - 2]);
+		slot(builder, RecipeIngredientRole.CATALYST, x[offHand ? 3 : 2]).addItemStack(FunctionalBlocks.WOODEN_TROUGH.asStack());
+		outputs(builder, recipe, x[x.length - 1]);
 		if (recipe.getLiquid() != Fluids.EMPTY) {
-			int end = x[x.length - 1];
-			liquid(builder, recipe.getLiquid(), recipe.getAmount(), end, RecipeIngredientRole.OUTPUT);
+			builder.addSlot(RecipeIngredientRole.OUTPUT, FLUID_CENTER - 8, LIQUID_ROW).setStandardSlotBackground()
+					.setFluidRenderer(1000, false, 16, 16).addFluidStack(recipe.getLiquid(), recipe.getAmount());
 			if (recipe.getAmount() == 1000 && recipe.getLiquid().getBucket() != Items.AIR) {
-				builder.addSlot(RecipeIngredientRole.OUTPUT, end - 8, 50).setStandardSlotBackground()
-						.addItemStack(new ItemStack(recipe.getLiquid().getBucket()))
-						.addRichTooltipCallback((view, tooltip) -> {
-							tooltip.add(Component.translatable(StTranKeys.PROCESSING_SCOOP).withStyle(ChatFormatting.GOLD));
-						});
+				// 桶装液体仅用于反查配方
+				builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT)
+						.addItemStack(new ItemStack(recipe.getLiquid().getBucket()));
 			}
 		}
 	}
 
 	/**
-     * 即时调制按需显示副手槽, 浸泡按需显示过滤槽
-     */
+	 * 副手耗材或过滤工具单独占用一列
+	 */
 	static int[] columns(ProcessingRecipe recipe) {
-		if (recipe.getTime() == 0) {
-			return recipe.getTool().isEmpty() ? MIX : BATH;
-		}
-		return recipe.getTool().isEmpty() ? BATH : FILTER;
+		return recipe.getTool().isEmpty() ? FOUR_COLUMNS : FIVE_COLUMNS;
 	}
 
 	/**
@@ -279,9 +264,16 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 		});
 	}
 
+	/**
+	 * 双产物以组中心向两侧各偏移半个槽距, 箭头以首槽为准
+	 */
+	static int outputOffset(ProcessingRecipe recipe) {
+		return recipe.getSecondary().isEmpty() ? 0 : 10;
+	}
+
 	/** 同时取得的主副产物并排显示 */
 	private static void outputs(IRecipeLayoutBuilder builder, ProcessingRecipe recipe, int center) {
-		int offset = recipe.getSecondary().isEmpty() ? 0 : 10;
+		int offset = outputOffset(recipe);
 		slot(builder, RecipeIngredientRole.OUTPUT, center - offset).addItemStack(recipe.getResult());
 		if (offset > 0) {
 			slot(builder, RecipeIngredientRole.OUTPUT, center + offset).addItemStack(recipe.getSecondary());

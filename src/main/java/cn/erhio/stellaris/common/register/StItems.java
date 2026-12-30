@@ -71,6 +71,11 @@ public class StItems {
 	 */
 	public static final ItemEntry<BasicItem> WHEAT_FLOUR;
 
+	/**
+	 * 小麦粉加水揉成的面团
+	 */
+	public static final ItemEntry<BasicItem> DOUGH;
+
 	static {
 		// 指南书
 		GUIDE_BOOK = StApis.REGISTRATE.item("guide_book", GuideBookItem::new)
@@ -148,6 +153,13 @@ public class StItems {
 				.model(ItemModelGen.generated("item/food/wheat_flour"))
 				.tab(StCreativeTabs.FOOD.getKey())
 				.lang("Wheat Flour")
+				.register();
+
+		// 面团
+		DOUGH = StApis.REGISTRATE.item("dough", BasicItem::new)
+				.model(ItemModelGen.generated("item/food/dough"))
+				.tab(StCreativeTabs.FOOD.getKey())
+				.lang("Dough")
 				.register();
 	}
 

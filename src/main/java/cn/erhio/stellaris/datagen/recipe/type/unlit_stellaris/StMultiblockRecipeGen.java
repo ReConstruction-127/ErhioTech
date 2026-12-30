@@ -79,10 +79,10 @@ public class StMultiblockRecipeGen extends StRecipeProvider {
 				.fuel()
 				.save(output);
 
-		// 面粉 => 面包
+		// 面团 => 面包
 		MultiblockRecipeBuilder.create(save(EARTH_KILN + "bread"))
 				.recipePool(StMultiblocks.EARTH_KILN)
-				.inputItem(StItems.WHEAT_FLOUR.get(), 2)
+				.inputItem(StItems.DOUGH.get(), 1)
 				.outputItem(Items.BREAD, 1)
 				.durationSeconds(8)
 				.fuel()

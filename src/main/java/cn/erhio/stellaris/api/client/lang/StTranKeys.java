@@ -43,9 +43,6 @@ public class StTranKeys {
 			PROCESSING_FILTER,
 			PROCESSING_COLLECT,
 			PROCESSING_TAKE,
-			PROCESSING_DRAIN,
-			PROCESSING_SCOOP,
-			PROCESSING_KEEP,
 			PROCESSING_POT,
 			PROCESSING_BOIL,
 			PROCESSING_STRIP,
@@ -129,9 +126,6 @@ public class StTranKeys {
 		PROCESSING_FILTER = processing("filter");
 		PROCESSING_COLLECT = processing("collect");
 		PROCESSING_TAKE = processing("take");
-		PROCESSING_DRAIN = processing("drain");
-		PROCESSING_SCOOP = processing("scoop");
-		PROCESSING_KEEP = processing("keep");
 		PROCESSING_POT = processing("pot");
 		PROCESSING_BOIL = processing("boil");
 		PROCESSING_STRIP = processing("strip");

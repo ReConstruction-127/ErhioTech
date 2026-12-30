@@ -32,13 +32,12 @@ import java.util.Arrays;
  * 木桶配方分类
  */
 public class BarrelCategory extends ModularUIRecipeCategory<RecipeHolder<BarrelRecipe>> {
-	private static final int WIDTH = 176;
-	private static final int HEIGHT = 92;
-	private static final int FOOTER_Y = 77;
+	private static final int WIDTH = 126;
+	private static final int HEIGHT = 86;
+	private static final int FOOTER_Y = 74;
 	private static final ResourceLocation BACKGROUND = StApis.loadResource("textures/gui/jei/barrel_recipe.png");
 	private final IDrawable icon;
 	private final IDrawable panel;
-	private final IDrawable footer;
 	private final IDrawable scale;
 
 	/**
@@ -46,10 +45,8 @@ public class BarrelCategory extends ModularUIRecipeCategory<RecipeHolder<BarrelR
 	 */
 	public BarrelCategory(IGuiHelper helper) {
 		super(BarrelCategory::createUI);
-		// 重叠绘制空白区域, 保留底边和槽位的原始像素
-		panel = helper.createDrawable(BACKGROUND, 0, 0, WIDTH, 80);
-		footer = helper.createDrawable(BACKGROUND, 0, 73, WIDTH, 13);
-		scale = helper.createDrawable(BACKGROUND, 176, 0, 16, 58);
+		panel = helper.createDrawable(BACKGROUND, 0, 0, WIDTH, HEIGHT);
+		scale = helper.createDrawable(BACKGROUND, WIDTH, 0, 16, 58);
 		icon = helper.createDrawableItemStack(FunctionalBlocks.FERMENTATION_BARREL.asStack());
 	}
 
@@ -100,14 +97,14 @@ public class BarrelCategory extends ModularUIRecipeCategory<RecipeHolder<BarrelR
 	public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<BarrelRecipe> holder, IFocusGroup focuses) {
 		BarrelRecipe recipe = holder.value();
 		if (recipe.getIngredient().isPresent()) {
-			builder.addSlot(RecipeIngredientRole.INPUT, 80, 17)
+			builder.addSlot(RecipeIngredientRole.INPUT, 55, 17)
 					.addItemStacks(Arrays.asList(recipe.getIngredient().get().getItems()));
 		}
 		if (!recipe.getResult().isEmpty()) {
-			builder.addSlot(RecipeIngredientRole.OUTPUT, 80, 53).addItemStack(recipe.getResult());
+			builder.addSlot(RecipeIngredientRole.OUTPUT, 55, 53).addItemStack(recipe.getResult());
 		}
 		if (recipe.getFluidInput().isPresent()) {
-			IRecipeSlotBuilder slot = tank(builder, RecipeIngredientRole.INPUT, 44);
+			IRecipeSlotBuilder slot = tank(builder, RecipeIngredientRole.INPUT, 19);
 			for (FluidStack fluid : recipe.getFluidInput().get().ingredient().getStacks()) {
 				if (!fluid.isEmpty() && fluid.getFluid().isSource(fluid.getFluid().defaultFluidState())) {
 					slot.addFluidStack(fluid.getFluid(), recipe.getFluidInput().get().amount(), fluid.getComponentsPatch());
@@ -116,7 +113,7 @@ public class BarrelCategory extends ModularUIRecipeCategory<RecipeHolder<BarrelR
 		}
 		FluidStack output = recipe.getFluidOutput();
 		if (!output.isEmpty()) {
-			tank(builder, RecipeIngredientRole.OUTPUT, 116)
+			tank(builder, RecipeIngredientRole.OUTPUT, 91)
 					.addFluidStack(output.getFluid(), output.getAmount(), output.getComponentsPatch());
 			if (output.getAmount() == BarrelRecipe.CAPACITY && output.getFluid().getBucket() != Items.AIR) {
 				builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStack(output.getFluid().getBucket().getDefaultInstance());
@@ -138,15 +135,14 @@ public class BarrelCategory extends ModularUIRecipeCategory<RecipeHolder<BarrelR
 	@Override
 	public void draw(RecipeHolder<BarrelRecipe> holder, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
 		panel.draw(graphics, 0, 0);
-		footer.draw(graphics, 0, HEIGHT - footer.getHeight());
 		BarrelRecipe recipe = holder.value();
 		if (recipe.getFluidOutput().isEmpty()) {
-			graphics.fill(62, 38, 87, 47, 0xFFC6C6C6);
-			graphics.fill(89, 38, 115, 47, 0xFFC6C6C6);
+			graphics.fill(38, 38, 62, 47, 0xFFC6C6C6);
+			graphics.fill(64, 38, 89, 47, 0xFFC6C6C6);
 		}
 		if (recipe.getResult().isEmpty()) {
-			graphics.fill(83, 35, 93, 42, 0xFFC6C6C6);
-			graphics.fill(83, 44, 93, 51, 0xFFC6C6C6);
+			graphics.fill(58, 35, 68, 42, 0xFFC6C6C6);
+			graphics.fill(58, 44, 68, 51, 0xFFC6C6C6);
 		}
 		Font font = Minecraft.getInstance().font;
 		String key = recipe.isSealed() ? StTranKeys.FERMENT_SEALED : StTranKeys.BARREL_SOAK;
@@ -154,12 +150,25 @@ public class BarrelCategory extends ModularUIRecipeCategory<RecipeHolder<BarrelR
 		graphics.drawString(font, time, (WIDTH - font.width(time)) / 2, 4, 0xFF38332B, false);
 		if (recipe.getMaxBatch() > 1) {
 			Component batch = Component.translatable(StTranKeys.FERMENT_BATCH, recipe.getMaxBatch());
-			graphics.drawString(font, batch, (WIDTH - font.width(batch)) / 2, FOOTER_Y, 0xFF38332B, false);
+			drawFooter(graphics, font, batch, 0xFF38332B);
 		} else if (!recipe.getSpoiled().isEmpty()) {
 			Component risk = Component.translatable(StTranKeys.FERMENT_FAIL, recipe.getSpoiled().getHoverName());
-			graphics.drawString(font, risk, (WIDTH - font.width(risk)) / 2, FOOTER_Y, 0xFF842A1B, false);
+			drawFooter(graphics, font, risk, 0xFF842A1B);
 		}
 		graphics.flush();
+	}
+
+	/**
+	 * 仅在提示超过面板内宽时缩小文字
+	 */
+	private static void drawFooter(GuiGraphics graphics, Font font, Component text, int color) {
+		int width = font.width(text);
+		float factor = Math.min(1.0F, (WIDTH - 10.0F) / Math.max(1, width));
+		graphics.pose().pushPose();
+		graphics.pose().translate(WIDTH / 2.0F, FOOTER_Y, 0.0F);
+		graphics.pose().scale(factor, factor, 1.0F);
+		graphics.drawString(font, text, -width / 2, 0, color, false);
+		graphics.pose().popPose();
 	}
 
 	/**

@@ -100,7 +100,7 @@ public class StFluidBuilder<T extends BaseFlowingFluid, P> extends FluidBuilder<
 			FluidTypeFactory typeFactory,
 			NonNullFunction<BaseFlowingFluid.Properties, T> fluidFactory
 	) {
-		return create(owner, parent, name, callback, texture.getStill(), texture.getFlowing(), typeFactory, fluidFactory);
+		return create(owner, parent, name, callback, texture.getStill(), texture.getFlow(), typeFactory, fluidFactory);
 	}
 
 	public static <T extends BaseFlowingFluid, P> StFluidBuilder<T, P> create(
@@ -112,7 +112,7 @@ public class StFluidBuilder<T extends BaseFlowingFluid, P> extends FluidBuilder<
 			NonNullSupplier<FluidType> fluidType,
 			NonNullFunction<BaseFlowingFluid.Properties, T> fluidFactory
 	) {
-		return create(owner, parent, name, callback, texture.getStill(), texture.getFlowing(), fluidType, fluidFactory);
+		return create(owner, parent, name, callback, texture.getStill(), texture.getFlow(), fluidType, fluidFactory);
 	}
 
 	/**

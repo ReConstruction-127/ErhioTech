@@ -3,6 +3,7 @@ package cn.erhio.stellaris.client.texture;
 import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.api.client.texture.FluidTexture;
 import net.minecraft.resources.ResourceLocation;
+import top.matcha.material_core.MaterialCore;
 
 public class StFluidTextures {
 	/**
@@ -16,16 +17,35 @@ public class StFluidTextures {
 	public static final FluidTexture THIN;
 
 	/**
+	 * 熔融
+	 */
+	public static final FluidTexture MOLENT;
+
+	/**
 	 * 杂酚油
 	 */
 	public static final FluidTexture CREOSOTE;
 
 	static {
-		THICK = FluidTexture.of(loadFluid("thick/flow"), loadFluid("thick/still"));
+		THICK = FluidTexture.of(
+				loadFluid("thick/flow"),
+				loadFluid("thick/still")
+		);
 
-		THIN = FluidTexture.of(loadFluid("thin/flow"), loadFluid("thin/still"));
+		THIN = FluidTexture.of(
+				loadFluid("thin/flow"),
+				loadFluid("thin/still")
+		);
 
-		CREOSOTE = FluidTexture.of(loadFluid("creosote/flow"), loadFluid("creosote/still"));
+		MOLENT = FluidTexture.of(
+				MaterialCore.loadResource("fluid/molent/flow"),
+				MaterialCore.loadResource("fluid/molent/still")
+		);
+
+		CREOSOTE = FluidTexture.of(
+				loadFluid("creosote/flow"),
+				loadFluid("creosote/still")
+		);
 	}
 
 	public static ResourceLocation loadFluid(String path) {

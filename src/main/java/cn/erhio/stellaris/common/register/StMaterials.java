@@ -1,6 +1,7 @@
 package cn.erhio.stellaris.common.register;
 
 import cn.erhio.stellaris.UnlitStellaris;
+import cn.erhio.stellaris.api.event.StMaterialEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import top.matcha.material_core.common.material.MaterialDefinition;
@@ -14,18 +15,21 @@ public class StMaterials {
 			TIN,
 			BRONZE;
 
+	/**
+     * 在核心库统一生成注册项前声明材料形态
+     */
 	@SubscribeEvent
 	public static void onRegisterMaterials(RegisterMaterialEvent event) {
-		event.setNamespace(UnlitStellaris.MODID);
-		event.setCreativeTab(StCreativeTabs.MAIN.getKey());
+		StMaterialEvent materials = new StMaterialEvent(event);
 
-		COPPER = event.register("copper", MiningLevels.STONE)
+		COPPER = materials.register("copper", MiningLevels.STONE)
 				.color(0xE77C56, 0xE4673E)
 				.isMetal()
 				.plate()
-				.molten();
+				.molten()
+				.register();
 
-		TIN = event.register("tin", MiningLevels.STONE)
+		TIN = materials.register("tin", MiningLevels.STONE)
 				.color(0xD8D8D8)
 				.isMetal()
 				.ingot()
@@ -34,15 +38,17 @@ public class StMaterials {
 				.rawOre()
 				.rawBlock()
 				.block()
-				.molten();
+				.molten()
+				.register();
 
-		BRONZE = event.register("bronze", MiningLevels.STONE)
+		BRONZE = materials.register("bronze", MiningLevels.STONE)
 				.color(0xFFC370, 0x806752)
 				.isMetal()
 				.ingot()
 				.plate()
 				.nugget()
 				.block()
-				.molten();
+				.molten()
+				.register();
 	}
 }

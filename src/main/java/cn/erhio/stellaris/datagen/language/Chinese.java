@@ -63,6 +63,7 @@ public class Chinese {
 		provider.add(StTranKeys.PROCESSING_BOIL, "煮干");
 		provider.add(StTranKeys.PROCESSING_STRIP, "剥皮");
 		provider.add(StTranKeys.PROCESSING_STONE, "右击");
+		provider.add(StTranKeys.PROCESSING_FLUID, "流体");
 		provider.add(StTranKeys.PROCESSING_WATER, "清水");
 		provider.add(StTranKeys.PROCESSING_LYE, "碱液");
 		provider.add(StTranKeys.PROCESSING_TANNIN, "鞣液");

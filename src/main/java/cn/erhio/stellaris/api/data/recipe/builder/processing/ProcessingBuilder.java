@@ -6,12 +6,15 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
 
 /**
  * 石面加工, 剥皮, 木槽和煮灰配方构建器
@@ -24,7 +27,7 @@ public class ProcessingBuilder implements IRecipeBuilderSugar<ProcessingBuilder>
 	private int count = 1;
 	private ItemStack tool = ItemStack.EMPTY;
 	private ItemStack secondary = ItemStack.EMPTY;
-	private Fluid bath = Fluids.EMPTY;
+	private FluidIngredient bath = FluidIngredient.empty();
 	private int amount;
 	private Fluid liquid = Fluids.EMPTY;
 	private int time;
@@ -101,7 +104,7 @@ public class ProcessingBuilder implements IRecipeBuilderSugar<ProcessingBuilder>
 	 * 指定加工时额外消耗的物品
 	 */
 	public ProcessingBuilder consumable(ItemStack stack) {
-		this.tool = stack;
+		tool = stack;
 		return this;
 	}
 
@@ -124,7 +127,25 @@ public class ProcessingBuilder implements IRecipeBuilderSugar<ProcessingBuilder>
 	 * 指定所需流体和用量, 单位为 mB
 	 */
 	public ProcessingBuilder fluidInput(Fluid fluid, int amount) {
-		this.bath = fluid;
+		return fluidInput(fluid == Fluids.EMPTY ? FluidIngredient.empty() : FluidIngredient.single(fluid), amount);
+	}
+
+	public ProcessingBuilder fluidInput(FluidStack stack) {
+		return fluidInput(stack.getFluid(), stack.getAmount());
+	}
+
+	/**
+	 * 接受标签中的任意流体
+	 */
+	public ProcessingBuilder fluidInput(TagKey<Fluid> tag, int amount) {
+		return fluidInput(FluidIngredient.tag(tag), amount);
+	}
+
+	/**
+	 * 指定流体条件和独立的用量
+	 */
+	public ProcessingBuilder fluidInput(FluidIngredient ingredient, int amount) {
+		bath = ingredient;
 		this.amount = amount;
 		return this;
 	}
@@ -133,7 +154,7 @@ public class ProcessingBuilder implements IRecipeBuilderSugar<ProcessingBuilder>
 	 * 指定加工后替换原槽液的流体
 	 */
 	public ProcessingBuilder fluidOutput(Fluid fluid) {
-		this.liquid = fluid;
+		liquid = fluid;
 		return this;
 	}
 
@@ -141,7 +162,7 @@ public class ProcessingBuilder implements IRecipeBuilderSugar<ProcessingBuilder>
 	 * 将加工秒数换算为游戏刻
 	 */
 	public ProcessingBuilder timeSeconds(int seconds) {
-		this.time = Math.multiplyExact(seconds, 20);
+		time = Math.multiplyExact(seconds, 20);
 		return this;
 	}
 
@@ -175,7 +196,7 @@ public class ProcessingBuilder implements IRecipeBuilderSugar<ProcessingBuilder>
 		if (strikes < 1 || strikes > 64 || time < 0) {
 			throw new IllegalArgumentException("Invalid processing strikes or time: " + id);
 		}
-		if (amount < 0 || amount > 1000 || (bath == Fluids.EMPTY) != (amount == 0)) {
+		if (amount < 0 || amount > 1000 || bath.isEmpty() != (amount == 0)) {
 			throw new IllegalArgumentException("Invalid processing fluid input: " + id);
 		}
 		ProcessingRecipe recipe = new ProcessingRecipe(action, ingredient, count, tool, result, secondary,

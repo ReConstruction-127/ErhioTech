@@ -11,11 +11,11 @@ import cn.erhio.stellaris.datagen.recipe.StRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.material.Fluids;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -102,13 +102,13 @@ public class StProcessingRecipeGen extends StRecipeProvider {
 		// 泥巴
 		ProcessingBuilder.trough(new ItemStack(Items.MUD, 8))
 				.ingredient(Items.DIRT, 8)
-				.fluidInput(Fluids.WATER, 1000)
+				.fluidInput(FluidTags.WATER, 1000)
 				.save(output, save(PROCESSING + "mud"));
 
 		// 草木灰碱液, 灰渣
 		ProcessingBuilder.trough(StProcessingItems.ASH_RESIDUE.asStack())
 				.ingredient(StProcessingItems.FINE_ASH, 2)
-				.fluidInput(Fluids.WATER, 1000)
+				.fluidInput(FluidTags.WATER, 1000)
 				.fluidOutput(StFluids.LYE.getSource())
 				.filter(StProcessingItems.FIBER_SIEVE)
 				.timeSeconds(30)
@@ -126,7 +126,7 @@ public class StProcessingRecipeGen extends StRecipeProvider {
 		// 洁净兽皮, 污水
 		ProcessingBuilder.trough(StProcessingItems.CLEAN_HIDE.asStack(2))
 				.ingredient(StProcessingItems.DEHAIRED_HIDE, 2)
-				.fluidInput(Fluids.WATER, 1000)
+				.fluidInput(FluidTags.WATER, 1000)
 				.fluidOutput(StFluids.DIRTY_WATER.getSource())
 				.timeSeconds(15)
 				.save(output, save(PROCESSING + "wash"));
@@ -134,7 +134,7 @@ public class StProcessingRecipeGen extends StRecipeProvider {
 		// 树皮鞣液, 废树皮
 		ProcessingBuilder.trough(StProcessingItems.SPENT_BARK.asStack())
 				.ingredient(StProcessingItems.GROUND_BARK, 4)
-				.fluidInput(Fluids.WATER, 1000)
+				.fluidInput(FluidTags.WATER, 1000)
 				.fluidOutput(StFluids.TANNIN.getSource())
 				.timeSeconds(45)
 				.save(output, save(PROCESSING + "tannin"));
@@ -151,7 +151,7 @@ public class StProcessingRecipeGen extends StRecipeProvider {
 		ProcessingBuilder.trough(StPotteryItems.ASH_GLAZE.asStack(2))
 				.ingredient(Items.CLAY_BALL)
 				.consumable(StProcessingItems.FINE_ASH.asStack())
-				.fluidInput(Fluids.WATER, 250)
+				.fluidInput(FluidTags.WATER, 250)
 				.save(output, save(PROCESSING + "glaze"));
 	}
 

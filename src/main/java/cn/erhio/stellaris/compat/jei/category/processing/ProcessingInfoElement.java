@@ -9,10 +9,14 @@ import lombok.AllArgsConstructor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+import java.util.List;
 
 /**
  * JEI 加工配方页的操作标签与连接符号
@@ -20,6 +24,7 @@ import net.minecraft.world.level.material.Fluids;
 @AllArgsConstructor
 public class ProcessingInfoElement extends UIElement {
 	private final ProcessingRecipe recipe;
+	private final List<FluidStack> fluids;
 
 	/**
 	 * 绘制操作名, 耗时以及槽位之间的箭头与加号
@@ -32,7 +37,7 @@ public class ProcessingInfoElement extends UIElement {
 		switch (recipe.getAction()) {
 			case "trough" -> drawBath(graphics, recipe);
 			case "boil" -> {
-				caption(graphics, StTranKeys.PROCESSING_LYE, 20);
+				caption(graphics, bathName(), 20);
 				caption(graphics, StTranKeys.PROCESSING_POT, 60);
 				caption(graphics, StTranKeys.PROCESSING_BOIL, 100);
 				caption(graphics, StTranKeys.PROCESSING_TAKE, 147);
@@ -70,9 +75,9 @@ public class ProcessingInfoElement extends UIElement {
 	/**
 	 * 液体, 工具和成品均有自己的操作位置
 	 */
-	private static void drawBath(GuiGraphics graphics, ProcessingRecipe recipe) {
+	private void drawBath(GuiGraphics graphics, ProcessingRecipe recipe) {
 		int[] x = ProcessingCategory.columns(recipe);
-		caption(graphics, liquidName(recipe.getBath()), x[0]);
+		caption(graphics, bathName(), x[0]);
 		text(graphics, Component.literal(recipe.getAmount() + " mB"), x[0] + 2, 38);
 		if (recipe.getTime() == 0) {
 			if (recipe.getTool().isEmpty()) {
@@ -109,6 +114,19 @@ public class ProcessingInfoElement extends UIElement {
 				arrow(graphics, mid);
 			}
 		}
+	}
+
+	/**
+	 * 多种候选或缺少短名称时使用通用标题
+	 */
+	private String bathName() {
+		if (fluids.size() == 1) {
+			String key = liquidName(fluids.getFirst().getFluid());
+			if (I18n.exists(key)) {
+				return key;
+			}
+		}
+		return StTranKeys.PROCESSING_FLUID;
 	}
 
 	/**

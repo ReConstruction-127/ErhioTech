@@ -50,6 +50,7 @@ public class StTranKeys {
 			PROCESSING_BOIL,
 			PROCESSING_STRIP,
 			PROCESSING_STONE,
+			PROCESSING_FLUID,
 			PROCESSING_WATER,
 			PROCESSING_LYE,
 			PROCESSING_TANNIN,
@@ -135,6 +136,7 @@ public class StTranKeys {
 		PROCESSING_BOIL = processing("boil");
 		PROCESSING_STRIP = processing("strip");
 		PROCESSING_STONE = processing("stone");
+		PROCESSING_FLUID = processing("fluid");
 		PROCESSING_WATER = processing("water");
 		PROCESSING_LYE = processing("lye");
 		PROCESSING_TANNIN = processing("tannin");

@@ -22,6 +22,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +39,7 @@ public class ProcessingRecipe implements Recipe<SingleRecipeInput> {
 	private final ItemStack tool;
 	private final ItemStack result;
 	private final ItemStack secondary;
-	private final Fluid bath;
+	private final FluidIngredient bath;
 	private final int amount;
 	private final Fluid liquid;
 	private final int time;
@@ -55,7 +56,9 @@ public class ProcessingRecipe implements Recipe<SingleRecipeInput> {
 				ItemStack.CODEC.optionalFieldOf("tool", ItemStack.EMPTY).forGetter(ProcessingRecipe::getTool),
 				ItemStack.CODEC.fieldOf("result").forGetter(ProcessingRecipe::getResult),
 				ItemStack.CODEC.optionalFieldOf("secondary", ItemStack.EMPTY).forGetter(ProcessingRecipe::getSecondary),
-				BuiltInRegistries.FLUID.byNameCodec().optionalFieldOf("bath", Fluids.EMPTY).forGetter(ProcessingRecipe::getBath),
+				Codec.withAlternative(FluidIngredient.CODEC, BuiltInRegistries.FLUID.byNameCodec(), (fluid) -> {
+					return fluid == Fluids.EMPTY ? FluidIngredient.empty() : FluidIngredient.single(fluid);
+				}).optionalFieldOf("bath", FluidIngredient.empty()).forGetter(ProcessingRecipe::getBath),
 				Codec.intRange(0, 1000).optionalFieldOf("amount", 0).forGetter(ProcessingRecipe::getAmount),
 				BuiltInRegistries.FLUID.byNameCodec().optionalFieldOf("liquid", Fluids.EMPTY).forGetter(ProcessingRecipe::getLiquid),
 				Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("time", 0).forGetter(ProcessingRecipe::getTime),

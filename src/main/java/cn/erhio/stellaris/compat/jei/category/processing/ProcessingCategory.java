@@ -110,11 +110,12 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<ProcessingRecipe> holder, IFocusGroup focuses) {
 		ProcessingRecipe recipe = holder.value();
-		List<ItemStack> inputs = inputs(recipe);
+		List<FluidStack> fluids = displayFluids(recipe);
+		List<ItemStack> inputs = inputs(recipe, fluids);
 		switch (recipe.getAction()) {
-			case "trough" -> trough(builder, recipe, inputs);
+			case "trough" -> trough(builder, recipe, inputs, fluids);
 			case "boil" -> {
-				liquid(builder, recipe.getBath(), recipe.getAmount(), 20, RecipeIngredientRole.INPUT);
+				bath(builder, recipe, fluids, 20);
 				slot(builder, RecipeIngredientRole.INPUT, 60).addItemStacks(inputs);
 				slot(builder, RecipeIngredientRole.CATALYST, 100).addItemStack(new ItemStack(Items.CAMPFIRE));
 				slot(builder, RecipeIngredientRole.OUTPUT, 137).addItemStack(recipe.getResult());
@@ -138,19 +139,37 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 	}
 
 	/**
+	 * JEI 只接受非空源流体，排除标签中的流动态
+	 */
+	static List<FluidStack> displayFluids(ProcessingRecipe recipe) {
+		List<FluidStack> fluids = new ArrayList<>();
+		for (FluidStack stack : recipe.getBath().getStacks()) {
+			Fluid fluid = stack.getFluid();
+			if (!stack.isEmpty() && fluid.isSource(fluid.defaultFluidState())) {
+				fluids.add(stack);
+			}
+		}
+		return fluids;
+	}
+
+	/**
      * 剥皮排除已去皮的木头, 煮灰展示装液后的罐
      */
-	private static List<ItemStack> inputs(ProcessingRecipe recipe) {
+	private static List<ItemStack> inputs(ProcessingRecipe recipe, List<FluidStack> fluids) {
 		List<ItemStack> inputs = new ArrayList<>();
 		for (ItemStack stack : recipe.getIngredient().getItems()) {
 			if (recipe.getAction().equals("strip") && BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().startsWith("stripped_")) {
 				continue;
 			}
-			ItemStack copy = stack.copyWithCount(recipe.getCount());
 			if (recipe.getAction().equals("boil")) {
-				copy.set(StDataComponents.FLUID, SimpleFluidContent.copyOf(new FluidStack(recipe.getBath(), recipe.getAmount())));
+				for (FluidStack fluid : fluids) {
+					ItemStack copy = stack.copyWithCount(recipe.getCount());
+					copy.set(StDataComponents.FLUID, SimpleFluidContent.copyOf(fluid.copyWithAmount(recipe.getAmount())));
+					inputs.add(copy);
+				}
+			} else {
+				inputs.add(stack.copyWithCount(recipe.getCount()));
 			}
-			inputs.add(copy);
 		}
 		return inputs;
 	}
@@ -158,18 +177,22 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 	/**
      * 先注液再投料, 筛子在浸取结束后使用
      */
-	private static void trough(IRecipeLayoutBuilder builder, ProcessingRecipe recipe, List<ItemStack> inputs) {
+	private static void trough(IRecipeLayoutBuilder builder, ProcessingRecipe recipe, List<ItemStack> inputs, List<FluidStack> fluids) {
 		int[] x = columns(recipe);
-		liquid(builder, recipe.getBath(), recipe.getAmount(), x[0], RecipeIngredientRole.INPUT);
+		bath(builder, recipe, fluids, x[0]);
 		List<ItemStack> containers = new ArrayList<>();
-		if (recipe.getBath().getBucket() != Items.AIR) {
-			containers.add(new ItemStack(recipe.getBath().getBucket()));
+		for (FluidStack fluid : fluids) {
+			if (fluid.getFluid().getBucket() != Items.AIR && fluid.getComponentsPatch().isEmpty()) {
+				containers.add(new ItemStack(fluid.getFluid().getBucket()));
+			}
+			for (ItemStack pot : List.of(StPotteryItems.CERAMIC_POT.asStack(), StPotteryItems.GLAZED_POT.asStack())) {
+				pot.set(StDataComponents.FLUID, SimpleFluidContent.copyOf(fluid.copyWithAmount(1000)));
+				containers.add(pot);
+			}
 		}
-		for (ItemStack pot : List.of(StPotteryItems.CERAMIC_POT.asStack(), StPotteryItems.GLAZED_POT.asStack())) {
-			pot.set(StDataComponents.FLUID, SimpleFluidContent.copyOf(new FluidStack(recipe.getBath(), 1000)));
-			containers.add(pot);
+		if (!containers.isEmpty()) {
+			builder.addSlot(RecipeIngredientRole.CATALYST, x[0] - 8, 50).setStandardSlotBackground().addItemStacks(containers);
 		}
-		builder.addSlot(RecipeIngredientRole.CATALYST, x[0] - 8, 50).setStandardSlotBackground().addItemStacks(containers);
 		IRecipeSlotBuilder ingredient = slot(builder, RecipeIngredientRole.INPUT, x[1]);
 		ingredient.addItemStacks(inputs);
 		if (recipe.getTime() == 0) {
@@ -217,6 +240,17 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 	}
 
 	/**
+	 * 同一槽位轮换展示流体条件提供的候选
+	 */
+	private static void bath(IRecipeLayoutBuilder builder, ProcessingRecipe recipe, List<FluidStack> fluids, int center) {
+		IRecipeSlotBuilder input = slot(builder, RecipeIngredientRole.INPUT, center);
+		input.setFluidRenderer(1000, false, 16, 16);
+		for (FluidStack fluid : fluids) {
+			input.addFluidStack(fluid.getFluid(), recipe.getAmount(), fluid.getComponentsPatch());
+		}
+	}
+
+	/**
      * 液面按一桶容量显示, 悬停可查完整名称和用量
      */
 	private static void liquid(IRecipeLayoutBuilder builder, Fluid fluid, int amount, int center, RecipeIngredientRole role) {
@@ -261,7 +295,7 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 	 * @return 配方页的 LDLib2 界面
 	 */
 	private static ModularUI createUI(RecipeHolder<ProcessingRecipe> holder) {
-		UIElement root = new ProcessingInfoElement(holder.value());
+		UIElement root = new ProcessingInfoElement(holder.value(), displayFluids(holder.value()));
 		root.layout((layout) -> {
 			layout.width(WIDTH);
 			layout.height(HEIGHT);

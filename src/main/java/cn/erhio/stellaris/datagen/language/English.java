@@ -42,6 +42,7 @@ public class English {
 		provider.add(StTranKeys.PROCESSING_BOIL, "Boil");
 		provider.add(StTranKeys.PROCESSING_STRIP, "Strip");
 		provider.add(StTranKeys.PROCESSING_STONE, "Use");
+		provider.add(StTranKeys.PROCESSING_FLUID, "Fluid");
 		provider.add(StTranKeys.PROCESSING_WATER, "Water");
 		provider.add(StTranKeys.PROCESSING_LYE, "Lye");
 		provider.add(StTranKeys.PROCESSING_TANNIN, "Tannin");

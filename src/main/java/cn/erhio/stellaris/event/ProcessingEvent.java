@@ -25,8 +25,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
@@ -72,8 +72,10 @@ public class ProcessingEvent {
 			}
 			if (state.is(Blocks.CAMPFIRE) && state.getValue(CampfireBlock.LIT)
 					&& level.getBlockEntity(pos) instanceof CampfireBlockEntity fire) {
-				ProcessingRecipe recipe = ProcessingRecipe.find(level, "boil", stack);
-				if (recipe != null && recipe.getBath() == fluid.getFluid() && recipe.getAmount() == fluid.getAmount()) {
+				for (ProcessingRecipe recipe : ProcessingRecipe.forAction(level, "boil")) {
+					if (!recipe.getIngredient().test(stack) || recipe.getAmount() != fluid.getAmount() || !recipe.getBath().test(fluid)) {
+						continue;
+					}
 					if (!level.isClientSide()) {
 						boil(player, stack, fire, recipe);
 					}

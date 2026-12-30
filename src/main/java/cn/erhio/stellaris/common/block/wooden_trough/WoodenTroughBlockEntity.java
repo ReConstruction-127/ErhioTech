@@ -80,17 +80,24 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	 * 整桶转移, 堆叠的其余容器保持原状
 	 */
 	public static void transfer(Player player, InteractionHand hand, Fluid fluid) {
+		transfer(player, hand, fluid == Fluids.EMPTY ? FluidStack.EMPTY : new FluidStack(fluid, CAPACITY));
+	}
+
+	/**
+	 * 陶罐转移时保留流体组件
+	 */
+	private static void transfer(Player player, InteractionHand hand, FluidStack fluid) {
 		ItemStack held = player.getItemInHand(hand);
 		if (held.getItem() instanceof BucketItem) {
-			ItemStack bucket = new ItemStack(fluid == Fluids.EMPTY ? Items.BUCKET : fluid.getBucket());
+			ItemStack bucket = new ItemStack(fluid.isEmpty() ? Items.BUCKET : fluid.getFluid().getBucket());
 			player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, bucket));
 			return;
 		}
 		ItemStack pot = held.copyWithCount(1);
-		if (fluid == Fluids.EMPTY) {
+		if (fluid.isEmpty()) {
 			pot.remove(StDataComponents.FLUID);
 		} else {
-			pot.set(StDataComponents.FLUID, SimpleFluidContent.copyOf(new FluidStack(fluid, 1000)));
+			pot.set(StDataComponents.FLUID, SimpleFluidContent.copyOf(fluid));
 		}
 		player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, pot));
 	}
@@ -131,8 +138,8 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	 * 只识别木槽可处理的桶和陶罐
 	 */
 	private static boolean isContainer(ItemStack stack) {
-		return stack.getItem() instanceof CeramicPotItem || stack.is(Items.WATER_BUCKET)
-				|| stack.is(Items.BUCKET) || isBathBucket(stack);
+		return stack.getItem() instanceof CeramicPotItem || stack.is(Items.BUCKET)
+				|| (stack.getItem() instanceof BucketItem bucket && stack.is(bucket.content.getBucket()));
 	}
 
 	/**
@@ -154,11 +161,18 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	}
 
 	/**
-	 * 只接受清水和两种新鲜浴液
+	 * 按当前木槽配方判断能否注液
 	 */
 	public boolean accepts(FluidStack stack) {
-		Fluid fluid = stack.getFluid();
-		return fluid == Fluids.WATER || fluid == StFluids.LYE.getSource() || fluid == StFluids.TANNIN.getSource();
+		if (level == null || stack.isEmpty()) {
+			return false;
+		}
+		for (ProcessingRecipe recipe : ProcessingRecipe.forAction(level, "trough")) {
+			if (recipe.getBath().test(stack)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -246,12 +260,15 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	private void exchange(Player player, InteractionHand hand, ItemStack held) {
 		FluidStack fluid = contents(held);
 		FluidStack bath = tank.getFluid();
-		if (fluid.isEmpty() && bath.getAmount() == CAPACITY && (!held.is(Items.BUCKET) || bath.getFluid().getBucket() != Items.AIR)) {
-			transfer(player, hand, bath.getFluid());
+		if (fluid.isEmpty() && bath.getAmount() == CAPACITY) {
+			if (held.is(Items.BUCKET) && (bath.getFluid().getBucket() == Items.AIR || !bath.getComponentsPatch().isEmpty())) {
+				return;
+			}
+			transfer(player, hand, bath);
 			tank.setFluid(FluidStack.EMPTY);
 		} else if (bath.isEmpty() && fluid.getAmount() == CAPACITY && accepts(fluid)) {
-			tank.setFluid(new FluidStack(fluid.getFluid(), CAPACITY));
-			transfer(player, hand, Fluids.EMPTY);
+			tank.setFluid(fluid.copy());
+			transfer(player, hand, FluidStack.EMPTY);
 		}
 	}
 
@@ -261,7 +278,7 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	private void start(Player player, InteractionHand hand, ItemStack held) {
 		ItemStack other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
 		for (ProcessingRecipe recipe : ProcessingRecipe.forAction(level, "trough")) {
-			if (recipe.getBath() != tank.getFluid().getFluid() || recipe.getAmount() > tank.getFluidAmount()
+			if (!recipe.getBath().test(tank.getFluid()) || recipe.getAmount() > tank.getFluidAmount()
 					|| !recipe.getIngredient().test(held) || held.getCount() < recipe.getCount()) {
 				continue;
 			}
@@ -300,7 +317,7 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	private void finish() {
 		if (nextBath == Fluids.EMPTY) {
 			tank.setFluid(FluidStack.EMPTY);
-		} else {
+		} else if (nextBath != tank.getFluid().getFluid()) {
 			tank.setFluid(new FluidStack(nextBath, tank.getFluidAmount()));
 		}
 		nextBath = Fluids.EMPTY;
@@ -364,9 +381,8 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	@Override
 	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
 		super.saveAdditional(tag, provider);
-		tag.putString("bath", BuiltInRegistries.FLUID.getKey(tank.getFluid().getFluid()).toString());
+		tag.put("bathStack", tank.getFluid().saveOptional(provider));
 		tag.putString("next", BuiltInRegistries.FLUID.getKey(nextBath).toString());
-		tag.putInt("amount", tank.getFluidAmount());
 		tag.putInt("remaining", remaining);
 		tag.put("input", input.saveOptional(provider));
 		tag.put("filter", filter.saveOptional(provider));
@@ -380,12 +396,12 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	@Override
 	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
 		super.loadAdditional(tag, provider);
-		Fluid fluid = BuiltInRegistries.FLUID.get(ResourceLocation.parse(tag.getString("bath")));
-		int amount = tag.getInt("amount");
-		if (amount <= 0 || fluid == Fluids.EMPTY) {
-			tank.setFluid(FluidStack.EMPTY);
+		if (tag.contains("bathStack")) {
+			tank.setFluid(FluidStack.parseOptional(provider, tag.getCompound("bathStack")));
 		} else {
-			tank.setFluid(new FluidStack(fluid, Math.min(amount, CAPACITY)));
+			Fluid fluid = BuiltInRegistries.FLUID.get(ResourceLocation.parse(tag.getString("bath")));
+			int amount = tag.getInt("amount");
+			tank.setFluid(amount <= 0 || fluid == Fluids.EMPTY ? FluidStack.EMPTY : new FluidStack(fluid, Math.min(amount, CAPACITY)));
 		}
 		nextBath = BuiltInRegistries.FLUID.get(ResourceLocation.parse(tag.getString("next")));
 		remaining = tag.getInt("remaining");

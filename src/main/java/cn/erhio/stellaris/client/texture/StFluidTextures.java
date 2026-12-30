@@ -19,7 +19,7 @@ public class StFluidTextures {
 	/**
 	 * 熔融
 	 */
-	public static final FluidTexture MOLENT;
+	public static final FluidTexture MOLTEN;
 
 	/**
 	 * 杂酚油
@@ -37,9 +37,9 @@ public class StFluidTextures {
 				loadFluid("thin/still")
 		);
 
-		MOLENT = FluidTexture.of(
-				MaterialCore.loadResource("fluid/molent/flow"),
-				MaterialCore.loadResource("fluid/molent/still")
+		MOLTEN = FluidTexture.of(
+				MaterialCore.loadResource("fluid/molten/flow"),
+				MaterialCore.loadResource("fluid/molten/still")
 		);
 
 		CREOSOTE = FluidTexture.of(

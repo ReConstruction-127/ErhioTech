@@ -159,18 +159,18 @@ public class StPotteryItems {
 	public static final ItemEntry<CeramicPotItem> CERAMIC_POT;
 
 	/**
-     * 灰釉
-     */
+	 * 灰釉
+	 */
 	public static final ItemEntry<BasicItem> ASH_GLAZE;
 
 	/**
-     * 已上釉的陶罐
-     */
+	 * 已上釉的陶罐
+	 */
 	public static final ItemEntry<BasicItem> COATED_POT;
 
 	/**
-     * 复烧后的釉陶罐
-     */
+	 * 复烧后的釉陶罐
+	 */
 	public static final ItemEntry<CeramicPotItem> GLAZED_POT;
 
 	/**
@@ -272,7 +272,12 @@ public class StPotteryItems {
 		DRY_FIREBRICK = register("dry_firebrick", "Dry Firebrick", main);
 
 		FIRE_CLAY_BALL = register("fire_clay_ball", "Fire Clay Ball", main);
-		STRAW_BUNDLE = register("straw_bundle", "Bundle of Straw", main);
+		STRAW_BUNDLE = StApis.REGISTRATE.item("straw_bundle", BasicItem::new)
+				.model(ItemModelGen.generated("item/pottery/straw_bundle"))
+				.tab(main)
+				.burnTime(200 * 2)
+				.lang("Bundle of Straw")
+				.register();
 
 		CERAMIC_POT = StApis.REGISTRATE.item("ceramic_pot", CeramicPotItem::new)
 				.model(ItemModelGen.generated("item/pottery/dry_pot"))

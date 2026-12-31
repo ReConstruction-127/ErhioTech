@@ -54,9 +54,9 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	public static void addRecipes(RecipeOutput output) {
 		// 覆盖兔子皮直合皮革的原版配方
 		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.LEATHER)
-				.pattern("HH")
-				.pattern("HH")
-				.define('H', Items.RABBIT_HIDE)
+				.pattern("AA")
+				.pattern("AA")
+				.define('A', Items.RABBIT_HIDE)
 				.unlockedBy("has_rabbit_hide", has(Items.RABBIT_HIDE))
 				.save(output.withConditions(FalseCondition.INSTANCE), StApis.loadVanilla("leather"));
 
@@ -67,33 +67,50 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	}
 
 	/**
-     * 木槽, 手工具与皮革制品
-     */
+	 * 木槽, 手工具与皮革制品
+	 */
 	private static void addLeatherwork(RecipeOutput output) {
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, FunctionalBlocks.WOODEN_TROUGH)
-				.requires(ItemTags.PLANKS).requires(ItemTags.PLANKS).requires(ItemTags.PLANKS)
-				.requires(ItemTags.PLANKS).requires(ItemTags.PLANKS).requires(StItems.GRASS_ROPE, 2)
-				.unlockedBy("rope", has(StItems.GRASS_ROPE))
-				.save(output, save(SHAPELESS + "wooden_trough"));
+		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, FunctionalBlocks.WOODEN_TROUGH)
+				.pattern("A A")
+				.pattern("AAA")
+				.pattern("B B")
+				.define('A', ItemTags.PLANKS)
+				.define('B', Tags.Items.STRINGS)
+				.unlockedBy("planks", has(ItemTags.PLANKS))
+				.save(output, save(SHAPED + "wooden_trough"));
+
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, StProcessingItems.FIBER_SIEVE)
-				.pattern("SFS").pattern("FRF").pattern("SFS")
-				.define('S', Items.STICK).define('F', StItems.PLANT_FIBER).define('R', StItems.GRASS_ROPE)
+				.pattern("ABA")
+				.pattern("BCB")
+				.pattern("ABA")
+				.define('A', Items.STICK)
+				.define('B', StItems.PLANT_FIBER)
+				.define('C', StItems.GRASS_ROPE)
 				.unlockedBy("rope", has(StItems.GRASS_ROPE))
 				.save(output, save(SHAPED + "fiber_sieve"));
+
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, StItems.RAW_HIDE)
-				.requires(Items.RABBIT_HIDE, 4).requires(StProcessingItems.BONE_NEEDLE)
+				.requires(Items.RABBIT_HIDE, 4)
+				.requires(StProcessingItems.BONE_NEEDLE)
 				.unlockedBy("hide", has(Items.RABBIT_HIDE))
 				.save(output, save(SHAPELESS + "raw_hide"));
+
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.LEATHER)
-				.requires(StProcessingItems.DRY_HIDE).requires(StProcessingItems.ANIMAL_FAT)
+				.requires(StProcessingItems.DRY_HIDE)
+				.requires(StProcessingItems.ANIMAL_FAT)
 				.unlockedBy("hide", has(StProcessingItems.DRY_HIDE))
 				.save(output, save(SHAPELESS + "oiled_leather"));
+
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, StProcessingItems.LEATHER_STRIP, 4)
-				.requires(Items.LEATHER).requires(StTools.FLINT_KNIFE)
+				.requires(Items.LEATHER)
+				.requires(StTools.FLINT_KNIFE)
 				.unlockedBy("leather", has(Items.LEATHER))
 				.save(output, save(SHAPELESS + "leather_strip"));
+
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, StProcessingItems.BELLOWS_BAG)
-				.requires(Items.LEATHER, 2).requires(StItems.GRASS_ROPE, 2).requires(StProcessingItems.BONE_NEEDLE)
+				.requires(Items.LEATHER, 2)
+				.requires(StItems.GRASS_ROPE, 2)
+				.requires(StProcessingItems.BONE_NEEDLE)
 				.unlockedBy("leather", has(Items.LEATHER))
 				.save(output, save(SHAPELESS + "bellows_bag"));
 	}
@@ -105,19 +122,19 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	 */
 	private static void addPottery(RecipeOutput output) {
 		// 湿陶罐坯
-		shapeClay(output, StPotteryItems.WET_POT, 1, "C C", "CCC");
+		shapeClay(output, StPotteryItems.WET_POT, 1, "A A", "AAA");
 
 		// 湿陶炉坯
-		shapeClay(output, StPotteryItems.WET_CRUCIBLE, 1, "C C", "C C", "CCC");
+		shapeClay(output, StPotteryItems.WET_CRUCIBLE, 1, "A A", "A A", "AAA");
 
 		// 湿陶鼓风管坯
-		shapeClay(output, StPotteryItems.WET_TUYERE, 2, "CCC", "   ", "CCC");
+		shapeClay(output, StPotteryItems.WET_TUYERE, 2, "AAA", "   ", "AAA");
 
 		// 湿陶制通用模坯
-		shapeClay(output, StPotteryItems.WET_MOLD_BLANK, 1, "CCC", "CCC");
+		shapeClay(output, StPotteryItems.WET_MOLD_BLANK, 1, "AAA", "AAA");
 
 		// 湿陶制锭模坯
-		shapeClay(output, StPotteryItems.WET_INGOT_MOLD, 1, "CCC", "C C", "CCC");
+		shapeClay(output, StPotteryItems.WET_INGOT_MOLD, 1, "AAA", "A A", "AAA");
 
 		// 湿镐头模坯
 		imprint(output, StToolHeads.STONE_PICKAXE_HEAD, StPotteryItems.WET_PICKAXE_MOLD);
@@ -154,11 +171,11 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 
 		// 晾晒架
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, FunctionalBlocks.DRYING_RACK)
-				.pattern("S S")
-				.pattern("RRR")
-				.pattern("S S")
-				.define('S', Items.STICK)
-				.define('R', StItems.GRASS_ROPE)
+				.pattern("A A")
+				.pattern("BBB")
+				.pattern("A A")
+				.define('A', Items.STICK)
+				.define('B', StItems.GRASS_ROPE)
 				.unlockedBy("rope", has(StItems.GRASS_ROPE))
 				.save(output, save(SHAPED + "pottery/drying_rack"));
 	}
@@ -169,14 +186,14 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	 * @param output  配方输出
 	 * @param result  湿坯条目
 	 * @param count   产出数量
-	 * @param pattern 每行图案, C 表示黏土球
+	 * @param pattern 每行图案, A 表示黏土球
 	 */
 	private static void shapeClay(RecipeOutput output, ItemEntry<?> result, int count, String... pattern) {
 		ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(RecipeCategory.MISC, result, count);
 		for (String row : pattern) {
 			builder.pattern(row);
 		}
-		builder.define('C', Items.CLAY_BALL)
+		builder.define('A', Items.CLAY_BALL)
 				.unlockedBy("clay", has(Items.CLAY_BALL))
 				.save(output, save(SHAPED + "pottery/" + result.getId().getPath()));
 	}
@@ -205,12 +222,12 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	private static void addShaped(RecipeOutput output) {
 		// 木桶
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, FunctionalBlocks.FERMENTATION_BARREL)
-				.pattern("PSP")
-				.pattern("PRP")
-				.pattern("PRP")
-				.define('P', ItemTags.PLANKS)
-				.define('S', ItemTags.WOODEN_SLABS)
-				.define('R', StItems.GRASS_ROPE)
+				.pattern("ABA")
+				.pattern("ACA")
+				.pattern("ABA")
+				.define('A', ItemTags.PLANKS)
+				.define('B', ItemTags.WOODEN_SLABS)
+				.define('C', StItems.GRASS_ROPE)
 				.unlockedBy("rope", has(StItems.GRASS_ROPE))
 				.save(output, save(SHAPED + "fermentation_barrel"));
 
@@ -226,21 +243,21 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	 */
 	private static void addEarthKiln(RecipeOutput output) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, StMultiblocks.EARTH_KILN.getControllerItem())
-				.pattern("MFM")
-				.pattern("FTF")
-				.pattern("MFM")
-				.define('M', Items.MUD_BRICKS)
-				.define('F', StPotteryItems.FIRED_FIREBRICK)
-				.define('T', StPotteryItems.FIRED_TUYERE)
+				.pattern("ABA")
+				.pattern("BCB")
+				.pattern("ABA")
+				.define('A', Items.MUD_BRICKS)
+				.define('B', StPotteryItems.FIRED_FIREBRICK)
+				.define('C', StPotteryItems.FIRED_TUYERE)
 				.unlockedBy("has_tuyere", has(StPotteryItems.FIRED_TUYERE))
 				.save(output, save(SHAPED + "workbench/earth_kiln_controller"));
 
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, StPorts.EARTH_KILN_BUS.getBlock())
-				.pattern(" M ")
-				.pattern("MCM")
-				.pattern(" M ")
-				.define('M', Items.MUD_BRICKS)
-				.define('C', Items.CHEST)
+				.pattern(" A ")
+				.pattern("ABA")
+				.pattern(" A ")
+				.define('A', Items.MUD_BRICKS)
+				.define('B', Items.CHEST)
 				.unlockedBy("has_mud_bricks", has(Items.MUD_BRICKS))
 				.save(output, save(SHAPED + "workbench/earth_kiln_bus"));
 	}
@@ -252,12 +269,12 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	 */
 	private static void addStoneMill(RecipeOutput output) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, FunctionalBlocks.STONE_MILL)
-				.pattern(" S ")
-				.pattern("CPC")
-				.pattern("PPP")
-				.define('S', StPieceItems.COBBLESTONE_PIECE)
-				.define('C', Items.COBBLESTONE)
-				.define('P', ItemTags.PLANKS)
+				.pattern(" A ")
+				.pattern("BCB")
+				.pattern("CCC")
+				.define('A', StPieceItems.COBBLESTONE_PIECE)
+				.define('B', Items.COBBLESTONE)
+				.define('C', ItemTags.PLANKS)
 				.unlockedBy("stone", has(Items.COBBLESTONE))
 				.save(output, save(SHAPED + "workbench/stone_mill"));
 	}
@@ -379,12 +396,12 @@ public class StCraftingRecipeGen extends StRecipeProvider {
 	 */
 	private static void tool(RecipeOutput output, ItemLike tool, ItemLike head, String path) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, tool)
-				.pattern("HR")
-				.pattern("S ")
-				.pattern("S ")
-				.define('H', head)
-				.define('R', StItems.GRASS_ROPE)
-				.define('S', Tags.Items.RODS_WOODEN)
+				.pattern("AB")
+				.pattern("C ")
+				.pattern("C ")
+				.define('A', head)
+				.define('B', StItems.GRASS_ROPE)
+				.define('C', Tags.Items.RODS_WOODEN)
 				.unlockedBy("has_head", has(head))
 				.save(output, save(SHAPED + "tools/stone/" + path));
 	}

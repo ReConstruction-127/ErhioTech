@@ -69,7 +69,12 @@ public class BarrelRecipe implements Recipe<SingleRecipeInput> {
 				return "Invalid barrel inputs, outputs or seal";
 			});
 		}
-		if (maxBatch < 1 || maxBatch > 64 || maxBatch > 1 && (!sealed || ingredient.isEmpty()
+		if (maxBatch > 1 && !sealed) {
+			return DataResult.error(() -> {
+				return "Barrel recipes with max_batch > 1 require sealed=true";
+			});
+		}
+		if (maxBatch < 1 || maxBatch > 64 || maxBatch > 1 && (ingredient.isEmpty()
 				|| fluidInput.isEmpty() || result.isEmpty() || !fluidOutput.isEmpty() || !spoiled.isEmpty()
 				|| ingredient.get().count() != 1 || maxBatch > CAPACITY / fluidInput.get().amount()
 				|| maxBatch > result.getMaxStackSize() / result.getCount())) {

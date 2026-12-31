@@ -13,7 +13,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -99,12 +98,6 @@ public class StProcessingRecipeGen extends StRecipeProvider {
 	 * 木槽浸泡会替换槽液, 即时调制只扣除用水
 	 */
 	private static void addTroughRecipes(RecipeOutput output) {
-		// 泥巴
-		ProcessingBuilder.trough(new ItemStack(Items.MUD, 8))
-				.ingredient(Items.DIRT, 8)
-				.fluidInput(FluidTags.WATER, 1000)
-				.save(output, save(PROCESSING + "mud"));
-
 		// 小麦粉和水揉成面团
 		ProcessingBuilder.trough(StItems.DOUGH.asStack())
 				.ingredient(StItems.WHEAT_FLOUR, 2)

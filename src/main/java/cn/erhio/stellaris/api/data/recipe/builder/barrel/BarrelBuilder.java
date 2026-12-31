@@ -4,6 +4,8 @@ import cn.erhio.stellaris.api.data.recipe.builder.IRecipeBuilderSugar;
 import cn.erhio.stellaris.common.recipe.barrel.BarrelRecipe;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
@@ -64,12 +66,20 @@ public class BarrelBuilder implements IRecipeBuilderSugar<BarrelBuilder> {
 		return this;
 	}
 
+	public BarrelBuilder fluidInput(TagKey<Fluid> tag, int amount) {
+		return fluidInput(FluidIngredient.tag(tag), amount);
+	}
+
 	/**
 	 * 设置物品产出
 	 */
 	public BarrelBuilder result(ItemStack stack) {
 		result = stack;
 		return this;
+	}
+
+	public BarrelBuilder result(Item item, int count) {
+		return result(new ItemStack(item, count));
 	}
 
 	/**
@@ -126,8 +136,16 @@ public class BarrelBuilder implements IRecipeBuilderSugar<BarrelBuilder> {
 	 */
 	@Override
 	public void save(RecipeOutput output, ResourceLocation id) {
-		BarrelRecipe recipe = new BarrelRecipe(Optional.ofNullable(ingredient), Optional.ofNullable(fluidInput),
-				result, fluidOutput, time, sealed, spoiled, maxBatch);
+		BarrelRecipe recipe = new BarrelRecipe(
+				Optional.ofNullable(ingredient),
+				Optional.ofNullable(fluidInput),
+				result,
+				fluidOutput,
+				time,
+				sealed,
+				spoiled,
+				maxBatch
+		);
 		recipe.validate().getOrThrow();
 		if (condition == null) {
 			output.accept(id, recipe, null);

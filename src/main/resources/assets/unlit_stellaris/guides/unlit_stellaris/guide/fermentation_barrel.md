@@ -9,6 +9,7 @@ item_ids:
     - unlit_stellaris:sourdough_starter
     - unlit_stellaris:fermented_dough
     - unlit_stellaris:yeast_liquid_bucket
+    - minecraft:mud
 ---
 
 # Wooden Barrel
@@ -28,3 +29,7 @@ Add 1,000 mB of water using a ceramic pot, glazed pot or bucket, then drop in on
 Drop 1–8 dough into the yeast liquid, all at once or in several throws before closing the lid. Each needs 125 mB. Excess dough stays on top. Close the lid for 30 seconds for the whole batch. Opening pauses fermentation and locks the batch size. Close to resume, then open when finished to collect one fermented dough per portion.
 
 Bake one fermented dough in an [earth kiln](machines/earth_kiln.md) for 8 seconds to make one loaf.
+
+## Making mud
+
+Fill the barrel with a bucket of water and drop in 1–8 dirt blocks. Close the lid for 30 seconds, then open it to collect one mud block per dirt block. Each block uses 125 mB of water. Unused water stays in the barrel. Craft mud with wheat to make packed mud, then turn it into mud bricks for the [earth kiln](machines/earth_kiln.md).

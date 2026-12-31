@@ -16,7 +16,7 @@ item_ids:
 
 The earth kiln has a 3×3 footprint and stands four blocks tall. Build the base first. Place the controller in the center of the front row on the second level. Match the stair directions and wall connections shown below.
 
-Use a [wooden trough](../wooden_trough.md) to turn 8 dirt blocks and one bucket of water into 8 mud blocks. Craft the mud with wheat to make packed mud, then craft mud bricks.
+Put one bucket of water and 8 dirt blocks into a [wooden barrel](../fermentation_barrel.md). Close the lid for 30 seconds, then open it to collect 8 mud blocks. Craft the mud with wheat to make packed mud, then craft mud bricks.
 
 ## Two-bin layout
 

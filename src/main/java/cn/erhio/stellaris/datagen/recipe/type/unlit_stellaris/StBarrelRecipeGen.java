@@ -9,7 +9,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
-import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
+import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -40,7 +40,7 @@ public class StBarrelRecipeGen extends StRecipeProvider {
 		// 酵母液
 		BarrelBuilder.create()
 				.ingredient(StItems.SOURDOUGH_STARTER, 1)
-				.fluidInput(FluidIngredient.tag(FluidTags.WATER), 1000)
+				.fluidInput(FluidTags.WATER, 1000)
 				.fluidOutput(StFluids.YEAST_LIQUID.getSource(), 1000)
 				.timeSeconds(10)
 				.save(output, save(BARREL + "yeast_liquid"));
@@ -54,5 +54,13 @@ public class StBarrelRecipeGen extends StRecipeProvider {
 				.timeSeconds(30)
 				.sealed()
 				.save(output, save(BARREL + "fermented_dough"));
+
+		// 泥巴
+		BarrelBuilder.create()
+				.result(Items.MUD, 8)
+				.fluidInput(FluidTags.WATER, 1000)
+				.ingredient(Items.DIRT, 8)
+				.timeSeconds(30)
+				.save(output, save(BARREL + "mud"));
 	}
 }

@@ -4,7 +4,7 @@ import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.api.block.BasicBlock;
 import cn.erhio.stellaris.api.register.builder.block.architecture.ArchitectureEntry;
 import cn.erhio.stellaris.common.register.StCreativeTabs;
-import cn.erhio.stellaris.utils.block.MiningTypes;
+import cn.erhio.stellaris.api.material.MiningTypes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;

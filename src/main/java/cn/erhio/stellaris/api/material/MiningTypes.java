@@ -1,4 +1,4 @@
-package cn.erhio.stellaris.utils.block;
+package cn.erhio.stellaris.api.material;
 
 import lombok.experimental.UtilityClass;
 import net.minecraft.tags.BlockTags;

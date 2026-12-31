@@ -1,4 +1,4 @@
-package cn.erhio.stellaris.utils.block;
+package cn.erhio.stellaris.api.material;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;

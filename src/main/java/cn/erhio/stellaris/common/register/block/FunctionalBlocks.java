@@ -10,7 +10,7 @@ import cn.erhio.stellaris.common.block.stone_mill.StoneMillBlock;
 import cn.erhio.stellaris.common.block.wooden_trough.SoakPitBlock;
 import cn.erhio.stellaris.common.block.wooden_trough.WoodenTroughBlock;
 import cn.erhio.stellaris.common.register.StCreativeTabs;
-import cn.erhio.stellaris.utils.block.MiningTypes;
+import cn.erhio.stellaris.api.material.MiningTypes;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
 /**

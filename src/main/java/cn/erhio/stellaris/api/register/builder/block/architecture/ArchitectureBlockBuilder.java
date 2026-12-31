@@ -5,7 +5,7 @@ import cn.erhio.stellaris.api.register.StRegistrate;
 import cn.erhio.stellaris.api.register.builder.block.StBlockBuilder;
 import cn.erhio.stellaris.api.register.builder.item.StItemBuilder;
 import cn.erhio.stellaris.common.register.StCreativeTabs;
-import cn.erhio.stellaris.utils.block.IMiningType;
+import cn.erhio.stellaris.api.material.IMiningType;
 import com.tterrag.registrate.builders.AbstractBuilder;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.BuilderCallback;

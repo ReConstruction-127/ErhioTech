@@ -97,7 +97,7 @@ public class StTools {
 
 	static {
 		// 石制锤子
-		STONE_HAMMER = StApis.REGISTRATE.hammer("stone_hammer", 100)
+		STONE_HAMMER = StApis.REGISTRATE.hammer("stone_hammer", Tiers.STONE, 100)
 				.color(StToolHeads.STONE_COLOR)
 				.lang("Stone Hammer")
 				.register();

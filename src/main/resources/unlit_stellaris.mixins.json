@@ -7,7 +7,8 @@
 		"vanilla.CampfireBlockEntityMixin"
 	],
 	"client": [
-		"vanilla.client.CampfireRendererMixin"
+		"vanilla.client.CampfireRendererMixin",
+		"vanilla.client.LevelRendererAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

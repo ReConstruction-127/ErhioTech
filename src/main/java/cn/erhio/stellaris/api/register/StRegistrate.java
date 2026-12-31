@@ -3,6 +3,7 @@ package cn.erhio.stellaris.api.register;
 import cn.erhio.stellaris.api.client.texture.FluidTexture;
 import cn.erhio.stellaris.api.fluid.StFluidType;
 import cn.erhio.stellaris.api.item.BasicItem;
+import cn.erhio.stellaris.api.item.tool.HammerItem;
 import cn.erhio.stellaris.api.register.builder.block.StBlockBuilder;
 import cn.erhio.stellaris.api.register.builder.block.architecture.ArchitectureBlockBuilder;
 import cn.erhio.stellaris.api.register.builder.block.ore.OreBlockBuilder;
@@ -24,7 +25,6 @@ import com.tterrag.registrate.util.nullness.NonNullBiFunction;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -143,13 +143,14 @@ public class StRegistrate extends AbstractRegistrate<StRegistrate> {
 		}), ToolType.SWORD);
 	}
 
-	public ToolBuilder<DiggerItem> hammer(String name, int durability) {
+	public ToolBuilder<DiggerItem> hammer(String name, Tier tier, int durability) {
 		return new ToolBuilder(item(name, (properties) -> {
-			return new DiggerItem(
-					Tiers.STONE,
-					BlockTags.MINEABLE_WITH_PICKAXE,
-					properties.durability(durability).attributes(DiggerItem.createAttributes(Tiers.STONE, 7.0F, -3.5F))
-			);
+			return new HammerItem(tier, properties.durability(durability)
+					.attributes(DiggerItem.createAttributes(
+							tier,
+							7.0F,
+							-3.5F
+					)));
 		}), ToolType.HAMMER);
 	}
 

@@ -4,6 +4,8 @@ import cn.erhio.stellaris.api.block.BasicBlock;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -54,6 +56,11 @@ public class OreBlock extends BasicBlock {
 		return getDestroyTime(type);
 	}
 
+	@Override
+	public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
+		return 3.0F;
+	}
+
 	/**
 	 * 获取深板岩, 下界矿石或石头的音效
 	 *
@@ -80,9 +87,9 @@ public class OreBlock extends BasicBlock {
 	 */
 	public static float getDestroyTime(OreType type) {
 		if (type.is(OreType.DEEPSLATE)) {
-			return 6.5F;
+			return 4.5F;
 		}
 
-		return 5.0F;
+		return 3.0F;
 	}
 }

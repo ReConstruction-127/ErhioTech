@@ -3,6 +3,7 @@ package cn.erhio.stellaris.common.register.block;
 import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.api.register.builder.block.ore.OreEntry;
 import cn.erhio.stellaris.common.block.ore.OreBlock;
+import cn.erhio.stellaris.common.register.StMaterials;
 import top.matcha.material_core.common.material.MiningLevels;
 
 /**
@@ -18,6 +19,9 @@ public class OreBlocks {
 		// 锡矿石
 		TIN = StApis.REGISTRATE.oreBlock("tin", OreBlock::new)
 				.level(MiningLevels.STONE)
+				.defineRawOre(() -> {
+					return StMaterials.TIN.getRawOre();
+				})
 				.color(0xD8D8D8)
 				.stone(1)
 				.deepslate(2)

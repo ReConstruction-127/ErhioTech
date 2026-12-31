@@ -77,13 +77,13 @@ public class StItems {
 	public static final ItemEntry<BasicItem> DOUGH;
 
 	/**
-     * 老面
-     */
+	 * 老面
+	 */
 	public static final ItemEntry<BasicItem> SOURDOUGH_STARTER;
 
 	/**
-     * 发酵面团
-     */
+	 * 发酵面团
+	 */
 	public static final ItemEntry<BasicItem> FERMENTED_DOUGH;
 
 	static {

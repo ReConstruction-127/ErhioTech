@@ -197,12 +197,21 @@ public class ProcessingEvent {
 	}
 
 	/**
-	 * 仅同步倒计时, 不将产物库存发给客户端
+	 * 读取营火上正在煮灰的罐子
+	 */
+	public static ItemStack boilingPot(CampfireBlockEntity fire) {
+		CompoundTag batch = fire.getPersistentData().getCompound(BOIL);
+		return ItemStack.parseOptional(fire.getLevel().registryAccess(), batch.getCompound("pot"));
+	}
+
+	/**
+	 * 同步倒计时与罐子, 不将产物库存发给客户端
 	 */
 	public static void syncBoil(CampfireBlockEntity fire, CompoundTag data) {
 		if (seconds(fire) > 0) {
 			CompoundTag time = new CompoundTag();
 			time.putInt("remaining", seconds(fire) * 20);
+			time.put("pot", fire.getPersistentData().getCompound(BOIL).getCompound("pot").copy());
 			data.put(BOIL, time);
 		} else {
 			data.remove(BOIL);

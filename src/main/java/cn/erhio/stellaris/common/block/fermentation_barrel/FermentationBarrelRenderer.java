@@ -38,10 +38,11 @@ public class FermentationBarrelRenderer implements BlockEntityRenderer<Fermentat
 		Level level = barrel.getLevel();
 		BlockPos pos = barrel.getBlockPos();
 		FluidStack bath = barrel.bath();
-		if (barrel.getBlockState().getValue(FermentationBarrelBlock.OPEN)) {
+		boolean showItems = barrel.getBlockState().getValue(FermentationBarrelBlock.OPEN) && !barrel.getInput().isEmpty();
+		if (showItems) {
 			float top = WoodenTroughRenderer.surface(bath, FLOOR, DEPTH, BarrelRecipe.CAPACITY);
 			WoodenTroughRenderer.renderItems(items, level, pos, EDGE, FLOOR, top, pose, source, light, overlay, barrel.getInput());
 		}
-		WoodenTroughRenderer.renderFluid(level, pos, bath, EDGE, FLOOR, DEPTH, BarrelRecipe.CAPACITY, pose, source, light);
+		WoodenTroughRenderer.renderFluid(level, pos, bath, EDGE, FLOOR, DEPTH, BarrelRecipe.CAPACITY, showItems, pose, source, light);
 	}
 }

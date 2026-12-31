@@ -41,8 +41,6 @@ public class StRecipeProvider extends RecipeProvider {
 	protected static final String MILLING = "milling/";
 	protected static final String PROCESSING = "processing/";
 	protected static final String PIT_KILN = "pit_kiln/";
-	protected static final String COKE_OVEN = "coke_oven/";
-	protected static final String EARTH_KILN = "earth_kiln/";
 
 	/**
 	 * 同名覆盖原版配方, 保留模组命名空间内的替代配方

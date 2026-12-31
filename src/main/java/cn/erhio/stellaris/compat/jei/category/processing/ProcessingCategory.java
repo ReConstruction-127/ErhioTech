@@ -188,16 +188,14 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 		if (!containers.isEmpty()) {
 			builder.addSlot(RecipeIngredientRole.CATALYST, x[0] - 8, LIQUID_ROW).setStandardSlotBackground().addItemStacks(containers);
 		}
-		IRecipeSlotBuilder ingredient = slot(builder, RecipeIngredientRole.INPUT, x[1]);
-		ingredient.addItemStacks(inputs);
-		boolean offHand = recipe.getTime() == 0 && !recipe.getTool().isEmpty();
-		if (offHand) {
-			hand(ingredient, true);
+		dropped(slot(builder, RecipeIngredientRole.INPUT, x[1])).addItemStacks(inputs);
+		boolean material = recipe.getTime() == 0 && !recipe.getTool().isEmpty();
+		if (material) {
+			dropped(slot(builder, RecipeIngredientRole.INPUT, x[2])).addItemStack(recipe.getTool());
+		} else if (!recipe.getTool().isEmpty()) {
+			tool(builder, recipe, x[3]);
 		}
-		if (!recipe.getTool().isEmpty()) {
-			tool(builder, recipe, x[offHand ? 2 : 3]);
-		}
-		slot(builder, RecipeIngredientRole.CATALYST, x[offHand ? 3 : 2]).addItemStack(FunctionalBlocks.WOODEN_TROUGH.asStack());
+		slot(builder, RecipeIngredientRole.CATALYST, x[material ? 3 : 2]).addItemStack(FunctionalBlocks.WOODEN_TROUGH.asStack());
 		outputs(builder, recipe, x[x.length - 1]);
 		if (recipe.getLiquid() != Fluids.EMPTY) {
 			builder.addSlot(RecipeIngredientRole.OUTPUT, FLUID_CENTER - 8, LIQUID_ROW).setStandardSlotBackground()
@@ -211,7 +209,7 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 	}
 
 	/**
-	 * 副手耗材或过滤工具单独占用一列
+	 * 调釉辅料或过滤工具单独占用一列
 	 */
 	static int[] columns(ProcessingRecipe recipe) {
 		return recipe.getTool().isEmpty() ? FOUR_COLUMNS : FIVE_COLUMNS;
@@ -249,9 +247,17 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 		ItemStack tool = recipe.getTool();
 		if (!tool.isEmpty()) {
 			RecipeIngredientRole role = tool.isDamageableItem() ? RecipeIngredientRole.CATALYST : RecipeIngredientRole.INPUT;
-			boolean offHand = recipe.getAction().equals("trough") && recipe.getTime() == 0;
-			hand(slot(builder, role, center), !offHand).addItemStack(tool);
+			hand(slot(builder, role, center), true).addItemStack(tool);
 		}
+	}
+
+	/**
+	 * 标明需要丢入木槽的原料
+	 */
+	private static IRecipeSlotBuilder dropped(IRecipeSlotBuilder slot) {
+		return slot.addRichTooltipCallback((view, tooltip) -> {
+			tooltip.add(Component.translatable(StTranKeys.PROCESSING_DROP_TROUGH).withStyle(ChatFormatting.GOLD));
+		});
 	}
 
 	/**

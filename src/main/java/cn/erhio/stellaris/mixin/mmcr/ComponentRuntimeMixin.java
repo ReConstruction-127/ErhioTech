@@ -42,7 +42,7 @@ public abstract class ComponentRuntimeMixin implements MultiblockRecipeLogic.Mod
 	 * 仅参数变化时刷新搜索缓存, 不影响其他控制器
 	 */
 	@Override
-	public void unlit_stellaris$update(long count, double speed, double energy) {
+	public void stellaris$update(long count, double speed, double energy) {
 		if (count == unlit_stellaris$count && speed == unlit_stellaris$speed && energy == unlit_stellaris$energy) {
 			return;
 		}
@@ -59,7 +59,7 @@ public abstract class ComponentRuntimeMixin implements MultiblockRecipeLogic.Mod
 	 * 结构或升级变化后也要保留机器自身的修正
 	 */
 	@Inject(method = "rebuildModifierList", at = @At("RETURN"))
-	private void unlit_stellaris$appendModifiers(CallbackInfo callback) {
+	private void stellaris$appendModifiers(CallbackInfo callback) {
 		if (unlit_stellaris$modifiers.isEmpty()) {
 			return;
 		}

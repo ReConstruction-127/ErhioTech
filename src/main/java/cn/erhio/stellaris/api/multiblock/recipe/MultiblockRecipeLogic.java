@@ -69,7 +69,7 @@ public class MultiblockRecipeLogic {
 				count = Math.clamp(dynamicParallel.applyAsLong(context), 1L, parallel.longValue());
 			}
 			ModifierAccess access = (ModifierAccess) (Object) controller.componentRuntime();
-			access.unlit_stellaris$update(count, factor(speed, context, "speed"), factor(energy, context, "energy"));
+			access.stellaris$update(count, factor(speed, context, "speed"), factor(energy, context, "energy"));
 		}
 	}
 
@@ -108,6 +108,6 @@ public class MultiblockRecipeLogic {
 		/**
 		 * 更新本控制器独有的加工参数
 		 */
-		void unlit_stellaris$update(long count, double speed, double energy);
+		void stellaris$update(long count, double speed, double energy);
 	}
 }

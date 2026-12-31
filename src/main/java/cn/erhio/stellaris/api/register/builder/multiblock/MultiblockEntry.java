@@ -1,6 +1,8 @@
 package cn.erhio.stellaris.api.register.builder.multiblock;
 
 import cn.erhio.stellaris.api.data.recipe.builder.multiblock.MultiblockRecipeBuilder;
+import cn.erhio.stellaris.api.multiblock.recipe.MultiblockRecipeState;
+import cn.howxu.mmcr.internal.tile.MachineControllerBlockEntity;
 import cn.howxu.mmcr.publicapi.machine.MachineDraft;
 import cn.howxu.mmcr.publicapi.structure.StructureDraft;
 import cn.howxu.mmcr.registry.ModBlocks;
@@ -100,6 +102,16 @@ public class MultiblockEntry {
 	 */
 	public Block getController() {
 		return ModBlocks.controllerFor(id).get();
+	}
+
+	/**
+	 * 读取本机控制器状态, 防止误用其他机器的实例
+	 */
+	public MultiblockRecipeState state(MachineControllerBlockEntity controller) {
+		if (!id.equals(controller.machineId())) {
+			throw new IllegalArgumentException("Expected " + id + ", got " + controller.machineId());
+		}
+		return new MultiblockRecipeState(controller);
 	}
 
 	/**

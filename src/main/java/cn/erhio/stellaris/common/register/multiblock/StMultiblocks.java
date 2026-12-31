@@ -61,7 +61,9 @@ public class StMultiblocks {
 
 		EARTH_KILN = StApis.REGISTRATE.multiblock("earth_kiln")
 				.controller(StApis.loadVanilla("block/mud_bricks"))
-				.recipePool(StApis.loadVanilla("smoking"))
+				.recipeLogic((recipe) -> {
+					recipe.pool(StApis.loadVanilla("smoking"));
+				})
 				.port(StPorts.EARTH_KILN_BUS, 2, 4)
 				.port(StPorts.FUEL_INPUT_PORT, 1, 1)
 				.pattern((pattern) -> {

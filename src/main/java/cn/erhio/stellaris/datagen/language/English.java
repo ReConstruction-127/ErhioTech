@@ -27,6 +27,7 @@ public class English {
 		addJade(provider);
 		provider.add(StTranKeys.PROCESSING_MAIN, "Main");
 		provider.add(StTranKeys.PROCESSING_OFF, "Off");
+		provider.add(StTranKeys.PROCESSING_DROP_TROUGH, "Drop into the wooden trough");
 		provider.add(StTranKeys.PROCESSING_HOLD_MAIN, "Hold in your main hand");
 		provider.add(StTranKeys.PROCESSING_HOLD_OFF, "Hold in your off hand");
 		provider.add(StTranKeys.PROCESSING_ADD, "Add");
@@ -160,7 +161,7 @@ public class English {
 	 * @param provider 英文语言文件生成器
 	 */
 	private static void addMessage(EnglishLangProvider provider) {
-		provider.add(StTranKeys.CAMPFIRE_ASH, "Wood ash %s/%s");
+		provider.add(StTranKeys.CAMPFIRE_ASH, "Limit %s");
 		provider.add(StTranKeys.CAMPFIRE_COLLECT, "Sneak and right-click with an empty hand to collect");
 		provider.add(StTranKeys.MESSAGE_NEEDS_FUEL, "Add fuel before relighting the campfire.");
 		provider.add(StTranKeys.MESSAGE_TOO_HOT, "This fluid is too HOT!");
@@ -189,10 +190,7 @@ public class English {
 	 * 添加坑窑状态与整窑用料提示
 	 */
 	private static void addPitKiln(EnglishLangProvider provider) {
-		provider.add(StTranKeys.PIT_KILN_CONTENTS, "Pieces %s/%s  Bedding %s/%s  Fuel %s/%s");
 		provider.add(StTranKeys.PIT_KILN_MISSING, "Missing batch. Sneak and right-click empty-handed to unload.");
-		provider.add(StTranKeys.PIT_KILN_READY, "Ready to light");
-		provider.add(StTranKeys.PIT_KILN_FINISHED, "%s fired. Right-click with an empty hand.");
 		provider.add(StTranKeys.PIT_KILN_BATCH, "1–%s · %s s · %s °C");
 	}
 }

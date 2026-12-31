@@ -57,6 +57,9 @@ public class MultiblockRecipeBuilder implements IRecipeBuilderSugar<MultiblockRe
 		return this;
 	}
 
+	/**
+     * 使用机器注册项指定配方池
+     */
 	public MultiblockRecipeBuilder recipePool(MultiblockEntry pool) {
 		return recipePool(pool.getId());
 	}
@@ -70,7 +73,7 @@ public class MultiblockRecipeBuilder implements IRecipeBuilderSugar<MultiblockRe
 	}
 
 	public MultiblockRecipeBuilder durationSeconds(int seconds) {
-		return duration(20 * seconds);
+		return duration(Math.multiplyExact(20, seconds));
 	}
 
 	/**
@@ -82,7 +85,7 @@ public class MultiblockRecipeBuilder implements IRecipeBuilderSugar<MultiblockRe
 	}
 
 	/**
-	 * 设置最大并行线程数
+	 * 限制本配方可占用的线程数
 	 */
 	public MultiblockRecipeBuilder maxThreads(int maxThreads) {
 		delegate.maxThreads(maxThreads);

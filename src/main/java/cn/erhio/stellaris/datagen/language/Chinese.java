@@ -48,6 +48,7 @@ public class Chinese {
 		addJade(provider);
 		provider.add(StTranKeys.PROCESSING_MAIN, "主手");
 		provider.add(StTranKeys.PROCESSING_OFF, "副手");
+		provider.add(StTranKeys.PROCESSING_DROP_TROUGH, "丢入木槽");
 		provider.add(StTranKeys.PROCESSING_HOLD_MAIN, "放在主手");
 		provider.add(StTranKeys.PROCESSING_HOLD_OFF, "放在副手");
 		provider.add(StTranKeys.PROCESSING_ADD, "投料");
@@ -397,7 +398,7 @@ public class Chinese {
 	 * @param provider 中文语言文件生成器
 	 */
 	private static void addMessage(ChineseLangProvider provider) {
-		provider.add(StTranKeys.CAMPFIRE_ASH, "草木灰 %s/%s");
+		provider.add(StTranKeys.CAMPFIRE_ASH, "上限 %s");
 		provider.add(StTranKeys.CAMPFIRE_COLLECT, "潜行空手右击收灰");
 		provider.add(StTranKeys.MESSAGE_NEEDS_FUEL, "请先给营火添加燃料");
 		provider.add(StTranKeys.MESSAGE_TOO_HOT, "这个流体太热了!");
@@ -426,10 +427,7 @@ public class Chinese {
 	 * 添加坑窑状态与整窑用料提示
 	 */
 	private static void addPitKiln(ChineseLangProvider provider) {
-		provider.add(StTranKeys.PIT_KILN_CONTENTS, "原料 %s/%s  铺底 %s/%s  燃料 %s/%s");
 		provider.add(StTranKeys.PIT_KILN_MISSING, "方案失效，潜行空手右击取回材料");
-		provider.add(StTranKeys.PIT_KILN_READY, "已备好，可以点火");
-		provider.add(StTranKeys.PIT_KILN_FINISHED, "已烧成 %s 件，空手右击领取");
 		provider.add(StTranKeys.PIT_KILN_BATCH, "每窑 1～%s 件 · %s 秒 · %s °C");
 	}
 }

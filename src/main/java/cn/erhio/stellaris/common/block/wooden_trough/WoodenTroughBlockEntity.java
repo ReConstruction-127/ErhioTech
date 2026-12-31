@@ -22,6 +22,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
@@ -33,10 +34,15 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 原料入槽时锁定本批产物, 完工后先取固体再排液
@@ -55,6 +61,7 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	private final IFluidHandler fluidHandler = new WoodenTroughFluidHandler(this);
 
 	private Fluid nextBath = Fluids.EMPTY;
+	@Getter
 	private int remaining;
 	@Getter
 	private ItemStack input = ItemStack.EMPTY;
@@ -107,7 +114,7 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	}
 
 	/**
-	 * 服务端一次只执行取物, 过滤, 转液或开工中的一项
+	 * 服务端一次只执行取物, 过滤或转液中的一项
 	 */
 	public void interact(Player player, InteractionHand hand) {
 		ItemStack held = player.getItemInHand(hand);
@@ -130,8 +137,6 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 				exchange(player, hand, held, tank);
 			} else if (held.isEmpty() && hand == InteractionHand.MAIN_HAND && isContainer(player.getOffhandItem())) {
 				exchange(player, InteractionHand.OFF_HAND, player.getOffhandItem(), tank);
-			} else if (!held.isEmpty()) {
-				start(player, hand, held);
 			}
 			markDirtyAndUpdate();
 		}
@@ -277,42 +282,100 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	}
 
 	/**
-	 * 即时调釉消耗副手细灰, 浸取只在结束时用筛
+	 * 只检查槽壁内的掉落物, 优先匹配材料齐全的双料配方
 	 */
-	private void start(Player player, InteractionHand hand, ItemStack held) {
-		ItemStack other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-		for (ProcessingRecipe recipe : ProcessingRecipe.forAction(level, "trough")) {
-			if (!recipe.getBath().test(tank.getFluid()) || recipe.getAmount() > tank.getFluidAmount()
-					|| !recipe.getIngredient().test(held) || held.getCount() < recipe.getCount()) {
-				continue;
-			}
-			ItemStack tool = recipe.getTool();
-			if (recipe.getTime() == 0 && !tool.isEmpty()) {
-				if (!other.is(tool.getItem()) || other.getCount() < tool.getCount()) {
-					continue;
-				}
-				other.consume(tool.getCount(), player);
-			} else {
-				filter = tool.copy();
-			}
-			input = held.copyWithCount(recipe.getCount());
-			held.consume(recipe.getCount(), player);
-			remaining = recipe.getTime();
-			result = recipe.getResult().copy();
-			extra = recipe.getSecondary().copy();
-			nextBath = recipe.getLiquid();
-			if (nextBath == Fluids.EMPTY) {
-				tank.drain(recipe.getAmount(), IFluidHandler.FluidAction.EXECUTE);
-				clearEmpty();
-				if (!tank.isEmpty()) {
-					nextBath = tank.getFluid().getFluid();
-				}
-			}
-			if (remaining == 0 && filter.isEmpty()) {
-				finish();
-			}
+	private void collect(Level level, BlockPos pos) {
+		AABB inside = new AABB(0.125D, 0.125D, 0.125D, 0.875D, 0.75D, 0.875D).move(pos);
+		List<ItemEntity> drops = level.getEntitiesOfClass(ItemEntity.class, inside, (item) -> {
+			return item.isAlive() && inside.contains(item.position());
+		});
+		if (drops.isEmpty()) {
 			return;
 		}
+		List<ProcessingRecipe> recipes = ProcessingRecipe.forAction(level, "trough");
+		recipes.sort((first, second) -> {
+			return Boolean.compare(needsMaterial(second), needsMaterial(first));
+		});
+		for (ProcessingRecipe recipe : recipes) {
+			if (recipe.getAmount() > tank.getFluidAmount() || !recipe.getBath().test(tank.getFluid())) {
+				continue;
+			}
+			for (ItemEntity drop : drops) {
+				ItemStack stack = drop.getItem();
+				if (recipe.getIngredient().test(stack) && start(recipe, drops, stack)) {
+					markDirtyAndUpdate();
+					return;
+				}
+			}
+		}
+	}
+
+	/**
+	 * 即时配方消耗辅料, 计时配方完成后才使用过滤工具
+	 */
+	private static boolean needsMaterial(ProcessingRecipe recipe) {
+		return recipe.getTime() == 0 && !recipe.getTool().isEmpty();
+	}
+
+	/**
+	 * 合计多份掉落物, 材料不足时不扣除任何物品
+	 */
+	private static boolean reserve(List<ItemEntity> drops, Map<ItemEntity, Integer> taken, ItemStack sample, int count) {
+		for (ItemEntity drop : drops) {
+			ItemStack stack = drop.getItem();
+			if (!ItemStack.isSameItemSameComponents(stack, sample)) {
+				continue;
+			}
+			int used = taken.getOrDefault(drop, 0);
+			int amount = Math.min(count, stack.getCount() - used);
+			taken.put(drop, used + amount);
+			count -= amount;
+			if (count == 0) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * 扣除一批原料并锁定配方产物
+	 */
+	private boolean start(ProcessingRecipe recipe, List<ItemEntity> drops, ItemStack stack) {
+		Map<ItemEntity, Integer> taken = new LinkedHashMap<>();
+		if (!reserve(drops, taken, stack, recipe.getCount())) {
+			return false;
+		}
+		ItemStack tool = recipe.getTool();
+		if (needsMaterial(recipe) && !reserve(drops, taken, tool, tool.getCount())) {
+			return false;
+		}
+		input = stack.copyWithCount(recipe.getCount());
+		filter = needsMaterial(recipe) ? ItemStack.EMPTY : tool.copy();
+		for (Map.Entry<ItemEntity, Integer> entry : taken.entrySet()) {
+			ItemEntity drop = entry.getKey();
+			ItemStack original = drop.getItem();
+			int left = original.getCount() - entry.getValue();
+			if (left == 0) {
+				drop.discard();
+			} else {
+				drop.setItem(original.copyWithCount(left));
+			}
+		}
+		remaining = recipe.getTime();
+		result = recipe.getResult().copy();
+		extra = recipe.getSecondary().copy();
+		nextBath = recipe.getLiquid();
+		if (nextBath == Fluids.EMPTY) {
+			tank.drain(recipe.getAmount(), IFluidHandler.FluidAction.EXECUTE);
+			clearEmpty();
+			if (!tank.isEmpty()) {
+				nextBath = tank.getFluid().getFluid();
+			}
+		}
+		if (remaining == 0 && filter.isEmpty()) {
+			finish();
+		}
+		return true;
 	}
 
 	/**
@@ -335,6 +398,9 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	@Override
 	public void serverTick(Level level, BlockPos pos, BlockState state, WoodenTroughBlockEntity entity) {
 		if (remaining <= 0) {
+			if (!busy() && !tank.isEmpty() && level.getGameTime() % 4 == 0) {
+				collect(level, pos);
+			}
 			return;
 		}
 		remaining--;
@@ -349,7 +415,7 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 	}
 
 	/**
-	 * 右击与 Jade 共用的槽内状态
+	 * 右击时显示槽内状态
 	 */
 	public Component getStatus() {
 		FluidStack fluid = tank.getFluid();

@@ -14,7 +14,7 @@ item_ids:
 
 ## Ash glaze
 
-Pour a pot of water into a [wooden trough](wooden_trough.md). Hold a clay ball in your main hand and fine wood ash in your off hand. Right-click the trough to mix one of each with 250 mB of water. Collect two ash glaze with an empty hand. One pot of water makes four batches.
+Pour a pot of water into a [wooden trough](wooden_trough.md). Drop a clay ball into the trough, then drop in one fine wood ash. Each batch uses 250 mB of water. Dropping in two fine wood ash before the clay starts a lye batch instead. Collect two ash glaze with an empty hand. One pot of water makes four batches.
 
 Hold glaze in your main hand and an empty ceramic pot in your off hand. Right-click a knapping surface. Fire the coated pot alongside dry pottery in a [pit kiln](pit_kiln.md). A glazed pot holds 1,000 mB and withstands up to 1,000 K.
 

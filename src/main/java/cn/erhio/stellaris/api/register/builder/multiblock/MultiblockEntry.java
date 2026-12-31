@@ -1,5 +1,6 @@
 package cn.erhio.stellaris.api.register.builder.multiblock;
 
+import cn.erhio.stellaris.api.data.recipe.builder.multiblock.MultiblockRecipeBuilder;
 import cn.howxu.mmcr.publicapi.machine.MachineDraft;
 import cn.howxu.mmcr.publicapi.structure.StructureDraft;
 import cn.howxu.mmcr.registry.ModBlocks;
@@ -84,6 +85,11 @@ public class MultiblockEntry {
 	 * @param entry 机器注册项
 	 */
 	public static void add(MultiblockEntry entry) {
+		for (MultiblockEntry registered : ENTRIES) {
+			if (registered.id.equals(entry.id)) {
+				throw new IllegalArgumentException("Duplicate multiblock: " + entry.id);
+			}
+		}
 		ENTRIES.add(entry);
 	}
 
@@ -96,10 +102,23 @@ public class MultiblockEntry {
 		return ModBlocks.controllerFor(id).get();
 	}
 
+	/**
+     * 为本机创建配方, 自动绑定目录和配方池
+     */
+	public MultiblockRecipeBuilder recipe(String path) {
+		return MultiblockRecipeBuilder.create(id.withSuffix("/" + path)).recipePool(this);
+	}
+
+	/**
+     * 获取控制器物品
+     */
 	public Item getControllerItem() {
 		return getController().asItem();
 	}
 
+	/**
+     * 获取控制器物品堆叠
+     */
 	public ItemStack getControllerStack() {
 		return getControllerItem().getDefaultInstance();
 	}

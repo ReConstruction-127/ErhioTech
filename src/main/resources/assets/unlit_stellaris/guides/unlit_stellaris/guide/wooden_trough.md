@@ -33,7 +33,7 @@ item_ids:
 
 Right-click an empty trough with a water bucket or a water-filled ceramic or glazed pot to add 1,000 mB. Buckets and both kinds of pot can draw a full batch of water, wood ash lye, bark tanning liquor or waste. You can pour water and either fresh bath back into an empty trough. The trough accepts fluids used by its current recipes. If a recipe uses a fluid tag, you can fill the trough with a standard bucket of any matching fluid. Check JEI for the available fluids.
 
-Right-click with the entire batch of ingredients. You can leave while it soaks. Right-click to see the time left. Collect solids with an empty hand before drawing 1,000 mB with an empty bucket or pot. Smaller amounts cannot be drawn.
+Drop the ingredients into the trough, all at once or in several stacks. Processing starts when a full batch is present. Extra items stay in the trough until you collect the finished batch. You can leave while it soaks. Right-click to see the time left. Collect solids with an empty hand before drawing 1,000 mB with an empty bucket or pot. Smaller amounts cannot be drawn.
 
 <RecipeFor id="unlit_stellaris:wooden_trough"></RecipeFor>
 

@@ -1,7 +1,6 @@
 package cn.erhio.stellaris.common.register.multiblock;
 
 import cn.erhio.stellaris.api.StApis;
-import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.api.register.builder.multiblock.MultiblockEntry;
 import cn.erhio.stellaris.common.register.StCreativeTabs;
 import cn.erhio.stellaris.common.register.block.ArchitectureBlocks;
@@ -32,103 +31,70 @@ public class StMultiblocks {
 	static {
 		// 焦炉
 		COKE_OVEN = StApis.REGISTRATE.multiblock("coke_oven")
-				.machine((draft) -> {
-					draft.displayNameKey(StTranKeys.machine(StApis.loadResource("coke_oven")));
-					draft.recipePool(StApis.loadResource("coke_oven"));
-					draft.appearance((appearance) -> {
-						appearance.controllerBaseTexture(StApis.loadMachine("coke_oven/bricks"));
-						appearance.controllerIdleOverlayTexture(StApis.loadMachine("coke_oven/off"));
-						appearance.controllerActiveOverlayTexture(StApis.loadMachine("coke_oven/on"));
-					});
-					draft.controller((controller) -> {
-						controller.frontTexture(StApis.loadMachine("coke_oven/off"));
-					});
-				})
-				.structure((draft) -> {
-					draft.fullStructure((structure) -> {
-						structure.ports((builder) -> {
-							builder.range("coke_oven_bus", 2, 7);
-						});
-						structure.pattern((pattern) -> {
-							pattern.layer("XXX", "AAA", "BXD", "BED", "FGH")
-									.layer("XXX", "A A", "XXX", "I I", "J J")
-									.layer("XXX", "ACA", "KXL", "KEL", "MGN")
-									.where('X', BlockConditions.block(ArchitectureBlocks.COKE_OVEN_BRICKS.get()))
-									.where('A', BlockConditions.any(
-											BlockConditions.block(ArchitectureBlocks.COKE_OVEN_BRICKS.get()),
-											BlockConditions.port(StPorts.COKE_OVEN_BUS.getBlockId())
-									))
-									.where('B', BlockConditions.blockState(cokeOvenWallState(WallSide.TALL, WallSide.NONE, WallSide.TALL, WallSide.NONE, true)))
-									.where('D', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.NONE, WallSide.TALL, WallSide.TALL, true)))
-									.where('E', BlockConditions.blockState(cokeOvenWallState(WallSide.TALL, WallSide.NONE, WallSide.NONE, WallSide.TALL, false)))
-									.where('F', BlockConditions.blockState(cokeOvenWallState(WallSide.LOW, WallSide.NONE, WallSide.LOW, WallSide.NONE, true)))
-									.where('G', BlockConditions.blockState(cokeOvenWallState(WallSide.LOW, WallSide.NONE, WallSide.NONE, WallSide.LOW, false)))
-									.where('H', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.NONE, WallSide.LOW, WallSide.LOW, true)))
-									.where('I', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.TALL, WallSide.TALL, WallSide.NONE, false)))
-									.where('J', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.LOW, WallSide.LOW, WallSide.NONE, false)))
-									.where('K', BlockConditions.blockState(cokeOvenWallState(WallSide.TALL, WallSide.TALL, WallSide.NONE, WallSide.NONE, true)))
-									.where('L', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.TALL, WallSide.NONE, WallSide.TALL, true)))
-									.where('M', BlockConditions.blockState(cokeOvenWallState(WallSide.LOW, WallSide.LOW, WallSide.NONE, WallSide.NONE, true)))
-									.where('N', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.LOW, WallSide.NONE, WallSide.LOW, true)))
-									.controller('C');
-						});
-					});
+				.controller(StApis.loadMachine("coke_oven/bricks"))
+				.port(StPorts.COKE_OVEN_BUS, 2, 7)
+				.pattern((pattern) -> {
+					pattern.layer("XXX", "AAA", "BXD", "BED", "FGH")
+							.layer("XXX", "A A", "XXX", "I I", "J J")
+							.layer("XXX", "ACA", "KXL", "KEL", "MGN")
+							.where('X', BlockConditions.block(ArchitectureBlocks.COKE_OVEN_BRICKS.get()))
+							.where('A', BlockConditions.any(
+									BlockConditions.block(ArchitectureBlocks.COKE_OVEN_BRICKS.get()),
+									BlockConditions.port(StPorts.COKE_OVEN_BUS.getBlockId())
+							))
+							.where('B', BlockConditions.blockState(cokeOvenWallState(WallSide.TALL, WallSide.NONE, WallSide.TALL, WallSide.NONE, true)))
+							.where('D', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.NONE, WallSide.TALL, WallSide.TALL, true)))
+							.where('E', BlockConditions.blockState(cokeOvenWallState(WallSide.TALL, WallSide.NONE, WallSide.NONE, WallSide.TALL, false)))
+							.where('F', BlockConditions.blockState(cokeOvenWallState(WallSide.LOW, WallSide.NONE, WallSide.LOW, WallSide.NONE, true)))
+							.where('G', BlockConditions.blockState(cokeOvenWallState(WallSide.LOW, WallSide.NONE, WallSide.NONE, WallSide.LOW, false)))
+							.where('H', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.NONE, WallSide.LOW, WallSide.LOW, true)))
+							.where('I', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.TALL, WallSide.TALL, WallSide.NONE, false)))
+							.where('J', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.LOW, WallSide.LOW, WallSide.NONE, false)))
+							.where('K', BlockConditions.blockState(cokeOvenWallState(WallSide.TALL, WallSide.TALL, WallSide.NONE, WallSide.NONE, true)))
+							.where('L', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.TALL, WallSide.NONE, WallSide.TALL, true)))
+							.where('M', BlockConditions.blockState(cokeOvenWallState(WallSide.LOW, WallSide.LOW, WallSide.NONE, WallSide.NONE, true)))
+							.where('N', BlockConditions.blockState(cokeOvenWallState(WallSide.NONE, WallSide.LOW, WallSide.NONE, WallSide.LOW, true)))
+							.controller('C');
 				})
 				.tab(StCreativeTabs.MACHINES.getKey())
 				.register();
 
 		EARTH_KILN = StApis.REGISTRATE.multiblock("earth_kiln")
-				.machine((draft) -> {
-					draft.displayNameKey(StTranKeys.machine(StApis.loadResource("earth_kiln")));
-					draft.recipePool(
-							StApis.loadResource("earth_kiln"),
-							StApis.loadVanilla("smoking")
-					);
-					draft.appearance((appearance) -> {
-						appearance.controllerBaseTexture(StApis.loadVanilla("block/mud_bricks"));
-						appearance.controllerIdleOverlayTexture(StApis.loadMachine("earth_kiln/off"));
-						appearance.controllerActiveOverlayTexture(StApis.loadMachine("earth_kiln/on"));
-					});
-					draft.controller((controller) -> {
-						controller.frontTexture(StApis.loadMachine("earth_kiln/off"));
-					});
-				})
-				.structure((draft) -> {
-					draft.fullStructure((structure) -> {
-						structure.ports((builder) -> {
-							builder.range("earth_kiln_bus", 2, 4);
-							builder.range("fuel_input_port", 1, 1);
-						});
-						structure.pattern((pattern) -> {
-							pattern.layer("XAX", "BDE", "FGH", "   ")
-									.layer("XAX", "I I", "JAK", " L ")
-									.layer("XAX", "MCN", "JAK", " L ")
-									.where('X', BlockConditions.any(
-											BlockConditions.block(Blocks.MUD_BRICKS),
-											BlockConditions.port(StPorts.EARTH_KILN_BUS.getBlockId()),
-											BlockConditions.port(StPorts.FUEL_INPUT_PORT.getBlockId())
-									))
-									.where('A', BlockConditions.block(Blocks.MUD_BRICKS))
-									.where('B', BlockConditions.blockState(earthKilnWallState(WallSide.TALL, WallSide.NONE, WallSide.TALL, WallSide.NONE, true)))
-									.where('D', BlockConditions.blockState(earthKilnWallState(WallSide.TALL, WallSide.NONE, WallSide.NONE, WallSide.TALL, false)))
-									.where('E', BlockConditions.blockState(earthKilnWallState(WallSide.NONE, WallSide.NONE, WallSide.TALL, WallSide.TALL, true)))
-									.where('F', BlockConditions.blockState(earthKilnStairState(Direction.SOUTH, StairsShape.OUTER_LEFT)))
-									.where('G', BlockConditions.blockState(earthKilnStairState(Direction.SOUTH, StairsShape.STRAIGHT)))
-									.where('H', BlockConditions.blockState(earthKilnStairState(Direction.SOUTH, StairsShape.OUTER_RIGHT)))
-									.where('I', BlockConditions.blockState(earthKilnWallState(WallSide.NONE, WallSide.TALL, WallSide.TALL, WallSide.NONE, false)))
-									.where('J', BlockConditions.blockState(earthKilnStairState(Direction.EAST, StairsShape.STRAIGHT)))
-									.where('K', BlockConditions.blockState(earthKilnStairState(Direction.WEST, StairsShape.STRAIGHT)))
-									.where('L', BlockConditions.blockState(Blocks.MUD_BRICK_SLAB.defaultBlockState()))
-									.where('M', BlockConditions.blockState(earthKilnWallState(WallSide.TALL, WallSide.TALL, WallSide.NONE, WallSide.NONE, true)))
-									.where('N', BlockConditions.blockState(earthKilnWallState(WallSide.NONE, WallSide.TALL, WallSide.NONE, WallSide.TALL, true)))
-									.controller('C');
-						});
-					});
+				.controller(StApis.loadVanilla("block/mud_bricks"))
+				.recipePool(StApis.loadVanilla("smoking"))
+				.port(StPorts.EARTH_KILN_BUS, 2, 4)
+				.port(StPorts.FUEL_INPUT_PORT, 1, 1)
+				.pattern((pattern) -> {
+					pattern.layer("XAX", "BDE", "FGH", "   ")
+							.layer("XAX", "I I", "JAK", " L ")
+							.layer("XAX", "MCN", "JAK", " L ")
+							.where('X', BlockConditions.any(
+									BlockConditions.block(Blocks.MUD_BRICKS),
+									BlockConditions.port(StPorts.EARTH_KILN_BUS.getBlockId()),
+									BlockConditions.port(StPorts.FUEL_INPUT_PORT.getBlockId())
+							))
+							.where('A', BlockConditions.block(Blocks.MUD_BRICKS))
+							.where('B', BlockConditions.blockState(earthKilnWallState(WallSide.TALL, WallSide.NONE, WallSide.TALL, WallSide.NONE, true)))
+							.where('D', BlockConditions.blockState(earthKilnWallState(WallSide.TALL, WallSide.NONE, WallSide.NONE, WallSide.TALL, false)))
+							.where('E', BlockConditions.blockState(earthKilnWallState(WallSide.NONE, WallSide.NONE, WallSide.TALL, WallSide.TALL, true)))
+							.where('F', BlockConditions.blockState(earthKilnStairState(Direction.SOUTH, StairsShape.OUTER_LEFT)))
+							.where('G', BlockConditions.blockState(earthKilnStairState(Direction.SOUTH, StairsShape.STRAIGHT)))
+							.where('H', BlockConditions.blockState(earthKilnStairState(Direction.SOUTH, StairsShape.OUTER_RIGHT)))
+							.where('I', BlockConditions.blockState(earthKilnWallState(WallSide.NONE, WallSide.TALL, WallSide.TALL, WallSide.NONE, false)))
+							.where('J', BlockConditions.blockState(earthKilnStairState(Direction.EAST, StairsShape.STRAIGHT)))
+							.where('K', BlockConditions.blockState(earthKilnStairState(Direction.WEST, StairsShape.STRAIGHT)))
+							.where('L', BlockConditions.blockState(Blocks.MUD_BRICK_SLAB.defaultBlockState()))
+							.where('M', BlockConditions.blockState(earthKilnWallState(WallSide.TALL, WallSide.TALL, WallSide.NONE, WallSide.NONE, true)))
+							.where('N', BlockConditions.blockState(earthKilnWallState(WallSide.NONE, WallSide.TALL, WallSide.NONE, WallSide.TALL, true)))
+							.controller('C');
 				})
 				.tab(StCreativeTabs.MACHINES.getKey())
 				.register();
 	}
 
+	/**
+     * 加载多方块定义, 结构仍在注册事件内解析
+     */
 	public static void init() {
 	}
 

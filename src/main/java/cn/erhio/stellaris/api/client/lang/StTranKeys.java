@@ -36,6 +36,7 @@ public class StTranKeys {
 	public static final String
 			PROCESSING_MAIN,
 			PROCESSING_OFF,
+			PROCESSING_DROP_TROUGH,
 			PROCESSING_HOLD_MAIN,
 			PROCESSING_HOLD_OFF,
 			PROCESSING_ADD,
@@ -86,10 +87,7 @@ public class StTranKeys {
 			KNAPPING_JEI;
 
 	public static final String
-			PIT_KILN_CONTENTS,
 			PIT_KILN_MISSING,
-			PIT_KILN_READY,
-			PIT_KILN_FINISHED,
 			PIT_KILN_BATCH;
 
 	public static final String
@@ -145,6 +143,7 @@ public class StTranKeys {
 
 		PROCESSING_MAIN = processing("main");
 		PROCESSING_OFF = processing("off");
+		PROCESSING_DROP_TROUGH = processing("drop_trough");
 		PROCESSING_HOLD_MAIN = processing("hold_main");
 		PROCESSING_HOLD_OFF = processing("hold_off");
 		PROCESSING_ADD = processing("add");
@@ -190,10 +189,7 @@ public class StTranKeys {
 		KNAPPING_BROKEN = langKey("knapping", "broken");
 		KNAPPING_JEI = langKey("knapping", "jei");
 
-		PIT_KILN_CONTENTS = langKey("pit_kiln", "contents");
 		PIT_KILN_MISSING = langKey("pit_kiln", "missing");
-		PIT_KILN_READY = langKey("pit_kiln", "ready");
-		PIT_KILN_FINISHED = langKey("pit_kiln", "finished");
 		PIT_KILN_BATCH = langKey("pit_kiln", "batch");
 	}
 

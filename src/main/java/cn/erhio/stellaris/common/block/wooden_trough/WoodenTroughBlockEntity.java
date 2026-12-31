@@ -56,9 +56,13 @@ public class WoodenTroughBlockEntity extends BasicBlockEntity implements ITickab
 
 	private Fluid nextBath = Fluids.EMPTY;
 	private int remaining;
+	@Getter
 	private ItemStack input = ItemStack.EMPTY;
+	@Getter
 	private ItemStack filter = ItemStack.EMPTY;
+	@Getter
 	private ItemStack result = ItemStack.EMPTY;
+	@Getter
 	private ItemStack extra = ItemStack.EMPTY;
 
 	/**

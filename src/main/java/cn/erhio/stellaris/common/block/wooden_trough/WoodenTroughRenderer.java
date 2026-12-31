@@ -2,46 +2,78 @@ package cn.erhio.stellaris.common.block.wooden_trough;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.textures.FluidSpriteCache;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * 按槽内浴液直接绘制液面
+ * 按槽内浴液绘制液面与浴中物品
  */
 public class WoodenTroughRenderer implements BlockEntityRenderer<WoodenTroughBlockEntity> {
+	/**
+	 * 木槽内壁边距, 槽底高度与满槽液深
+	 */
 	private static final float EDGE = 2.0F / 16.0F;
 	private static final float FLOOR = 2.0F / 16.0F;
 	private static final float DEPTH = 8.0F / 16.0F;
+	private static final float ITEM_SCALE = 0.28F;
+	private static final float ITEM_TILT = 26.0F;
+	private static final float ITEM_LIFT = 0.05F;
+	private static final int ITEM_LIMIT = 8;
+	private final ItemRenderer items;
 
 	/**
-	 * 渲染器只读取槽内浴液, 不依赖额外上下文
+	 * 渲染器只读取槽内浴液与物品
 	 */
 	public WoodenTroughRenderer(BlockEntityRendererProvider.Context context) {
+		items = context.getItemRenderer();
 	}
 
 	/**
-	 * 液面高度随液量线性升高, 贴图与染色取自流体自身
+	 * 先画物品再盖液面, 让没入液面的部分被液面裁掉
 	 */
 	@Override
 	public void render(WoodenTroughBlockEntity trough, float partialTick, PoseStack pose, MultiBufferSource source, int light, int overlay) {
-		renderFluid(trough.getLevel(), trough.getBlockPos(), trough.bath(), pose, source, light);
+		Level level = trough.getLevel();
+		BlockPos pos = trough.getBlockPos();
+		FluidStack bath = trough.bath();
+		float top = surface(bath, FLOOR, DEPTH, WoodenTroughBlockEntity.CAPACITY);
+		boolean done = trough.getInput().isEmpty();
+		ItemStack first = done ? trough.getResult() : trough.getInput();
+		ItemStack second = done ? trough.getExtra() : trough.getFilter();
+		renderItems(items, level, pos, EDGE, FLOOR, top, pose, source, light, overlay, first, second);
+		renderFluid(level, pos, bath, EDGE, FLOOR, DEPTH, WoodenTroughBlockEntity.CAPACITY, pose, source, light);
 	}
 
 	/**
-     * 复用木槽的液面绘制到其他木制液体容器
-     */
-	public static void renderFluid(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
-			FluidStack bath, PoseStack pose, MultiBufferSource source, int light) {
+	 * 液面高度只随液量线性变化, 空槽时落到容器底
+	 */
+	public static float surface(FluidStack bath, float bottom, float depth, int capacity) {
+		return bottom + depth * bath.getAmount() / capacity;
+	}
+
+	/**
+	 * 液面贴图与染色取自流体自身, 可复用到其他木制容器
+	 */
+	public static void renderFluid(Level level, BlockPos pos, FluidStack bath, float edge, float bottom, float depth, int capacity, PoseStack pose, MultiBufferSource source, int light) {
 		if (bath.isEmpty()) {
 			return;
 		}
+		float top = surface(bath, bottom, depth, capacity);
 		FluidState state = bath.getFluid().defaultFluidState();
 		TextureAtlasSprite sprite = FluidSpriteCache.getFluidSprites(level, pos, state)[0];
 		int tint = IClientFluidTypeExtensions.of(state).getTintColor(state, level, pos);
@@ -49,19 +81,52 @@ public class WoodenTroughRenderer implements BlockEntityRenderer<WoodenTroughBlo
 		float green = (tint >> 8 & 0xFF) / 255.0F;
 		float blue = (tint & 0xFF) / 255.0F;
 		float alpha = (tint >>> 24) / 255.0F;
-		float top = FLOOR + DEPTH * bath.getAmount() / WoodenTroughBlockEntity.CAPACITY;
-		float from = EDGE;
-		float to = 1.0F - EDGE;
-		float u0 = sprite.getU(EDGE);
-		float u1 = sprite.getU(1.0F - EDGE);
-		float v0 = sprite.getV(EDGE);
-		float v1 = sprite.getV(1.0F - EDGE);
+		float from = edge;
+		float to = 1.0F - edge;
+		float u0 = sprite.getU(edge);
+		float u1 = sprite.getU(1.0F - edge);
+		float v0 = sprite.getV(edge);
+		float v1 = sprite.getV(1.0F - edge);
 		VertexConsumer consumer = source.getBuffer(RenderType.translucent());
 		PoseStack.Pose last = pose.last();
 		vertex(consumer, last, from, top, from, u0, v0, red, green, blue, alpha, light);
 		vertex(consumer, last, from, top, to, u0, v1, red, green, blue, alpha, light);
 		vertex(consumer, last, to, top, to, u1, v1, red, green, blue, alpha, light);
 		vertex(consumer, last, to, top, from, u1, v0, red, green, blue, alpha, light);
+	}
+
+	/**
+	 * 按份数把各堆物品散放在内腔, 位置只由坐标与序号决定
+	 */
+	public static void renderItems(ItemRenderer items, Level level, BlockPos pos, float edge, float bottom, float top, PoseStack pose, MultiBufferSource source, int light, int overlay, ItemStack... stacks) {
+		int index = 0;
+		for (ItemStack stack : stacks) {
+			int count = Math.min(stack.getCount(), ITEM_LIMIT);
+			for (int i = 0; i < count; i++) {
+				renderItem(items, stack, level, pos, edge, bottom, top, index, pose, source, light, overlay);
+				index++;
+			}
+		}
+	}
+
+	/**
+	 * 单件物品随机偏转并浮在液面上下, 但不低于容器底
+	 */
+	private static void renderItem(ItemRenderer items, ItemStack stack, Level level, BlockPos pos, float edge, float bottom, float top, int index, PoseStack pose, MultiBufferSource source, int light, int overlay) {
+		RandomSource random = RandomSource.create(pos.asLong() * 31L + index);
+		float half = ITEM_SCALE * 0.5F;
+		float low = edge + half;
+		float high = 1.0F - edge - half;
+		float lift = Mth.lerp(random.nextFloat(), -ITEM_LIFT, ITEM_LIFT);
+		float plane = Math.max(top + lift, bottom + ITEM_LIFT * 0.2F);
+		pose.pushPose();
+		pose.translate(Mth.lerp(random.nextFloat(), low, high), plane, Mth.lerp(random.nextFloat(), low, high));
+		pose.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360.0F));
+		pose.mulPose(Axis.XP.rotationDegrees(90.0F + Mth.lerp(random.nextFloat(), -ITEM_TILT, ITEM_TILT)));
+		pose.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(random.nextFloat(), -ITEM_TILT, ITEM_TILT)));
+		pose.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
+		items.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, pose, source, level, index);
+		pose.popPose();
 	}
 
 	/**

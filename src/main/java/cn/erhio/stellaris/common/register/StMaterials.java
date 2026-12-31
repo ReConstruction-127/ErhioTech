@@ -16,8 +16,8 @@ public class StMaterials {
 			BRONZE;
 
 	/**
-     * 在核心库统一生成注册项前声明材料形态
-     */
+	 * 在核心库统一生成注册项前声明材料形态
+	 */
 	@SubscribeEvent
 	public static void onRegisterMaterials(RegisterMaterialEvent event) {
 		StMaterialEvent materials = new StMaterialEvent(event);
@@ -26,6 +26,7 @@ public class StMaterials {
 				.color(0xE77C56, 0xE4673E)
 				.isMetal()
 				.plate()
+				.crushedOre()
 				.molten()
 				.register();
 
@@ -36,6 +37,7 @@ public class StMaterials {
 				.plate()
 				.nugget()
 				.rawOre()
+				.crushedOre()
 				.rawBlock()
 				.block()
 				.molten()

@@ -120,8 +120,6 @@ public class Chinese {
 		provider.addItem(StProcessingItems.LEATHER_STRIP, "皮革条");
 		provider.addItem(StProcessingItems.BELLOWS_BAG, "风箱皮囊");
 		provider.addItem(StProcessingItems.CRUDE_POTASH, "粗钾碱");
-		provider.addItem(StProcessingItems.CRUSHED_COPPER, "碎铜矿");
-		provider.addItem(StProcessingItems.CRUSHED_TIN, "碎锡矿");
 		provider.addItem(StItems.GRASS_ROPE, "草绳");
 		provider.addItem(StItems.COKE_COAL, "焦煤");
 		provider.addItem(StItems.FLINT_FLAKE, "燧石石片");

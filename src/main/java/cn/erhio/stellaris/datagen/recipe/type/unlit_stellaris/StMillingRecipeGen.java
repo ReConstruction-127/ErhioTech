@@ -2,6 +2,7 @@ package cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris;
 
 import cn.erhio.stellaris.api.data.recipe.builder.milling.MillingBuilder;
 import cn.erhio.stellaris.common.register.StItems;
+import cn.erhio.stellaris.common.register.StMaterialTypes;
 import cn.erhio.stellaris.common.register.StMaterials;
 import cn.erhio.stellaris.common.register.item.StProcessingItems;
 import cn.erhio.stellaris.datagen.recipe.StRecipeProvider;
@@ -31,11 +32,11 @@ public class StMillingRecipeGen extends StRecipeProvider {
 				.ingredient(StProcessingItems.BARK)
 				.turns(4)
 				.save(output, save(MILLING + "ground_bark"));
-		MillingBuilder.create(StProcessingItems.CRUSHED_COPPER, 10)
+		MillingBuilder.create(StMaterials.COPPER.getItem(StMaterialTypes.CRUSHED_ORE), 10)
 				.ingredient(Items.RAW_COPPER)
 				.turns(8)
 				.save(output, save(MILLING + "crushed_copper"));
-		MillingBuilder.create(StProcessingItems.CRUSHED_TIN, 10)
+		MillingBuilder.create(StMaterials.TIN.getItem(StMaterialTypes.CRUSHED_ORE), 10)
 				.ingredient(StMaterials.TIN.getRawOre())
 				.turns(8)
 				.save(output, save(MILLING + "crushed_tin"));

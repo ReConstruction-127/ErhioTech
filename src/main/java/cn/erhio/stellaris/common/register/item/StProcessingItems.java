@@ -101,16 +101,6 @@ public class StProcessingItems {
 	public static final ItemEntry<BasicItem> CRUDE_POTASH = material("crude_potash", "Crude Potash");
 
 	/**
-	 * 碎铜矿
-	 */
-	public static final ItemEntry<BasicItem> CRUSHED_COPPER = material("crushed_copper", "Crushed Copper Ore");
-
-	/**
-	 * 碎锡矿
-	 */
-	public static final ItemEntry<BasicItem> CRUSHED_TIN = material("crushed_tin", "Crushed Tin Ore");
-
-	/**
 	 * 注册中间材料
 	 */
 	private static ItemEntry<BasicItem> material(String id, String name) {

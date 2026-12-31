@@ -3,6 +3,7 @@ package cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris;
 import cn.erhio.stellaris.api.data.recipe.builder.processing.ProcessingBuilder;
 import cn.erhio.stellaris.common.register.StFluids;
 import cn.erhio.stellaris.common.register.StItems;
+import cn.erhio.stellaris.common.register.StMaterialTypes;
 import cn.erhio.stellaris.common.register.StMaterials;
 import cn.erhio.stellaris.common.register.item.StPotteryItems;
 import cn.erhio.stellaris.common.register.item.StProcessingItems;
@@ -13,6 +14,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -63,14 +65,14 @@ public class StProcessingRecipeGen extends StRecipeProvider {
 				.save(output, save(PROCESSING + "flesh"));
 
 		// 碎铜矿
-		ProcessingBuilder.stone(StProcessingItems.CRUSHED_COPPER.asStack(8))
+		ProcessingBuilder.stone(new ItemStack(StMaterials.COPPER.getItem(StMaterialTypes.CRUSHED_ORE), 8))
 				.ingredient(Items.RAW_COPPER)
 				.tool(StTools.STONE_HAMMER)
 				.strikes(4)
 				.save(output, save(PROCESSING + "copper"));
 
 		// 碎锡矿
-		ProcessingBuilder.stone(StProcessingItems.CRUSHED_TIN.asStack(8))
+		ProcessingBuilder.stone(new ItemStack(StMaterials.TIN.getItem(StMaterialTypes.CRUSHED_ORE), 8))
 				.ingredient(StMaterials.TIN.getRawOre())
 				.tool(StTools.STONE_HAMMER)
 				.strikes(4)

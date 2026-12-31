@@ -30,6 +30,7 @@ import top.matcha.material_core.common.material.MiningLevels;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Supplier;
 
 /**
  * 矿石方块构建器
@@ -65,6 +66,9 @@ public class OreBlockBuilder extends AbstractBuilder<Block, OreBlock, StRegistra
 	 * 挖掘等级
 	 */
 	private IMiningLevel level;
+
+	@Nullable
+	private Supplier<Item> rawOre;
 
 	public OreBlockBuilder(StRegistrate registrate, String name, BuilderCallback callback, NonNullBiFunction<BlockBehaviour.Properties, OreType, OreBlock> factory) {
 		super(registrate, registrate, name, callback, Registries.BLOCK);
@@ -105,6 +109,14 @@ public class OreBlockBuilder extends AbstractBuilder<Block, OreBlock, StRegistra
 	 */
 	public OreBlockBuilder level(IMiningLevel level) {
 		this.level = Objects.requireNonNull(level, "level");
+		return this;
+	}
+
+	/**
+	 * 在生成掉落表时获取延迟注册的粗矿
+	 */
+	public OreBlockBuilder defineRawOre(Supplier<Item> rawOre) {
+		this.rawOre = Objects.requireNonNull(rawOre, "rawOre");
 		return this;
 	}
 
@@ -363,6 +375,12 @@ public class OreBlockBuilder extends AbstractBuilder<Block, OreBlock, StRegistra
 		builder.blockstate((context, provider) -> {
 			provider.simpleBlock(context.get(), model(provider, variant, type, path));
 		});
+		Supplier<Item> raw = rawOre;
+		if (raw != null) {
+			builder.loot((tables, block) -> {
+				tables.add(block, tables.createOreDrop(block, Objects.requireNonNull(raw.get(), path)));
+			});
+		}
 		builder.tag(Tags.Blocks.ORES);
 		builder.tag(oreBlockTag());
 		TagKey<Block> groundTag = groundBlockTag(type);

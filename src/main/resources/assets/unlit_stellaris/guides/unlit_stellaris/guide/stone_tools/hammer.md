@@ -28,4 +28,6 @@ The stone tier uses stone pieces as repair material. Stone hammer, axe, pickaxe,
     <RecipeFor id="unlit_stellaris:stone_sword"></RecipeFor>
 </Row>
 
+Mine regular, deepslate, Nether or End tin ore with a stone pickaxe or better. Each block drops one raw tin. Fortune can increase the yield. Silk Touch drops the original ore block instead.
+
 Hold a stone hammer in your main hand and raw copper or raw tin in your off hand. Right-click a knapping surface four times without sneaking. The last hit uses one raw ore and one durability to produce eight crushed ore. Switching ore types resets the count.

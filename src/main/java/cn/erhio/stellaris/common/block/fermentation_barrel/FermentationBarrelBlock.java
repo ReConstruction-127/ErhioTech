@@ -38,8 +38,11 @@ public class FermentationBarrelBlock extends BasicEntityBlock<FermentationBarrel
 	 * 放下时默认开盖
 	 */
 	public FermentationBarrelBlock(Properties properties) {
-		super(Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK));
-		registerDefaultState(defaultBlockState().setValue(OPEN, true));
+		super(Properties.ofFullCopy(Blocks.OAK_PLANKS)
+				.noOcclusion()
+				.pushReaction(PushReaction.BLOCK));
+		registerDefaultState(defaultBlockState()
+				.setValue(OPEN, true));
 	}
 
 	/**

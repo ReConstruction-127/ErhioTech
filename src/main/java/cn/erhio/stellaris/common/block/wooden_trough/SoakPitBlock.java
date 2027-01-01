@@ -27,7 +27,8 @@ public class SoakPitBlock extends BasicBlock {
 		super(Properties.ofFullCopy(Blocks.GRAVEL)
 				.noLootTable()
 				.pushReaction(PushReaction.BLOCK));
-		registerDefaultState(defaultBlockState().setValue(LOAD, 1));
+		registerDefaultState(defaultBlockState()
+				.setValue(LOAD, 1));
 	}
 
 	/**

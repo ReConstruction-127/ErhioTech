@@ -103,9 +103,13 @@ public class StoneMillBlock extends BasicEntityBlock<StoneMillBlockEntity> {
 	 */
 	public static <T extends StoneMillBlock> NonNullBiConsumer<DataGenContext<Block, T>, RegistrateBlockstateProvider> genBlockState() {
 		return (context, provider) -> {
-			ModelFile model = provider.models().getBuilder(context.getName()).texture("particle", provider.mcLoc("block/andesite"));
+			ModelFile model = provider.models().getBuilder(context.getName())
+					.texture("particle", provider.mcLoc("block/andesite"));
+
 			provider.getVariantBuilder(context.get()).forAllStates((state) -> {
-				return ConfiguredModel.builder().modelFile(model).build();
+				return ConfiguredModel.builder()
+						.modelFile(model)
+						.build();
 			});
 		};
 	}

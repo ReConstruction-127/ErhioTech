@@ -21,7 +21,9 @@ public class UnlitStellaris {
 		/*
 		 * 先绑定总线, 避免多模组环境下丢失客户端监听器
 		 * 尤其是机械动力等内置了Registrate的Mod
-		 * 多个Registrate似乎会导致一点奇怪的问题
+		 * 多个Registrate会导致一点奇怪的问题
+		 *
+		 * 包括但不限于流体无法渲染, 着色器不工作等
 		 */
 		StApis.REGISTRATE.registerEventListeners(bus);
 		register(bus);

@@ -12,8 +12,8 @@ public class StToolTags {
 			KNIFES;
 
 	static {
-		TOOL_HEADS = TagsBuilder.item("tool_heads").unlitStellaris();
-		PLANK_AXES = TagsBuilder.item("plank_axes").unlitStellaris();
+		TOOL_HEADS = TagsBuilder.item("tool_heads").stellaris();
+		PLANK_AXES = TagsBuilder.item("plank_axes").stellaris();
 		HAMMER = TagsBuilder.item("tools/hammer").common();
 		KNIFES = TagsBuilder.item("tools/knifes").common();
 	}

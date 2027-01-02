@@ -147,7 +147,7 @@ public abstract class AbstractTagBuilder<T> {
 		return namespace("create");
 	}
 
-	public TagKey<T> unlitStellaris() {
+	public TagKey<T> stellaris() {
 		return namespace(UnlitStellaris.MODID);
 	}
 

@@ -5,6 +5,7 @@ import cn.erhio.stellaris.common.recipe.drying.DryingRecipe;
 import cn.erhio.stellaris.common.recipe.knapping.KnappingRecipe;
 import cn.erhio.stellaris.common.recipe.milling.MillingRecipe;
 import cn.erhio.stellaris.common.recipe.pit_kiln.PitKilnRecipe;
+import cn.erhio.stellaris.common.recipe.pit_kiln.PitSmeltingRecipe;
 import cn.erhio.stellaris.common.recipe.processing.ProcessingRecipe;
 import cn.erhio.stellaris.common.register.StRecipeTypes;
 import lombok.experimental.UtilityClass;
@@ -20,6 +21,7 @@ public class JeiRecipeType {
 	public final RecipeType<RecipeHolder<KnappingRecipe>> KNAPPING;
 	public final RecipeType<RecipeHolder<DryingRecipe>> DRYING;
 	public final RecipeType<RecipeHolder<PitKilnRecipe>> PIT_KILN;
+	public final RecipeType<RecipeHolder<PitSmeltingRecipe>> PIT_SMELTING;
 	public final RecipeType<RecipeHolder<BarrelRecipe>> BARREL;
 	public final RecipeType<RecipeHolder<MillingRecipe>> MILLING;
 	public final RecipeType<RecipeHolder<ProcessingRecipe>> PROCESSING;
@@ -28,6 +30,7 @@ public class JeiRecipeType {
 		KNAPPING = addType(StRecipeTypes.KNAPPING.getRecipeType());
 		DRYING = addType(StRecipeTypes.DRYING.getRecipeType());
 		PIT_KILN = addType(StRecipeTypes.PIT_KILN.getRecipeType());
+		PIT_SMELTING = addType(StRecipeTypes.PIT_SMELTING.getRecipeType());
 		BARREL = addType(StRecipeTypes.BARREL.getRecipeType());
 		MILLING = addType(StRecipeTypes.MILLING.getRecipeType());
 		PROCESSING = addType(StRecipeTypes.PROCESSING.getRecipeType());

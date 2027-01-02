@@ -92,7 +92,8 @@ public class PitKilnRenderer implements BlockEntityRenderer<PitKilnBlockEntity> 
 				Block solid = switch (pit.solidMetal()) {
 					case "tin" -> StMaterials.TIN.getBlock();
 					case "bronze" -> StMaterials.BRONZE.getBlock();
-					default -> Blocks.COPPER_BLOCK;
+					case "copper" -> Blocks.COPPER_BLOCK;
+					default -> Blocks.SMOOTH_STONE;
 				};
 				cuboid(solid, 3, 5, 3, 10, 2.5F * pit.getVolume() / FluidAmounts.INGOT, 10, pose, source, light, overlay);
 			}

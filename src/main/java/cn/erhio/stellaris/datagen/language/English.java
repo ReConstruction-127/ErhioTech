@@ -128,6 +128,7 @@ public class English {
 		provider.add(ToolType.HOE.getHeadTag(), "Hoe Heads");
 		provider.add(ToolType.SWORD.getHeadTag(), "Sword Blades");
 		provider.add(StItemTags.STONE_PIECES, "Stone Pieces");
+		provider.add(StItemTags.PIT_SMELTING_FUELS, "Pit Smelting Fuels");
 	}
 
 	/**
@@ -196,8 +197,15 @@ public class English {
 		provider.add(StTranKeys.PIT_SMELTING_COLD_COPPER, "Solidified copper · %s mB");
 		provider.add(StTranKeys.PIT_SMELTING_COLD_TIN, "Solidified tin · %s mB");
 		provider.add(StTranKeys.PIT_SMELTING_COLD_BRONZE, "Solidified bronze · %s mB");
+		provider.add(StTranKeys.PIT_SMELTING_COLD_OTHER, "Solidified %2$s · %1$s mB");
 		provider.add(StTranKeys.PIT_SMELTING_SPENT, "Out of charcoal. Break the pit to recover the ore.");
-		provider.add(StTranKeys.PIT_SMELTING_PREP, "Charcoal → crucible → ore → charcoal → tuyere");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_TITLE, "Pit Smelting");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_HOLD, "Hold at %s °C for %s s");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_THERMAL, "Burn %s s · Freeze at %s °C");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_BASE, "Base fuel");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_TOP, "Top fuel");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_FLINTS, "Hold one flint in each hand");
+		provider.add(StTranKeys.PIT_SMELTING_PREP, "1 fuel → crucible → ingredients → 3 fuel → tuyere");
 		provider.add(StTranKeys.PIT_SMELTING_READY, "Ready to ignite");
 		provider.add(StTranKeys.PIT_KILN_MISSING, "Missing batch. Sneak and right-click empty-handed to unload.");
 		provider.add(StTranKeys.PIT_KILN_BATCH, "1–%s · %s s · %s °C");

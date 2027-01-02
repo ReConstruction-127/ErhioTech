@@ -71,9 +71,10 @@ public class PitKilnProvider implements IBlockComponentProvider {
 				String key = switch (pit.solidMetal()) {
 					case "tin" -> StTranKeys.PIT_SMELTING_COLD_TIN;
 					case "bronze" -> StTranKeys.PIT_SMELTING_COLD_BRONZE;
-					default -> StTranKeys.PIT_SMELTING_COLD_COPPER;
+					case "copper" -> StTranKeys.PIT_SMELTING_COLD_COPPER;
+					default -> StTranKeys.PIT_SMELTING_COLD_OTHER;
 				};
-				tooltip.add(Component.translatable(key, pit.getVolume()));
+				tooltip.add(Component.translatable(key, pit.getVolume(), pit.solidName()));
 			}
 			tooltip.add(Component.translatable(StTranKeys.PIT_SMELTING_LOSS));
 			return;

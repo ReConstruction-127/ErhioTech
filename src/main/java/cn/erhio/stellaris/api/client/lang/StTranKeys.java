@@ -93,7 +93,14 @@ public class StTranKeys {
 			PIT_SMELTING_COLD_COPPER,
 			PIT_SMELTING_COLD_TIN,
 			PIT_SMELTING_COLD_BRONZE,
+			PIT_SMELTING_COLD_OTHER,
 			PIT_SMELTING_SPENT,
+			PIT_SMELTING_JEI_TITLE,
+			PIT_SMELTING_JEI_HOLD,
+			PIT_SMELTING_JEI_THERMAL,
+			PIT_SMELTING_JEI_BASE,
+			PIT_SMELTING_JEI_TOP,
+			PIT_SMELTING_JEI_FLINTS,
 			PIT_SMELTING_PREP,
 			PIT_SMELTING_READY,
 			PIT_KILN_MISSING,
@@ -203,8 +210,15 @@ public class StTranKeys {
 		PIT_SMELTING_LOSS = langKey("pit_smelting", "loss");
 		PIT_SMELTING_COLD_COPPER = langKey("pit_smelting", "cold_copper");
 		PIT_SMELTING_COLD_TIN = langKey("pit_smelting", "cold_tin");
+		PIT_SMELTING_COLD_OTHER = langKey("pit_smelting", "cold_other");
 		PIT_SMELTING_COLD_BRONZE = langKey("pit_smelting", "cold_bronze");
 		PIT_SMELTING_SPENT = langKey("pit_smelting", "spent");
+		PIT_SMELTING_JEI_TITLE = langKey("pit_smelting", "jei_title");
+		PIT_SMELTING_JEI_HOLD = langKey("pit_smelting", "jei_hold");
+		PIT_SMELTING_JEI_THERMAL = langKey("pit_smelting", "jei_thermal");
+		PIT_SMELTING_JEI_BASE = langKey("pit_smelting", "jei_base");
+		PIT_SMELTING_JEI_TOP = langKey("pit_smelting", "jei_top");
+		PIT_SMELTING_JEI_FLINTS = langKey("pit_smelting", "jei_flints");
 		PIT_SMELTING_PREP = langKey("pit_smelting", "prep");
 		PIT_SMELTING_READY = langKey("pit_smelting", "ready");
 		PIT_KILN_MISSING = langKey("pit_kiln", "missing");

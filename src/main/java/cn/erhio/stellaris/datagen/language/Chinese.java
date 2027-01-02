@@ -363,6 +363,7 @@ public class Chinese {
 		provider.add(ToolType.HOE.getHeadTag(), "锄头");
 		provider.add(ToolType.SWORD.getHeadTag(), "剑刃");
 		provider.add(StItemTags.STONE_PIECES, "岩石碎块");
+		provider.add(StItemTags.PIT_SMELTING_FUELS, "冶炼坑燃料");
 	}
 
 	/**
@@ -431,8 +432,15 @@ public class Chinese {
 		provider.add(StTranKeys.PIT_SMELTING_COLD_COPPER, "铜已凝固 · %s mB");
 		provider.add(StTranKeys.PIT_SMELTING_COLD_TIN, "锡已凝固 · %s mB");
 		provider.add(StTranKeys.PIT_SMELTING_COLD_BRONZE, "青铜已凝固 · %s mB");
+		provider.add(StTranKeys.PIT_SMELTING_COLD_OTHER, "%2$s 已凝固 · %1$s mB");
 		provider.add(StTranKeys.PIT_SMELTING_SPENT, "木炭耗尽，拆坑回收原矿");
-		provider.add(StTranKeys.PIT_SMELTING_PREP, "木炭 → 坩埚 → 碎矿 → 木炭 → 陶管");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_TITLE, "坑窑冶炼");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_HOLD, "在 %s °C 保温 %s 秒");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_THERMAL, "燃烧 %s 秒 · 凝固点 %s °C");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_BASE, "铺底燃料");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_TOP, "覆盖原料的燃料");
+		provider.add(StTranKeys.PIT_SMELTING_JEI_FLINTS, "主手和副手各持一块燧石");
+		provider.add(StTranKeys.PIT_SMELTING_PREP, "1 份燃料 → 坩埚 → 原料 → 3 份燃料 → 陶管");
 		provider.add(StTranKeys.PIT_SMELTING_READY, "可点火");
 		provider.add(StTranKeys.PIT_KILN_MISSING, "方案失效，潜行空手右击取回材料");
 		provider.add(StTranKeys.PIT_KILN_BATCH, "每窑 1～%s 件 · %s 秒 · %s °C");

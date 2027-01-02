@@ -13,7 +13,7 @@ public class StBlockTags {
 			KNAPPING_SURFACES;
 
 	static {
-		INCORRECT_FOR_FLINT_TOOL = TagsBuilder.block("incorrect_for_flint_tool").unlitStellaris();
-		KNAPPING_SURFACES = TagsBuilder.block("knapping_surfaces").unlitStellaris();
+		INCORRECT_FOR_FLINT_TOOL = TagsBuilder.block("incorrect_for_flint_tool").stellaris();
+		KNAPPING_SURFACES = TagsBuilder.block("knapping_surfaces").stellaris();
 	}
 }

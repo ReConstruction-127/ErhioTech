@@ -3,8 +3,11 @@ package cn.erhio.stellaris.common.block.pit_kiln;
 import cn.erhio.stellaris.api.fluid.FluidAmounts;
 import cn.erhio.stellaris.common.recipe.pit_kiln.PitSmeltingRecipe;
 import cn.erhio.stellaris.common.register.StMaterials;
+import cn.erhio.stellaris.common.register.item.StPotteryItems;
+import cn.erhio.stellaris.common.register.item.StTools;
 import cn.erhio.stellaris.event.FlintsMakeFire;
 import cn.erhio.stellaris.event.StoneAgeEvent;
+import cn.erhio.stellaris.tags.StItemTags;
 import lombok.AccessLevel;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
@@ -13,11 +16,13 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
@@ -31,10 +36,11 @@ import java.util.List;
 
 @Getter
 public class PitSmelting {
+	public static final int BEDDING_COUNT = 1;
+	public static final int FUEL_COUNT = 3;
 	private final List<ItemStack> contents = new ArrayList<>();
 	private int bedding;
 	private int fuel;
-	private int fuelSize;
 	private boolean crucible;
 	private Direction pipe;
 	private int burn;
@@ -60,14 +66,9 @@ public class PitSmelting {
 	};
 	private static final VoxelShape POT = Shapes.box(0.125, 0.25, 0.125, 0.875, 1, 0.875);
 
-	// 首件木炭决定开坑方式
+	// 首件燃料决定开坑方式
 	static boolean canStart(Level level, ItemStack held) {
-		for (PitSmeltingRecipe recipe : PitSmeltingRecipe.all(level)) {
-			if (recipe.getCharcoal().test(held)) {
-				return true;
-			}
-		}
-		return false;
+		return held.is(StItemTags.PIT_SMELTING_FUELS) && !PitSmeltingRecipe.all(level).isEmpty();
 	}
 
 	public boolean isEmpty() {
@@ -105,10 +106,17 @@ public class PitSmelting {
 		if (solid.getFluid() == StMaterials.BRONZE.getMolten()) {
 			return "bronze";
 		}
-		return "copper";
+		if (solid.getFluid() == StMaterials.COPPER.getMolten()) {
+			return "copper";
+		}
+		return "other";
 	}
 
-	private static FluidStack result(String metal, int amount) {
+	public Component solidName() {
+		return solid.getHoverName();
+	}
+
+	private static FluidStack legacyResult(String metal, int amount) {
 		return switch (metal) {
 			case "tin" -> new FluidStack(StMaterials.TIN.getMolten(), amount);
 			case "bronze" -> new FluidStack(StMaterials.BRONZE.getMolten(), amount);
@@ -143,43 +151,27 @@ public class PitSmelting {
 
 	// 检查已装入的所有材料, 混装时不允许退回单矿配方
 	private boolean matches(PitSmeltingRecipe recipe, ItemStack extra, boolean exact) {
-		if (bedding > recipe.getBedding() || fuel > recipe.getFuel()) {
+		if (bedding > BEDDING_COUNT || fuel > FUEL_COUNT) {
 			return false;
 		}
 		for (int i = 0; i < bedding; i++) {
-			if (!recipe.getCharcoal().test(contents.get(i))) {
+			if (!contents.get(i).is(StItemTags.PIT_SMELTING_FUELS)) {
 				return false;
 			}
 		}
-		if (crucible && (bedding != recipe.getBedding() || !recipe.getCrucible().test(contents.get(bedding)))) {
+		if (crucible && (bedding != BEDDING_COUNT || !contents.get(bedding).is(StPotteryItems.FIRED_CRUCIBLE.get()))) {
 			return false;
 		}
 		int end = contents.size() - (pipe == null ? 0 : 1);
 		for (int i = end - fuel; i < end; i++) {
-			if (!recipe.getCharcoal().test(contents.get(i))) {
+			if (!contents.get(i).is(StItemTags.PIT_SMELTING_FUELS)) {
 				return false;
 			}
 		}
-		if (pipe != null && !recipe.getTuyere().test(contents.getLast())) {
+		if (pipe != null && !contents.getLast().is(StPotteryItems.FIRED_TUYERE.get())) {
 			return false;
 		}
-		int primary = 0;
-		int secondary = 0;
-		List<ItemStack> ores = ores();
-		for (int i = 0; i < ores.size() + (extra.isEmpty() ? 0 : 1); i++) {
-			ItemStack stack = i == ores.size() ? extra : ores.get(i);
-			if (recipe.getPrimary().test(stack)) {
-				primary++;
-			} else if (recipe.getSecondary().test(stack)) {
-				secondary++;
-			} else {
-				return false;
-			}
-		}
-		if (exact) {
-			return primary == recipe.getPrimaryCount() && secondary == recipe.getSecondaryCount();
-		}
-		return primary <= recipe.getPrimaryCount() && secondary <= recipe.getSecondaryCount();
+		return recipe.matchesInputs(ores(), extra, exact);
 	}
 
 	// 只接受仍能组成一条配方的装填顺序
@@ -188,9 +180,9 @@ public class PitSmelting {
 			return false;
 		}
 		if (!crucible) {
-			if (bedding < recipe.getBedding() && recipe.getCharcoal().test(held)) {
+			if (bedding < BEDDING_COUNT && held.is(StItemTags.PIT_SMELTING_FUELS)) {
 				bedding++;
-			} else if (bedding == recipe.getBedding() && recipe.getCrucible().test(held)) {
+			} else if (bedding == BEDDING_COUNT && held.is(StPotteryItems.FIRED_CRUCIBLE.get())) {
 				crucible = true;
 			} else {
 				return false;
@@ -200,10 +192,9 @@ public class PitSmelting {
 			return true;
 		} else if (!matches(recipe, ItemStack.EMPTY, true)) {
 			return false;
-		} else if (fuel < recipe.getFuel() && recipe.getCharcoal().test(held)) {
+		} else if (fuel < FUEL_COUNT && held.is(StItemTags.PIT_SMELTING_FUELS)) {
 			fuel++;
-			fuelSize = recipe.getFuel();
-		} else if (fuel == recipe.getFuel() && recipe.getTuyere().test(held)) {
+		} else if (fuel == FUEL_COUNT && held.is(StPotteryItems.FIRED_TUYERE.get())) {
 			pipe = side;
 		} else {
 			return false;
@@ -257,7 +248,8 @@ public class PitSmelting {
 			return;
 		}
 		for (PitSmeltingRecipe recipe : PitSmeltingRecipe.all(player.level())) {
-			if (pipe != null && recipe.getAmount() <= CAPACITY && fuel == recipe.getFuel() && recipe.getIgniter().test(held)
+			if (pipe != null && fuel == FUEL_COUNT
+					&& (held.is(StTools.FIRE_DRILL.get()) || held.is(Items.FLINT_AND_STEEL) || FlintsMakeFire.hasFlints(player))
 					&& matches(recipe, ItemStack.EMPTY, true)) {
 				if (FlintsMakeFire.hasFlints(player)) {
 					if (hand != InteractionHand.MAIN_HAND || !FlintsMakeFire.strike(player)) {
@@ -272,7 +264,7 @@ public class PitSmelting {
 				time = recipe.getTime();
 				target = recipe.getTemperature();
 				freezing = recipe.getFreezingPoint();
-				pending = result(recipe.getMetal(), recipe.getAmount());
+				pending = recipe.getResult().copy();
 				kiln.sound(SoundEvents.FLINTANDSTEEL_USE);
 				return;
 			}
@@ -332,7 +324,7 @@ public class PitSmelting {
 		if (fuel == 0) {
 			return 1;
 		}
-		return 1 + Math.clamp(Math.ceilDiv(fuel * 3, Math.max(1, fuelSize)), 1, 3);
+		return 1 + Math.min(fuel, FUEL_COUNT);
 	}
 
 	static VoxelShape bedShape(int stage) {
@@ -366,7 +358,6 @@ public class PitSmelting {
 		tag.put("contents", stacks);
 		tag.putInt("bedding", bedding);
 		tag.putInt("fuel", fuel);
-		tag.putInt("fuel_size", fuelSize);
 		tag.putBoolean("crucible", crucible);
 		if (pipe != null) {
 			tag.putInt("pipe", pipe.get2DDataValue());
@@ -394,7 +385,6 @@ public class PitSmelting {
 		}
 		pit.bedding = tag.getInt("bedding");
 		pit.fuel = tag.getInt("fuel");
-		pit.fuelSize = tag.getInt("fuel_size");
 		pit.crucible = tag.getBoolean("crucible");
 		pit.pipe = tag.contains("pipe") ? Direction.from2DDataValue(tag.getInt("pipe")) : null;
 		pit.burn = tag.getInt("burn");
@@ -409,7 +399,7 @@ public class PitSmelting {
 			pit.solid = FluidStack.parseOptional(provider, tag.getCompound("solid"));
 		} else if (tag.contains("metal") && tag.getInt("volume") > 0) {
 			// 旧存档在点火时就记录产量，按实际进度迁移
-			pit.pending = result(tag.getString("metal"), tag.getInt("volume"));
+			pit.pending = legacyResult(tag.getString("metal"), tag.getInt("volume"));
 		}
 		pit.updateMetal();
 		return pit;

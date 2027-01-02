@@ -34,7 +34,7 @@ public enum ToolType {
 		this.offsetX = offsetX;
 		this.offsetY = offsetY;
 		path = name().toLowerCase(Locale.ROOT);
-		headTag = TagsBuilder.item("tool_heads/" + path).unlitStellaris();
+		headTag = TagsBuilder.item("tool_heads/" + path).stellaris();
 		head = "item/tool/color/" + path + "/head";
 		handle = "item/tool/color/" + path + "/handle";
 	}

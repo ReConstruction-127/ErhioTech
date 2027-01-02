@@ -34,6 +34,9 @@ public class ItemTagsGen {
 				.add(StPieceItems.GRANITE_PIECE.get())
 				.add(StPieceItems.DEEPSLATE_PIECE.get());
 
+		provider.addTag(StItemTags.PIT_SMELTING_FUELS)
+				.add(Items.CHARCOAL);
+
 		// 在配方查看器中隐藏原版木质和石质工具
 		StTools.HIDDEN_VANILLA_TOOLS.forEach(provider.addTag(StItemTags.HIDDEN_FROM_RECIPE_VIEWERS)::add);
 

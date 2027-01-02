@@ -6,6 +6,7 @@ import cn.erhio.stellaris.compat.guideme.image.ImageTagCompiler;
 import guideme.Guide;
 import guideme.GuidesCommon;
 import guideme.compiler.TagCompiler;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -16,6 +17,8 @@ import net.minecraft.world.level.Level;
  * 在游戏内打开 UnlitStellaris 指南的物品
  */
 public class GuideBookItem extends BasicItem {
+	public static final ResourceLocation GUIDE_ID = StApis.loadResource("guide");
+
 	/**
 	 * 创建指南书
 	 *
@@ -38,7 +41,7 @@ public class GuideBookItem extends BasicItem {
 		ItemStack stack = player.getItemInHand(hand);
 
 		if (level.isClientSide()) {
-			GuidesCommon.openGuide(player, StApis.loadResource("guide"));
+			GuidesCommon.openGuide(player, GUIDE_ID);
 			return InteractionResultHolder.sidedSuccess(stack, true);
 		}
 
@@ -46,7 +49,7 @@ public class GuideBookItem extends BasicItem {
 	}
 
 	public static Guide getBuilder() {
-		return Guide.builder(StApis.loadResource("guide"))
+		return Guide.builder(GUIDE_ID)
 				.extension(TagCompiler.EXTENSION_POINT, new ImageTagCompiler())
 				.build();
 	}

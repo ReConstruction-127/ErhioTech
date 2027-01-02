@@ -30,6 +30,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import org.jetbrains.annotations.Nullable;
 
@@ -55,6 +56,8 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	private int peakTemperature;
 	private int beddingSize;
 	private int fuelSize;
+	@Getter
+	private PitSmelting smelting;
 
 	/**
 	 * 将任意用量按装填比例分配至四片草层或四根柴的位置
@@ -159,7 +162,24 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	/**
 	 * 点火后锁住整窑, 烧完只能逐件领取
 	 */
-	public void use(Player player, InteractionHand hand) {
+	public void use(Player player, InteractionHand hand, Vec3 hit) {
+		if (smelting == null && batchId == null && getCount(0) == 0
+				&& PitSmelting.canStart(level, player.getItemInHand(hand))) {
+			smelting = new PitSmelting();
+		}
+		if (smelting != null) {
+			boolean burning = smelting.getBurn() > 0;
+			smelting.use(this, player, hand, hit);
+			if (burning) {
+				return;
+			}
+			if (smelting.isEmpty()) {
+				level.removeBlock(worldPosition, false);
+			} else {
+				refresh();
+			}
+			return;
+		}
 		if (remaining > 0) {
 			return;
 		}
@@ -340,6 +360,14 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 */
 	@Override
 	public void serverTick(Level world, BlockPos pos, BlockState state, PitKilnBlockEntity entity) {
+		if (smelting != null) {
+			if (smelting.tick()) {
+				refresh();
+			} else if (smelting.isHot()) {
+				markDirty();
+			}
+			return;
+		}
 		if (remaining <= 0) {
 			return;
 		}
@@ -370,6 +398,18 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		if (!state.getValue(PitKilnBlock.LIT)) {
 			return;
 		}
+		if (smelting != null) {
+			boolean alongX = world.random.nextBoolean();
+			double edge = world.random.nextBoolean() ? 0.0625 : 0.9375;
+			double offset = world.random.nextDouble();
+			double x = pos.getX() + (alongX ? offset : edge);
+			double z = pos.getZ() + (alongX ? edge : offset);
+			world.addParticle(ParticleTypes.SMALL_FLAME, x, pos.getY() + 0.9, z, 0, 0.012, 0);
+			if (world.random.nextInt(5) == 0) {
+				world.addParticle(ParticleTypes.SMOKE, x, pos.getY() + 1.0, z, 0, 0.035, 0);
+			}
+			return;
+		}
 		double x = pos.getX() + 0.1 + world.random.nextDouble() * 0.8;
 		double z = pos.getZ() + 0.1 + world.random.nextDouble() * 0.8;
 		world.addParticle(ParticleTypes.FLAME, x, pos.getY() + 1.02, z, 0, 0.025, 0);
@@ -382,6 +422,10 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 * 点火后燃料只用于渲染, 拆除时不返还预定成品
 	 */
 	public void dropContents() {
+		if (smelting != null) {
+			smelting.drop(level, worldPosition);
+			return;
+		}
 		int limit = remaining > 0 ? BEDDING : RESULTS;
 		for (int i = 0; i < limit; i++) {
 			if (!items.get(i).isEmpty()) {
@@ -394,8 +438,8 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 * 更新轮廓, 光照和客户端库存
 	 */
 	private void refresh() {
-		BlockState state = getBlockState().setValue(PitKilnBlock.STAGE, stage()).setValue(PitKilnBlock.LIT,
-				remaining > 0);
+		BlockState state = getBlockState().setValue(PitKilnBlock.STAGE, smelting == null ? stage() : 0)
+				.setValue(PitKilnBlock.LIT, smelting == null ? remaining > 0 : smelting.getBurn() > 0);
 		if (state != getBlockState()) {
 			level.setBlockAndUpdate(worldPosition, state);
 		}
@@ -405,7 +449,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	/**
 	 * 向附近玩家播放操作音效
 	 */
-	private void sound(SoundEvent event) {
+	void sound(SoundEvent event) {
 		level.playSound(null, worldPosition, event, SoundSource.BLOCKS, 0.8F, 1.0F);
 	}
 
@@ -415,6 +459,10 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	@Override
 	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
 		super.saveAdditional(tag, provider);
+		if (smelting != null) {
+			tag.put("smelting", smelting.save(provider));
+			return;
+		}
 		ContainerHelper.saveAllItems(tag, items, provider);
 		if (batchId != null) {
 			tag.putString("batch", batchId.toString());
@@ -433,6 +481,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	@Override
 	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
 		super.loadAdditional(tag, provider);
+		smelting = tag.contains("smelting") ? PitSmelting.load(tag.getCompound("smelting"), provider) : null;
 		items.clear();
 		ContainerHelper.loadAllItems(tag, items, provider);
 		batchId = tag.contains("batch") ? ResourceLocation.tryParse(tag.getString("batch")) : null;

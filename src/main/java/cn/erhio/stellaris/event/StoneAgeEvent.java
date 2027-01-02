@@ -91,7 +91,7 @@ public class StoneAgeEvent {
 			}
 		} else if (state.getBlock() instanceof PitKilnBlock
 				|| (player.isShiftKeyDown() && event.getFace() == Direction.UP && PitKilnBlock.canStart(level, pos, stack))) {
-			PitKilnBlock.interact(level, pos, player, event.getHand());
+			PitKilnBlock.interact(level, pos, player, event.getHand(), event.getHitVec().getLocation());
 		} else if (FlintsMakeFire.hasFlints(player)) {
 			if (event.getHand() == InteractionHand.MAIN_HAND && !level.isClientSide() && level.mayInteract(player, pos)) {
 				FlintsMakeFire.use(event);

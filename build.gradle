@@ -36,6 +36,21 @@ repositories {
     maven {
         url = "https://maven.lirxowo.com/releases"
     }
+    maven {
+        url = "https://jitpack.io"
+        content {
+            includeModule("com.github.rtyley", "animated-gif-lib-for-java")
+        }
+    }
+
+    maven {
+        name = "Latvian Mods (KubeJS, Rhino)"
+        url = "https://maven.latvian.dev/releases"
+        content {
+            includeGroup "dev.latvian.mods"
+            includeGroup "dev.latvian.apps"
+        }
+    }
 }
 
 dependencies {
@@ -65,6 +80,11 @@ dependencies {
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
     runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+
+    // KubeJS
+    implementation("dev.latvian.mods:rhino:2101.2.8-build.91")
+    implementation("dev.latvian.mods:kubejs-neoforge:2101.7.2-build.381")
+    runtimeOnly("curse.maven:probejs-585406:8304356")
 
     // Jade
     implementation("curse.maven:jade-324717:8591319")

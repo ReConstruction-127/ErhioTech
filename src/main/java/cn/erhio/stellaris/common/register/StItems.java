@@ -96,42 +96,42 @@ public class StItems {
 
 		// 植物纤维
 		PLANT_FIBER = StApis.REGISTRATE.item("plant_fiber", BasicItem::new)
-				.model(ItemModelGen.materialModel())
+				.model(ItemModelGen.material())
 				.tab(StCreativeTabs.MAIN.getKey())
 				.lang("Plant Fiber")
 				.register();
 
 		// 草木灰
 		WOOD_ASH = StApis.REGISTRATE.item("wood_ash", BasicItem::new)
-				.model(ItemModelGen.materialModel())
+				.model(ItemModelGen.material())
 				.tab(StCreativeTabs.MAIN.getKey())
 				.lang("Wood Ash")
 				.register();
 
 		// 生兽皮
 		RAW_HIDE = StApis.REGISTRATE.item("raw_hide", BasicItem::new)
-				.model(ItemModelGen.materialModel())
+				.model(ItemModelGen.material())
 				.tab(StCreativeTabs.MAIN.getKey())
 				.lang("Raw Hide")
 				.register();
 
 		// 草绳
 		GRASS_ROPE = StApis.REGISTRATE.item("grass_rope", BasicItem::new)
-				.model(ItemModelGen.materialModel())
+				.model(ItemModelGen.material())
 				.tab(StCreativeTabs.MAIN.getKey())
 				.lang("Grass Rope")
 				.register();
 
 		// 燧石石片
 		FLINT_FLAKE = StApis.REGISTRATE.item("flint_flake", BasicItem::new)
-				.model(ItemModelGen.materialModel())
+				.model(ItemModelGen.material())
 				.tab(StCreativeTabs.MAIN.getKey())
 				.lang("Flint Flake")
 				.register();
 
 		// 燧石碎屑
 		FLINT_CHIPS = StApis.REGISTRATE.item("flint_chips", BasicItem::new)
-				.model(ItemModelGen.materialModel())
+				.model(ItemModelGen.material())
 				.tab(StCreativeTabs.MAIN.getKey())
 				.lang("Flint Chips")
 				.register();

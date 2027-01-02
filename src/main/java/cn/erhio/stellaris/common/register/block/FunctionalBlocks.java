@@ -3,6 +3,7 @@ package cn.erhio.stellaris.common.register.block;
 import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.api.block.BasicBlock;
 import cn.erhio.stellaris.api.client.model.ItemModelGen;
+import cn.erhio.stellaris.common.block.crucible.CeramicCrucibleBlock;
 import cn.erhio.stellaris.common.block.drying_rack.DryingRackBlock;
 import cn.erhio.stellaris.common.block.fermentation_barrel.FermentationBarrelBlock;
 import cn.erhio.stellaris.common.block.pit_kiln.PitKilnBlock;
@@ -47,7 +48,19 @@ public class FunctionalBlocks {
      */
 	public static final BlockEntry<FermentationBarrelBlock> FERMENTATION_BARREL;
 
+	/**
+	 * 独立放置的陶坩埚, 物品由陶器注册入口提供
+	 */
+	public static final BlockEntry<CeramicCrucibleBlock> CERAMIC_CRUCIBLE;
+
 	static {
+		CERAMIC_CRUCIBLE = StApis.REGISTRATE.block("ceramic_crucible", CeramicCrucibleBlock::new)
+				.blockstate(CeramicCrucibleBlock.genBlockState())
+				.loot(BasicBlock.genSelfLoot())
+				.tag(MiningTypes.PICKAXE.tag())
+				.lang("Ceramic Crucible")
+				.register();
+
 		FERMENTATION_BARREL = StApis.REGISTRATE.block("fermentation_barrel", FermentationBarrelBlock::new)
 				.blockstate(FermentationBarrelBlock.genBlockState())
 				.loot(BasicBlock.genSelfLoot())

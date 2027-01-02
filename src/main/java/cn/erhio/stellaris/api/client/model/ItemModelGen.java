@@ -76,7 +76,7 @@ public class ItemModelGen {
 	 *
 	 * @return 材料模型生成器
 	 */
-	public static <T extends Item> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> materialModel() {
+	public static <T extends Item> NonNullBiConsumer<DataGenContext<Item, T>, RegistrateItemModelProvider> material() {
 		return (context, provider) -> {
 			provider.generated(context::getEntry, provider.modLoc("item/material/" + provider.name(context::getEntry)));
 		};

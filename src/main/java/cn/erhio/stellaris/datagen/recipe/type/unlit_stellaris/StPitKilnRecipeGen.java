@@ -2,7 +2,11 @@ package cn.erhio.stellaris.datagen.recipe.type.unlit_stellaris;
 
 import cn.erhio.stellaris.api.data.recipe.builder.pit_kiln.PitKilnBatchBuilder;
 import cn.erhio.stellaris.api.data.recipe.builder.pit_kiln.PitKilnBuilder;
+import cn.erhio.stellaris.api.fluid.FluidAmounts;
 import cn.erhio.stellaris.common.recipe.pit_kiln.PitKilnRecipe;
+import cn.erhio.stellaris.common.recipe.pit_kiln.PitSmeltingRecipe;
+import cn.erhio.stellaris.common.register.StMaterialTypes;
+import cn.erhio.stellaris.common.register.StMaterials;
 import cn.erhio.stellaris.common.register.item.StFoods;
 import cn.erhio.stellaris.common.register.item.StPotteryItems;
 import cn.erhio.stellaris.common.register.item.StTools;
@@ -52,11 +56,35 @@ public class StPitKilnRecipeGen extends StRecipeProvider {
 
 		charcoal(output);
 		roastChicken(output);
+		smelting(output);
 		fire(output, StPotteryItems.COATED_POT, StPotteryItems.GLAZED_POT);
 
 		forEachPottery((dry, result) -> {
 			fire(output, dry, result);
 		});
+	}
+
+	private static void smelting(RecipeOutput output) {
+		Ingredient copper = Ingredient.of(StMaterials.COPPER.getItem(StMaterialTypes.CRUSHED_ORE));
+		Ingredient tin = Ingredient.of(StMaterials.TIN.getItem(StMaterialTypes.CRUSHED_ORE));
+		for (int count = 2; count <= 8; count += 2) {
+			int amount = count / 2 * FluidAmounts.INGOT;
+			smelting(output, "copper_" + count, "copper", copper, count, Ingredient.EMPTY, 0, 1100, 600, amount, 1085);
+			smelting(output, "tin_" + count, "tin", tin, count, Ingredient.EMPTY, 0, 1000, 600, amount, 232);
+		}
+		smelting(output, "bronze", "bronze", copper, 6, tin, 2, 1100, 900, 4 * FluidAmounts.INGOT, 950);
+	}
+
+	private static void smelting(RecipeOutput output, String name, String metal, Ingredient primary, int primaryCount,
+			Ingredient secondary, int secondaryCount, int temperature, int time, int amount, int freezingPoint) {
+		PitSmeltingRecipe recipe = new PitSmeltingRecipe(
+				Ingredient.of(Items.CHARCOAL),
+				Ingredient.of(StPotteryItems.FIRED_CRUCIBLE.get()),
+				Ingredient.of(StPotteryItems.FIRED_TUYERE.get()),
+				igniters(), primary, secondary, 1, 3, 1800, primaryCount, secondaryCount,
+				temperature, time, amount, freezingPoint, metal
+		);
+		output.accept(save("pit_smelting/" + name), recipe, null);
 	}
 
 	/**

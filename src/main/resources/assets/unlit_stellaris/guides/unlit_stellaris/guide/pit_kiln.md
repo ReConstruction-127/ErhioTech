@@ -46,7 +46,7 @@ Load one to four dry pieces. Different shapes can share a kiln. Wet clay and uns
 
 Before lighting, sneak and right-click with an empty hand to take back the last item you placed.
 
-For any batch, finish adding straw and logs, then right-click with flint in both hands. Each click has a 25% chance to light just that kiln. Fire does not spread. In Survival, each attempt has a separate 50% chance to consume one flint from your main hand.
+For firing pottery, making charcoal, or roasting chicken, finish adding straw and logs, then right-click with flint in both hands. Each click has a 25% chance to light just that kiln. Fire does not spread. In Survival, each attempt has a separate 50% chance to consume one flint from your main hand.
 
 Right-click with a fire drill or flint and steel. Fire spreads through ready kilns on the same level, including diagonals. The number of kilns lit cannot exceed the tool’s remaining durability. Standing on a burning kiln hurts.
 
@@ -55,6 +55,17 @@ Once the fire goes out, right-click with an empty hand to collect one item at a 
 Rain and snow do not interrupt firing. Breaking the kiln, floor or any side wall during firing returns the items under the straw but costs all the fuel.
 
 You can fire pots, crucibles, tuyeres, firebricks and molds for ingots, pickaxe heads, axe heads, hammer heads, shovel heads, hoe heads, sword blades and saw blades.
+
+## Smelt ore in the pit
+
+1. Sneak and right-click the floor of the same kind of dirt pit with one piece of charcoal.
+2. Keep sneaking and right-click to add an empty ceramic crucible, the crushed ore, and three more pieces of charcoal, in that order. Then insert a ceramic tuyere at the edge of the pit. Add the ore pieces in any order. Use 2, 4, 6, or 8 pieces of crushed copper ore or crushed tin ore for a single metal. Bronze takes exactly 6 crushed copper ore and 2 crushed tin ore.
+3. Before lighting, sneak and right-click with an empty hand to remove the last item you added. Once loaded, light the pit with flint in both hands, a fire drill, or flint and steel. Light each smelting pit individually. Fire cannot spread to or from it.
+4. Aim at the tuyere opening and hold right-click with an empty hand to blow air. This costs a small amount of hunger. The four pieces of charcoal burn for 90 seconds in total. Copper and bronze need 1,100 °C, and tin needs 1,000 °C. Hold at temperature for 30 seconds for copper or tin, or 45 seconds for bronze. When you stop blowing, the temperature drops. The timer pauses below the required temperature and resumes when the pit heats up again. The pit cools once the fuel runs out.
+
+Every two pieces of a single ore yield one ingot's worth of metal (90 mB). A bronze batch yields four ingots' worth (360 mB). Finished metal stays in the pit and solidifies as it cools. Pouring and casting are planned for later. After lighting, breaking the pit returns the empty crucible and tuyere. It also returns the ore if smelting is unfinished. Finished metal is lost when the pit is broken, and charcoal is never returned after lighting.
+
+You can also place an empty ceramic crucible on ordinary ground. Wooden tongs, leather bellows, and casting are planned for later.
 
 ## Carrying water in a ceramic pot
 

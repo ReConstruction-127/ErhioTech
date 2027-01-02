@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -75,7 +76,7 @@ public class PitKilnBlock extends BasicEntityBlock<PitKilnBlockEntity> {
 	 * 禁止活塞搬运, 烧制时发光
 	 */
 	public PitKilnBlock(Properties properties) {
-		super(properties.noOcclusion().noLootTable().strength(0.5F)
+		super(properties.dynamicShape().noOcclusion().noLootTable().strength(0.5F)
 				.pushReaction(PushReaction.BLOCK).lightLevel(litBlockEmission(13)));
 	}
 
@@ -108,7 +109,7 @@ public class PitKilnBlock extends BasicEntityBlock<PitKilnBlockEntity> {
 		BlockPos pos = floor.above();
 		return !stack.isEmpty() && level.getBlockState(floor).is(BlockTags.DIRT)
 				&& level.isEmptyBlock(pos) && enclosed(level, pos)
-				&& PitKilnBlockEntity.find(level, stack, null) != null;
+				&& (PitKilnBlockEntity.find(level, stack, null) != null || PitSmelting.canStart(level, stack));
 	}
 
 	/**
@@ -126,7 +127,7 @@ public class PitKilnBlock extends BasicEntityBlock<PitKilnBlockEntity> {
 	/**
 	 * 在服务端统一处理开窑和后续交互, 避免点火工具在坑顶放火
 	 */
-	public static void interact(Level level, BlockPos hit, Player player, InteractionHand hand) {
+	public static void interact(Level level, BlockPos hit, Player player, InteractionHand hand, Vec3 hitPoint) {
 		if (level.isClientSide()) {
 			return;
 		}
@@ -139,7 +140,7 @@ public class PitKilnBlock extends BasicEntityBlock<PitKilnBlockEntity> {
 			return;
 		}
 		if (level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln) {
-			kiln.use(player, hand);
+			kiln.use(player, hand, hitPoint);
 		}
 	}
 
@@ -170,6 +171,10 @@ public class PitKilnBlock extends BasicEntityBlock<PitKilnBlockEntity> {
 	 */
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		if (state.getValue(STAGE) == 0 && level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln
+				&& kiln.getSmelting() != null) {
+			return kiln.getSmelting().shape();
+		}
 		return SHAPES[state.getValue(STAGE)];
 	}
 

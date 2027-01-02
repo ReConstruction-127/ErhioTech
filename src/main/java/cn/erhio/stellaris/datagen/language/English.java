@@ -190,6 +190,14 @@ public class English {
 	 * 添加坑窑状态与整窑用料提示
 	 */
 	private static void addPitKiln(EnglishLangProvider provider) {
+		provider.add(StTranKeys.PIT_SMELTING_HEAT, "%s °C · %s/%s s at %s °C");
+		provider.add(StTranKeys.PIT_SMELTING_BLOW, "Hold use on the tuyere with an empty hand");
+		provider.add(StTranKeys.PIT_SMELTING_LOSS, "Breaking the pit destroys the metal");
+		provider.add(StTranKeys.PIT_SMELTING_COLD, "Solidified · %s mB");
+		provider.add(StTranKeys.PIT_SMELTING_LIQUID, "Molten · %s mB");
+		provider.add(StTranKeys.PIT_SMELTING_SPENT, "Out of charcoal. Break the pit to recover the ore.");
+		provider.add(StTranKeys.PIT_SMELTING_PREP, "Charcoal → crucible → ore → charcoal → tuyere");
+		provider.add(StTranKeys.PIT_SMELTING_READY, "Ready to ignite");
 		provider.add(StTranKeys.PIT_KILN_MISSING, "Missing batch. Sneak and right-click empty-handed to unload.");
 		provider.add(StTranKeys.PIT_KILN_BATCH, "1–%s · %s s · %s °C");
 	}

@@ -207,7 +207,6 @@ public class Chinese {
 		provider.addItem(StPotteryItems.ASH_GLAZE, "灰釉");
 		provider.addItem(StPotteryItems.COATED_POT, "已上釉的陶罐");
 		provider.addItem(StPotteryItems.GLAZED_POT, "釉陶罐");
-		provider.addItem(StPotteryItems.FIRED_CRUCIBLE, "陶坩埚");
 		provider.addItem(StPotteryItems.FIRED_TUYERE, "陶鼓风管");
 		provider.addItem(StPotteryItems.FIRED_INGOT_MOLD, "陶制锭模");
 		provider.addItem(StPotteryItems.FIRED_PICKAXE_MOLD, "陶制镐头模");
@@ -235,6 +234,7 @@ public class Chinese {
 		provider.addBlock(FunctionalBlocks.PIT_KILN, "坑窑");
 		provider.addBlock(FunctionalBlocks.WOODEN_TROUGH, "木槽");
 		provider.addBlock(FunctionalBlocks.SOAK_PIT, "砂砾渗坑");
+		provider.addBlock(FunctionalBlocks.CERAMIC_CRUCIBLE, "陶坩埚");
 		addOre(provider, OreBlocks.TIN, "锡");
 		addArchitecture(provider, ArchitectureBlocks.COKE_OVEN_BRICKS, "焦炉砖");
 	}
@@ -425,6 +425,14 @@ public class Chinese {
 	 * 添加坑窑状态与整窑用料提示
 	 */
 	private static void addPitKiln(ChineseLangProvider provider) {
+		provider.add(StTranKeys.PIT_SMELTING_HEAT, "%s °C · 保温 %s/%s 秒（需 %s °C）");
+		provider.add(StTranKeys.PIT_SMELTING_BLOW, "空手对准陶管口长按右键吹风");
+		provider.add(StTranKeys.PIT_SMELTING_LOSS, "拆坑会损失全部金属");
+		provider.add(StTranKeys.PIT_SMELTING_COLD, "已凝固 · %s mB");
+		provider.add(StTranKeys.PIT_SMELTING_LIQUID, "熔融 · %s mB");
+		provider.add(StTranKeys.PIT_SMELTING_SPENT, "木炭耗尽，拆坑回收原矿");
+		provider.add(StTranKeys.PIT_SMELTING_PREP, "木炭 → 坩埚 → 碎矿 → 木炭 → 陶管");
+		provider.add(StTranKeys.PIT_SMELTING_READY, "可点火");
 		provider.add(StTranKeys.PIT_KILN_MISSING, "方案失效，潜行空手右击取回材料");
 		provider.add(StTranKeys.PIT_KILN_BATCH, "每窑 1～%s 件 · %s 秒 · %s °C");
 	}

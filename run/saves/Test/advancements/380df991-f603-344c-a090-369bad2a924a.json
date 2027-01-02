@@ -1583,12 +1583,6 @@
     },
     "done": true
   },
-  "unlit_stellaris:recipes/misc/crafting/shapeless/wooden_trough": {
-    "criteria": {
-      "rope": "2026-12-30 12:28:28 +0800"
-    },
-    "done": true
-  },
   "unlit_stellaris:recipes/decorations/crafting/shaped/pottery/drying_rack": {
     "criteria": {
       "rope": "2026-12-30 12:28:28 +0800"
@@ -1796,6 +1790,12 @@
   "minecraft:recipes/misc/netherite_ingot_from_netherite_block": {
     "criteria": {
       "has_netherite_block": "2026-12-30 14:47:00 +0800"
+    },
+    "done": true
+  },
+  "unlit_stellaris:recipes/decorations/crafting/shaped/workbench/earth_kiln_controller": {
+    "criteria": {
+      "has_tuyere": "2027-01-02 09:25:21 +0800"
     },
     "done": true
   },

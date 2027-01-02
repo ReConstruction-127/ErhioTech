@@ -1,10 +1,12 @@
 package cn.erhio.stellaris.common.register.item;
 
 import cn.erhio.stellaris.api.StApis;
+import cn.erhio.stellaris.api.block.BasicBlockItem;
 import cn.erhio.stellaris.api.client.model.ItemModelGen;
 import cn.erhio.stellaris.api.item.BasicItem;
 import cn.erhio.stellaris.common.item.tool.CeramicPotItem;
 import cn.erhio.stellaris.common.register.StCreativeTabs;
+import cn.erhio.stellaris.common.register.block.FunctionalBlocks;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
@@ -176,7 +178,7 @@ public class StPotteryItems {
 	/**
 	 * 陶坩埚
 	 */
-	public static final ItemEntry<BasicItem> FIRED_CRUCIBLE;
+	public static final ItemEntry<BasicBlockItem> FIRED_CRUCIBLE;
 
 	/**
 	 * 陶鼓风管
@@ -300,7 +302,19 @@ public class StPotteryItems {
 				.lang("Glazed Pot")
 				.register();
 
-		FIRED_CRUCIBLE = fired("ceramic_crucible", "Ceramic Crucible", DRY_CRUCIBLE, tools);
+		FIRED_CRUCIBLE = StApis.REGISTRATE.item("ceramic_crucible", (properties) -> {
+			return new BasicBlockItem(FunctionalBlocks.CERAMIC_CRUCIBLE.get(), properties);
+		})
+				.model(ItemModelGen.generated("item/pottery/" + DRY_CRUCIBLE.getId().getPath()))
+				.color(() -> {
+					return () -> {
+						return (stack, layer) -> {
+							return 0xFFFF9672;
+						};
+					};
+				})
+				.tab(tools)
+				.register();
 		FIRED_TUYERE = fired("ceramic_tuyere", "Ceramic Tuyere", DRY_TUYERE, main);
 		FIRED_INGOT_MOLD = fired("ceramic_ingot_mold", "Ceramic Ingot Mold", DRY_INGOT_MOLD, tools);
 		FIRED_PICKAXE_MOLD = fired("ceramic_pickaxe_mold", "Ceramic Pickaxe Head Mold", DRY_PICKAXE_MOLD, tools);

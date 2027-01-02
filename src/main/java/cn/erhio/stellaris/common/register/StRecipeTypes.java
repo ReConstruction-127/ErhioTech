@@ -14,6 +14,8 @@ import cn.erhio.stellaris.common.recipe.milling.MillingRecipe;
 import cn.erhio.stellaris.common.recipe.milling.MillingSerializer;
 import cn.erhio.stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.stellaris.common.recipe.pit_kiln.PitKilnSerializer;
+import cn.erhio.stellaris.common.recipe.pit_kiln.PitSmeltingRecipe;
+import cn.erhio.stellaris.common.recipe.pit_kiln.PitSmeltingSerializer;
 import cn.erhio.stellaris.common.recipe.processing.ProcessingRecipe;
 import cn.erhio.stellaris.common.recipe.processing.ProcessingSerializer;
 import com.tterrag.registrate.util.entry.RegistryEntry;
@@ -44,6 +46,8 @@ public class StRecipeTypes {
 	 */
 	public static final RecipeEntry<PitKilnRecipe> PIT_KILN;
 
+	public static final RecipeEntry<PitSmeltingRecipe> PIT_SMELTING;
+
 	/**
 	 * 木桶配方
 	 */
@@ -60,8 +64,12 @@ public class StRecipeTypes {
 	public static final RecipeEntry<ProcessingRecipe> PROCESSING;
 
 	static {
-		PROCESSING = StApis.REGISTRATE.recipe("processing", ProcessingSerializer::new).register();
-		PIT_KILN = StApis.REGISTRATE.recipe("pit_kiln", PitKilnSerializer::new).register();
+		PROCESSING = StApis.REGISTRATE.recipe("processing", ProcessingSerializer::new)
+				.register();
+		PIT_KILN = StApis.REGISTRATE.recipe("pit_kiln", PitKilnSerializer::new)
+				.register();
+		PIT_SMELTING = StApis.REGISTRATE.recipe("pit_smelting", PitSmeltingSerializer::new)
+				.register();
 		IMPRINTING = StApis.REGISTRATE
 				.<RecipeSerializer<?>, RecipeSerializer<ImprintingRecipe>>generic("imprinting", Registries.RECIPE_SERIALIZER, ImprintingSerializer::new)
 				.register();

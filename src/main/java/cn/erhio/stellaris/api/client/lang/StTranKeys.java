@@ -87,6 +87,14 @@ public class StTranKeys {
 			KNAPPING_JEI;
 
 	public static final String
+			PIT_SMELTING_HEAT,
+			PIT_SMELTING_BLOW,
+			PIT_SMELTING_LOSS,
+			PIT_SMELTING_COLD,
+			PIT_SMELTING_LIQUID,
+			PIT_SMELTING_SPENT,
+			PIT_SMELTING_PREP,
+			PIT_SMELTING_READY,
 			PIT_KILN_MISSING,
 			PIT_KILN_BATCH;
 
@@ -189,6 +197,14 @@ public class StTranKeys {
 		KNAPPING_BROKEN = langKey("knapping", "broken");
 		KNAPPING_JEI = langKey("knapping", "jei");
 
+		PIT_SMELTING_HEAT = langKey("pit_smelting", "heat");
+		PIT_SMELTING_BLOW = langKey("pit_smelting", "blow");
+		PIT_SMELTING_LOSS = langKey("pit_smelting", "loss");
+		PIT_SMELTING_COLD = langKey("pit_smelting", "cold");
+		PIT_SMELTING_LIQUID = langKey("pit_smelting", "liquid");
+		PIT_SMELTING_SPENT = langKey("pit_smelting", "spent");
+		PIT_SMELTING_PREP = langKey("pit_smelting", "prep");
+		PIT_SMELTING_READY = langKey("pit_smelting", "ready");
 		PIT_KILN_MISSING = langKey("pit_kiln", "missing");
 		PIT_KILN_BATCH = langKey("pit_kiln", "batch");
 	}

@@ -3,6 +3,7 @@ package cn.erhio.stellaris.compat.jade.provider;
 import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.common.block.pit_kiln.PitKilnBlockEntity;
+import cn.erhio.stellaris.common.block.pit_kiln.PitSmelting;
 import cn.erhio.stellaris.compat.jade.StJadePlugin;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -27,6 +28,10 @@ public class PitKilnProvider implements IBlockComponentProvider {
 		if (!(accessor.getBlockEntity() instanceof PitKilnBlockEntity kiln)) {
 			return;
 		}
+		if (kiln.getSmelting() != null) {
+			addSmelting(tooltip, kiln.getSmelting());
+			return;
+		}
 		addGroup(tooltip, kiln, 0);
 		if (kiln.getRemaining() > 0) {
 			long seconds = (kiln.getRemaining() + 19L) / 20;
@@ -47,10 +52,40 @@ public class PitKilnProvider implements IBlockComponentProvider {
 	 * 同组内合并相同物品, 保留混烧材料和不同原木的实际数量
 	 */
 	private static void addGroup(ITooltip tooltip, PitKilnBlockEntity kiln, int start) {
+		List<ItemStack> contents = new ArrayList<>();
+		for (int slot = start; slot < start + kiln.getCount(start); slot++) {
+			contents.add(kiln.stack(slot));
+		}
+		addItems(tooltip, contents);
+	}
+
+	private static void addSmelting(ITooltip tooltip, PitSmelting pit) {
+		if (pit.getTime() == 0) {
+			addItems(tooltip, pit.getContents());
+			tooltip.add(Component.translatable(pit.getPipe() == null ? StTranKeys.PIT_SMELTING_PREP : StTranKeys.PIT_SMELTING_READY));
+			return;
+		}
+		if (pit.done()) {
+			tooltip.add(pit.liquid().getHoverName().copy().append(" · " + pit.temperature() + " °C"));
+			tooltip.add(Component.translatable(pit.molten() ? StTranKeys.PIT_SMELTING_LIQUID : StTranKeys.PIT_SMELTING_COLD, pit.getVolume()));
+			tooltip.add(Component.translatable(StTranKeys.PIT_SMELTING_LOSS));
+			return;
+		}
+		addItems(tooltip, pit.ores());
+		tooltip.add(Component.translatable(StTranKeys.PIT_SMELTING_HEAT, pit.temperature(), pit.getProgress() / 20,
+				pit.getTime() / 20, pit.getTarget()));
+		if (pit.getBurn() > 0) {
+			int seconds = (pit.getBurn() + 19) / 20;
+			tooltip.add(Component.translatable(StTranKeys.TOOLTIP_BURN_REMAINING, String.format("%d:%02d", seconds / 60, seconds % 60)));
+			tooltip.add(Component.translatable(StTranKeys.PIT_SMELTING_BLOW));
+		} else {
+			tooltip.add(Component.translatable(StTranKeys.PIT_SMELTING_SPENT));
+		}
+	}
+
+	private static void addItems(ITooltip tooltip, List<ItemStack> contents) {
 		List<ItemStack> stacks = new ArrayList<>();
-		int end = start + kiln.getCount(start);
-		for (int slot = start; slot < end; slot++) {
-			ItemStack item = kiln.stack(slot);
+		for (ItemStack item : contents) {
 			ItemStack match = ItemStack.EMPTY;
 			for (ItemStack stack : stacks) {
 				if (ItemStack.isSameItemSameComponents(stack, item)) {

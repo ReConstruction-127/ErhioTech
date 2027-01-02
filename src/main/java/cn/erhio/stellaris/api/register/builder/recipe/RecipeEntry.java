@@ -4,6 +4,7 @@ import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -31,6 +32,10 @@ public class RecipeEntry<T extends Recipe<?>> extends RegistryEntry<RecipeType<?
 
 	public RecipeSerializer<T> getSerializer() {
 		return serializer.get();
+	}
+
+	public mezz.jei.api.recipe.RecipeType<RecipeHolder<T>> getJeiType() {
+		return mezz.jei.api.recipe.RecipeType.createFromVanilla(getRecipeType());
 	}
 
 	public Supplier<RecipeType<T>> typeHolder() {

@@ -5,8 +5,8 @@ import cn.erhio.stellaris.client.knapping.KnappingGrid;
 import cn.erhio.stellaris.client.knapping.KnappingScreen;
 import cn.erhio.stellaris.common.recipe.knapping.KnappingCatalyst;
 import cn.erhio.stellaris.common.recipe.knapping.KnappingRecipe;
+import cn.erhio.stellaris.common.register.StRecipeTypes;
 import cn.erhio.stellaris.common.register.item.StTools;
-import cn.erhio.stellaris.compat.jei.api.JeiRecipeType;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -55,7 +55,7 @@ public class KnappingCategory extends ModularUIRecipeCategory<RecipeHolder<Knapp
 	 */
 	@Override
 	public RecipeType<RecipeHolder<KnappingRecipe>> getRecipeType() {
-		return JeiRecipeType.KNAPPING;
+		return StRecipeTypes.KNAPPING.getJeiType();
 	}
 
 	/**

@@ -1,8 +1,8 @@
 package cn.erhio.stellaris.compat.jei.category;
 
 import cn.erhio.stellaris.common.recipe.milling.MillingRecipe;
+import cn.erhio.stellaris.common.register.StRecipeTypes;
 import cn.erhio.stellaris.common.register.block.FunctionalBlocks;
-import cn.erhio.stellaris.compat.jei.api.JeiRecipeType;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -50,7 +50,7 @@ public class MillingCategory extends ModularUIRecipeCategory<RecipeHolder<Millin
 	 */
 	@Override
 	public RecipeType<RecipeHolder<MillingRecipe>> getRecipeType() {
-		return JeiRecipeType.MILLING;
+		return StRecipeTypes.MILLING.getJeiType();
 	}
 
 	/**

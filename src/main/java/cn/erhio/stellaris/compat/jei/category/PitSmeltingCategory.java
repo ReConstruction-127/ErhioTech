@@ -3,9 +3,9 @@ package cn.erhio.stellaris.compat.jei.category;
 import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.common.block.pit_kiln.PitSmelting;
 import cn.erhio.stellaris.common.recipe.pit_kiln.PitSmeltingRecipe;
+import cn.erhio.stellaris.common.register.StRecipeTypes;
 import cn.erhio.stellaris.common.register.item.StPotteryItems;
 import cn.erhio.stellaris.common.register.item.StTools;
-import cn.erhio.stellaris.compat.jei.api.JeiRecipeType;
 import cn.erhio.stellaris.tags.StItemTags;
 import cn.erhio.stellaris.tags.StMaterialTags;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
@@ -55,7 +55,7 @@ public class PitSmeltingCategory extends ModularUIRecipeCategory<RecipeHolder<Pi
 
 	@Override
 	public RecipeType<RecipeHolder<PitSmeltingRecipe>> getRecipeType() {
-		return JeiRecipeType.PIT_SMELTING;
+		return StRecipeTypes.PIT_SMELTING.getJeiType();
 	}
 
 	@Override

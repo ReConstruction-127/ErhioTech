@@ -3,8 +3,8 @@ package cn.erhio.stellaris.compat.jei.category;
 import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.common.recipe.barrel.BarrelRecipe;
+import cn.erhio.stellaris.common.register.StRecipeTypes;
 import cn.erhio.stellaris.common.register.block.FunctionalBlocks;
-import cn.erhio.stellaris.compat.jei.api.JeiRecipeType;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -55,7 +55,7 @@ public class BarrelCategory extends ModularUIRecipeCategory<RecipeHolder<BarrelR
 	 */
 	@Override
 	public RecipeType<RecipeHolder<BarrelRecipe>> getRecipeType() {
-		return JeiRecipeType.BARREL;
+		return StRecipeTypes.BARREL.getJeiType();
 	}
 
 	/**

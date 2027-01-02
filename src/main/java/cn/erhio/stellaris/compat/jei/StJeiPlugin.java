@@ -8,7 +8,6 @@ import cn.erhio.stellaris.common.recipe.pit_kiln.PitKilnRecipe;
 import cn.erhio.stellaris.common.register.StRecipeTypes;
 import cn.erhio.stellaris.common.register.block.FunctionalBlocks;
 import cn.erhio.stellaris.common.register.item.StPotteryItems;
-import cn.erhio.stellaris.compat.jei.api.JeiRecipeType;
 import cn.erhio.stellaris.compat.jei.category.BarrelCategory;
 import cn.erhio.stellaris.compat.jei.category.DryingCategory;
 import cn.erhio.stellaris.compat.jei.category.MillingCategory;
@@ -83,19 +82,19 @@ public class StJeiPlugin implements IModPlugin {
 		}
 		RecipeManager manager = level.getRecipeManager();
 
-		registration.addRecipes(JeiRecipeType.KNAPPING, KnappingRecipe.all(level));
-		registration.addRecipes(JeiRecipeType.DRYING, DryingRecipe.all(level));
+		registration.addRecipes(StRecipeTypes.KNAPPING.getJeiType(), KnappingRecipe.all(level));
+		registration.addRecipes(StRecipeTypes.DRYING.getJeiType(), DryingRecipe.all(level));
 		List<RecipeHolder<PitKilnRecipe>> recipes = new ArrayList<>();
 		for (RecipeHolder<PitKilnRecipe> recipe : manager.getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
 			if (!recipe.value().isBatch() && PitKilnBatchRecipe.find(level, recipe.value().getBatchId()) != null) {
 				recipes.add(recipe);
 			}
 		}
-		registration.addRecipes(JeiRecipeType.PIT_KILN, recipes);
-		registration.addRecipes(JeiRecipeType.PIT_SMELTING, manager.getAllRecipesFor(StRecipeTypes.PIT_SMELTING.getRecipeType()));
-		registration.addRecipes(JeiRecipeType.BARREL, manager.getAllRecipesFor(StRecipeTypes.BARREL.getRecipeType()));
-		registration.addRecipes(JeiRecipeType.MILLING, manager.getAllRecipesFor(StRecipeTypes.MILLING.getRecipeType()));
-		registration.addRecipes(JeiRecipeType.PROCESSING, manager.getAllRecipesFor(StRecipeTypes.PROCESSING.getRecipeType()));
+		registration.addRecipes(StRecipeTypes.PIT_KILN.getJeiType(), recipes);
+		registration.addRecipes(StRecipeTypes.PIT_SMELTING.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.PIT_SMELTING.getRecipeType()));
+		registration.addRecipes(StRecipeTypes.BARREL.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.BARREL.getRecipeType()));
+		registration.addRecipes(StRecipeTypes.MILLING.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.MILLING.getRecipeType()));
+		registration.addRecipes(StRecipeTypes.PROCESSING.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.PROCESSING.getRecipeType()));
 	}
 
 	/**
@@ -105,18 +104,18 @@ public class StJeiPlugin implements IModPlugin {
 	 */
 	@Override
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-		registration.addRecipeCatalyst(FunctionalBlocks.DRYING_RACK.asStack(), JeiRecipeType.DRYING);
+		registration.addRecipeCatalyst(FunctionalBlocks.DRYING_RACK.asStack(), StRecipeTypes.DRYING.getJeiType());
 		pitKilnCatalysts(registration);
-		registration.addRecipeCatalyst(StPotteryItems.FIRED_CRUCIBLE.asStack(), JeiRecipeType.PIT_SMELTING);
-		registration.addRecipeCatalyst(StPotteryItems.FIRED_TUYERE.asStack(), JeiRecipeType.PIT_SMELTING);
-		registration.addRecipeCatalyst(FunctionalBlocks.WOODEN_TROUGH.asStack(), JeiRecipeType.PROCESSING);
-		registration.addRecipeCatalyst(FunctionalBlocks.FERMENTATION_BARREL.asStack(), JeiRecipeType.BARREL);
-		registration.addRecipeCatalyst(FunctionalBlocks.STONE_MILL.asStack(), JeiRecipeType.MILLING);
+		registration.addRecipeCatalyst(StPotteryItems.FIRED_CRUCIBLE.asStack(), StRecipeTypes.PIT_SMELTING.getJeiType());
+		registration.addRecipeCatalyst(StPotteryItems.FIRED_TUYERE.asStack(), StRecipeTypes.PIT_SMELTING.getJeiType());
+		registration.addRecipeCatalyst(FunctionalBlocks.WOODEN_TROUGH.asStack(), StRecipeTypes.PROCESSING.getJeiType());
+		registration.addRecipeCatalyst(FunctionalBlocks.FERMENTATION_BARREL.asStack(), StRecipeTypes.BARREL.getJeiType());
+		registration.addRecipeCatalyst(FunctionalBlocks.STONE_MILL.asStack(), StRecipeTypes.MILLING.getJeiType());
 	}
 
 	/**
-     * 按整窑方案收集点火工具并去重
-     */
+	 * 按整窑方案收集点火工具并去重
+	 */
 	private void pitKilnCatalysts(IRecipeCatalystRegistration registration) {
 		Level level = Minecraft.getInstance().level;
 		if (level == null) {
@@ -131,7 +130,7 @@ public class StJeiPlugin implements IModPlugin {
 			}
 			for (ItemStack igniter : rules.getIgniter().getItems()) {
 				if (registeredIgniters.add(igniter.getItem())) {
-					registration.addRecipeCatalyst(igniter, JeiRecipeType.PIT_KILN);
+					registration.addRecipeCatalyst(igniter, StRecipeTypes.PIT_KILN.getJeiType());
 				}
 			}
 		}

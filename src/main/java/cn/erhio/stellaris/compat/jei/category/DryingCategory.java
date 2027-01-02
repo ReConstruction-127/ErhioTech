@@ -2,8 +2,8 @@ package cn.erhio.stellaris.compat.jei.category;
 
 import cn.erhio.stellaris.api.StApis;
 import cn.erhio.stellaris.common.recipe.drying.DryingRecipe;
+import cn.erhio.stellaris.common.register.StRecipeTypes;
 import cn.erhio.stellaris.common.register.block.FunctionalBlocks;
-import cn.erhio.stellaris.compat.jei.api.JeiRecipeType;
 import com.lowdragmc.lowdraglib2.gui.texture.SpriteTexture;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
@@ -69,7 +69,7 @@ public class DryingCategory extends ModularUIRecipeCategory<RecipeHolder<DryingR
 	 */
 	@Override
 	public RecipeType<RecipeHolder<DryingRecipe>> getRecipeType() {
-		return JeiRecipeType.DRYING;
+		return StRecipeTypes.DRYING.getJeiType();
 	}
 
 	/**

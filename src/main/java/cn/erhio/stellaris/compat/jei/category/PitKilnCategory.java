@@ -4,8 +4,8 @@ import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.common.block.pit_kiln.PitKilnBlockEntity;
 import cn.erhio.stellaris.common.recipe.pit_kiln.PitKilnBatchRecipe;
 import cn.erhio.stellaris.common.recipe.pit_kiln.PitKilnRecipe;
+import cn.erhio.stellaris.common.register.StRecipeTypes;
 import cn.erhio.stellaris.common.register.block.FunctionalBlocks;
-import cn.erhio.stellaris.compat.jei.api.JeiRecipeType;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -59,7 +59,7 @@ public class PitKilnCategory extends ModularUIRecipeCategory<RecipeHolder<PitKil
 	 */
 	@Override
 	public RecipeType<RecipeHolder<PitKilnRecipe>> getRecipeType() {
-		return JeiRecipeType.PIT_KILN;
+		return StRecipeTypes.PIT_KILN.getJeiType();
 	}
 
 	/**

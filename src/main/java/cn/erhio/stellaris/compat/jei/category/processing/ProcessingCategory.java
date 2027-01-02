@@ -3,9 +3,9 @@ package cn.erhio.stellaris.compat.jei.category.processing;
 import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.common.recipe.processing.ProcessingRecipe;
 import cn.erhio.stellaris.common.register.StDataComponents;
+import cn.erhio.stellaris.common.register.StRecipeTypes;
 import cn.erhio.stellaris.common.register.block.FunctionalBlocks;
 import cn.erhio.stellaris.common.register.item.StPotteryItems;
-import cn.erhio.stellaris.compat.jei.api.JeiRecipeType;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
@@ -62,7 +62,7 @@ public class ProcessingCategory extends ModularUIRecipeCategory<RecipeHolder<Pro
 	 */
 	@Override
 	public RecipeType<RecipeHolder<ProcessingRecipe>> getRecipeType() {
-		return JeiRecipeType.PROCESSING;
+		return StRecipeTypes.PROCESSING.getJeiType();
 	}
 
 	/**

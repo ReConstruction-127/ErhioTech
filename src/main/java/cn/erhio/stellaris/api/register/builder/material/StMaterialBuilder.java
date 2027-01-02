@@ -3,6 +3,8 @@ package cn.erhio.stellaris.api.register.builder.material;
 import cn.erhio.stellaris.common.register.StMaterialTypes;
 import lombok.RequiredArgsConstructor;
 import net.minecraft.resources.ResourceLocation;
+import top.matcha.material_core.api.client.texture.FluidTexture;
+import top.matcha.material_core.api.register.fluid.MoltenFluidBuilder;
 import top.matcha.material_core.common.material.IMaterialType;
 import top.matcha.material_core.common.material.MaterialDefinition;
 
@@ -116,6 +118,21 @@ public class StMaterialBuilder {
 	 */
 	public StMaterialBuilder molten() {
 		material.molten();
+		return this;
+	}
+
+	public StMaterialBuilder molten(Consumer<MoltenFluidBuilder> configure) {
+		material.molten(configure);
+		return this;
+	}
+
+	public StMaterialBuilder molten(FluidTexture texture) {
+		material.molten(texture);
+		return this;
+	}
+
+	public StMaterialBuilder molten(FluidTexture texture, Consumer<MoltenFluidBuilder> configure) {
+		material.molten(texture, configure);
 		return this;
 	}
 

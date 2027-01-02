@@ -22,22 +22,22 @@ public class StFluidTextures {
 
 	static {
 		THICK = FluidTexture.of(
-				loadFluid("thick/flow"),
-				loadFluid("thick/still")
+				fluid("thick/flow"),
+				fluid("thick/still")
 		);
 
 		THIN = FluidTexture.of(
-				loadFluid("thin/flow"),
-				loadFluid("thin/still")
+				fluid("thin/flow"),
+				fluid("thin/still")
 		);
 
 		CREOSOTE = FluidTexture.of(
-				loadFluid("creosote/flow"),
-				loadFluid("creosote/still")
+				fluid("creosote/flow"),
+				fluid("creosote/still")
 		);
 	}
 
-	public static ResourceLocation loadFluid(String path) {
+	static ResourceLocation fluid(String path) {
 		return StApis.loadResource("fluid/" + path);
 	}
 }

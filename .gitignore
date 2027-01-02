@@ -12,6 +12,7 @@ build
 /.graphflow
 /.manual-compile
 /clear
+/.agents-anywhere
 
 # MC
 !/run/mods

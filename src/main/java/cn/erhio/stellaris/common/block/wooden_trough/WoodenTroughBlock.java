@@ -34,7 +34,7 @@ public class WoodenTroughBlock extends BasicEntityBlock<WoodenTroughBlockEntity>
 	 * 与模型对齐的槽壁和槽底
 	 */
 	@Override
-	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+	protected VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {
 		return Shapes.or(
 				box(0, 0, 0, 16, 2, 16),
 				box(0, 2, 0, 2, 12, 16),

@@ -18,8 +18,13 @@ public class UnlitStellaris {
 	public static final Logger LOGGER = LogManager.getLogger(NAME);
 
 	public UnlitStellaris(IEventBus bus) {
-		register(bus);
+		/*
+		 * 先绑定总线, 避免多模组环境下丢失客户端监听器
+		 * 尤其是机械动力等内置了Registrate的Mod
+		 * 多个Registrate似乎会导致一点奇怪的问题
+		 */
 		StApis.REGISTRATE.registerEventListeners(bus);
+		register(bus);
 	}
 
 	private static void register(IEventBus bus) {

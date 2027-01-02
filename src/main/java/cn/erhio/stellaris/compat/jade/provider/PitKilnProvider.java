@@ -66,8 +66,15 @@ public class PitKilnProvider implements IBlockComponentProvider {
 			return;
 		}
 		if (pit.done()) {
-			tooltip.add(pit.liquid().getHoverName().copy().append(" · " + pit.temperature() + " °C"));
-			tooltip.add(Component.translatable(pit.molten() ? StTranKeys.PIT_SMELTING_LIQUID : StTranKeys.PIT_SMELTING_COLD, pit.getVolume()));
+			tooltip.add(Component.literal(pit.temperature() + " °C"));
+			if (!pit.molten() && pit.getVolume() > 0) {
+				String key = switch (pit.solidMetal()) {
+					case "tin" -> StTranKeys.PIT_SMELTING_COLD_TIN;
+					case "bronze" -> StTranKeys.PIT_SMELTING_COLD_BRONZE;
+					default -> StTranKeys.PIT_SMELTING_COLD_COPPER;
+				};
+				tooltip.add(Component.translatable(key, pit.getVolume()));
+			}
 			tooltip.add(Component.translatable(StTranKeys.PIT_SMELTING_LOSS));
 			return;
 		}

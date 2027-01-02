@@ -31,7 +31,9 @@ public class StMaterials {
 				.isMetal()
 				.plate()
 				.crushedOre()
-				.molten()
+				.molten((builder) -> {
+					builder.temperatureCelsius(1085);
+				})
 				.register();
 
 		TIN = materials.register("tin", MiningLevels.STONE)

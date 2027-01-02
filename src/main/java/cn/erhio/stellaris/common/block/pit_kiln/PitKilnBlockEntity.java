@@ -32,6 +32,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -41,7 +43,7 @@ import java.util.Set;
 /**
  * 坯位, 铺底材料, 燃料和预定成品分区保存
  */
-public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlockEntity<PitKilnBlockEntity> {
+public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlockEntity<PitKilnBlockEntity>, IFluidHandler {
 	public static final int CAPACITY = 4;
 	public static final int BEDDING = CAPACITY;
 	public static final int FUEL = BEDDING + PitKilnBatchRecipe.MAX_FUEL;
@@ -58,6 +60,47 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	private int fuelSize;
 	@Getter
 	private PitSmelting smelting;
+
+	// 只让装有坩埚的冶炼坑提供只读流体槽
+	@Nullable
+	public IFluidHandler getFluidHandler() {
+		return smelting != null && smelting.isCrucible() ? this : null;
+	}
+
+	@Override
+	public int getTanks() {
+		return getFluidHandler() == null ? 0 : 1;
+	}
+
+	@Override
+	public FluidStack getFluidInTank(int tank) {
+		return tank == 0 && getTanks() > 0 ? smelting.liquid() : FluidStack.EMPTY;
+	}
+
+	@Override
+	public int getTankCapacity(int tank) {
+		return tank == 0 && getTanks() > 0 ? PitSmelting.CAPACITY : 0;
+	}
+
+	@Override
+	public boolean isFluidValid(int tank, FluidStack stack) {
+		return false;
+	}
+
+	@Override
+	public int fill(FluidStack resource, FluidAction action) {
+		return 0;
+	}
+
+	@Override
+	public FluidStack drain(FluidStack resource, FluidAction action) {
+		return FluidStack.EMPTY;
+	}
+
+	@Override
+	public FluidStack drain(int maxDrain, FluidAction action) {
+		return FluidStack.EMPTY;
+	}
 
 	/**
 	 * 将任意用量按装填比例分配至四片草层或四根柴的位置
@@ -172,7 +215,11 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		}
 		if (smelting != null) {
 			boolean burning = smelting.getBurn() > 0;
+			boolean hadCrucible = smelting.isCrucible();
 			smelting.use(this, player, hand, hit);
+			if (hadCrucible != smelting.isCrucible()) {
+				invalidateCaps();
+			}
 			if (burning) {
 				return;
 			}
@@ -484,7 +531,11 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	@Override
 	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
 		super.loadAdditional(tag, provider);
+		IFluidHandler previous = getFluidHandler();
 		smelting = tag.contains("smelting") ? PitSmelting.load(tag.getCompound("smelting"), provider) : null;
+		if (previous != getFluidHandler() && level != null) {
+			invalidateCaps();
+		}
 		items.clear();
 		ContainerHelper.loadAllItems(tag, items, provider);
 		batchId = tag.contains("batch") ? ResourceLocation.tryParse(tag.getString("batch")) : null;

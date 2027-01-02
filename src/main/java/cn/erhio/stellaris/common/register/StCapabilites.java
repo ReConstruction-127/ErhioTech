@@ -30,6 +30,9 @@ public class StCapabilites {
 	public static void register(RegisterCapabilitiesEvent event) {
 		addDryingRack(event);
 		addStoneMill(event);
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, StBlockEntities.PIT_KILN.get(), (entity, direction) -> {
+			return entity.getFluidHandler();
+		});
 		addWoodenTrough(event);
 		addWoodenBarrel(event);
 		addPorts(event);

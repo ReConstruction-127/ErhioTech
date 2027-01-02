@@ -87,9 +87,9 @@ public class PitKilnRenderer implements BlockEntityRenderer<PitKilnBlockEntity> 
 		if (pit.done()) {
 			if (pit.molten()) {
 				WoodenTroughRenderer.renderFluid(kiln.getLevel(), kiln.getBlockPos(), pit.liquid(), 0.19F, 0.3125F,
-						0.625F, FluidAmounts.INGOT * 4, false, pose, source, LightTexture.FULL_BRIGHT);
+						0.625F, PitSmelting.CAPACITY, false, pose, source, LightTexture.FULL_BRIGHT);
 			} else {
-				Block solid = switch (pit.getMetal()) {
+				Block solid = switch (pit.solidMetal()) {
 					case "tin" -> StMaterials.TIN.getBlock();
 					case "bronze" -> StMaterials.BRONZE.getBlock();
 					default -> Blocks.COPPER_BLOCK;

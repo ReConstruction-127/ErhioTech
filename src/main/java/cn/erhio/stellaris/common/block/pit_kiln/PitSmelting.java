@@ -1,9 +1,11 @@
 package cn.erhio.stellaris.common.block.pit_kiln;
 
+import cn.erhio.stellaris.api.fluid.FluidAmounts;
 import cn.erhio.stellaris.common.recipe.pit_kiln.PitSmeltingRecipe;
 import cn.erhio.stellaris.common.register.StMaterials;
 import cn.erhio.stellaris.event.FlintsMakeFire;
 import cn.erhio.stellaris.event.StoneAgeEvent;
+import lombok.AccessLevel;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,8 +43,13 @@ public class PitSmelting {
 	private int time;
 	private int progress;
 	private int freezing;
-	private int volume;
-	private String metal = "";
+	public static final int CAPACITY = 4 * FluidAmounts.INGOT;
+	@Getter(AccessLevel.NONE)
+	private final FluidTank tank = new FluidTank(CAPACITY);
+	@Getter(AccessLevel.NONE)
+	private FluidStack pending = FluidStack.EMPTY;
+	@Getter(AccessLevel.NONE)
+	private FluidStack solid = FluidStack.EMPTY;
 	private int air;
 	private int cooldown;
 	private static final VoxelShape[] BEDS = {
@@ -79,18 +87,51 @@ public class PitSmelting {
 	}
 
 	public boolean molten() {
-		return done() && temperature() >= freezing;
+		return !tank.isEmpty();
 	}
 
 	public FluidStack liquid() {
-		if (!done()) {
-			return FluidStack.EMPTY;
+		return tank.getFluid().copy();
+	}
+
+	public int getVolume() {
+		return molten() ? tank.getFluidAmount() : solid.getAmount();
+	}
+
+	public String solidMetal() {
+		if (solid.getFluid() == StMaterials.TIN.getMolten()) {
+			return "tin";
 		}
-		return new FluidStack(switch (metal) {
-			case "tin" -> StMaterials.TIN.getMolten();
-			case "bronze" -> StMaterials.BRONZE.getMolten();
-			default -> StMaterials.COPPER.getMolten();
-		}, volume);
+		if (solid.getFluid() == StMaterials.BRONZE.getMolten()) {
+			return "bronze";
+		}
+		return "copper";
+	}
+
+	private static FluidStack result(String metal, int amount) {
+		return switch (metal) {
+			case "tin" -> new FluidStack(StMaterials.TIN.getMolten(), amount);
+			case "bronze" -> new FluidStack(StMaterials.BRONZE.getMolten(), amount);
+			case "copper" -> new FluidStack(StMaterials.COPPER.getMolten(), amount);
+			default -> FluidStack.EMPTY;
+		};
+	}
+
+	// 熔炼完成后才入槽，凝固后只保留金属及其等效体积
+	private boolean updateMetal() {
+		if (!done()) {
+			return false;
+		}
+		if (!pending.isEmpty()) {
+			tank.setFluid(pending);
+			pending = FluidStack.EMPTY;
+		}
+		if (molten() && temperature() < freezing) {
+			solid = tank.getFluid();
+			tank.setFluid(FluidStack.EMPTY);
+			return true;
+		}
+		return false;
 	}
 
 	public List<ItemStack> ores() {
@@ -216,7 +257,7 @@ public class PitSmelting {
 			return;
 		}
 		for (PitSmeltingRecipe recipe : PitSmeltingRecipe.all(player.level())) {
-			if (pipe != null && fuel == recipe.getFuel() && recipe.getIgniter().test(held)
+			if (pipe != null && recipe.getAmount() <= CAPACITY && fuel == recipe.getFuel() && recipe.getIgniter().test(held)
 					&& matches(recipe, ItemStack.EMPTY, true)) {
 				if (FlintsMakeFire.hasFlints(player)) {
 					if (hand != InteractionHand.MAIN_HAND || !FlintsMakeFire.strike(player)) {
@@ -231,8 +272,7 @@ public class PitSmelting {
 				time = recipe.getTime();
 				target = recipe.getTemperature();
 				freezing = recipe.getFreezingPoint();
-				metal = recipe.getMetal();
-				volume = recipe.getAmount();
+				pending = result(recipe.getMetal(), recipe.getAmount());
 				kiln.sound(SoundEvents.FLINTANDSTEEL_USE);
 				return;
 			}
@@ -252,11 +292,10 @@ public class PitSmelting {
 		if (cooldown > 0) {
 			cooldown--;
 		}
-		boolean wasMolten = molten();
 		int previousStage = modelStage();
 		if (burn == 0) {
 			heat = Math.max(400, heat - 10);
-			return heat % 200 < 10 || wasMolten != molten();
+			return updateMetal() || heat % 200 < 10;
 		}
 		burn--;
 		if (air > 0) {
@@ -270,9 +309,10 @@ public class PitSmelting {
 		if (!done() && temperature() >= target && ++progress == time) {
 			contents.subList(bedding + 1, contents.size() - fuel - 1).clear();
 			air = 0;
+			updateMetal();
 			return true;
 		}
-		return burn % 20 == 0 || wasMolten != molten() || previousStage != modelStage();
+		return updateMetal() || burn % 20 == 0 || previousStage != modelStage();
 	}
 
 	void drop(Level level, BlockPos pos) {
@@ -337,8 +377,13 @@ public class PitSmelting {
 		tag.putInt("time", time);
 		tag.putInt("progress", progress);
 		tag.putInt("freezing", freezing);
-		tag.putInt("volume", volume);
-		tag.putString("metal", metal);
+		tag.put("tank", tank.writeToNBT(provider, new CompoundTag()));
+		if (!pending.isEmpty()) {
+			tag.put("pending", pending.save(provider));
+		}
+		if (!solid.isEmpty()) {
+			tag.put("solid", solid.save(provider));
+		}
 		return tag;
 	}
 
@@ -358,8 +403,15 @@ public class PitSmelting {
 		pit.time = tag.getInt("time");
 		pit.progress = tag.getInt("progress");
 		pit.freezing = tag.getInt("freezing");
-		pit.volume = tag.getInt("volume");
-		pit.metal = tag.getString("metal");
+		if (tag.contains("tank")) {
+			pit.tank.readFromNBT(provider, tag.getCompound("tank"));
+			pit.pending = FluidStack.parseOptional(provider, tag.getCompound("pending"));
+			pit.solid = FluidStack.parseOptional(provider, tag.getCompound("solid"));
+		} else if (tag.contains("metal") && tag.getInt("volume") > 0) {
+			// 旧存档在点火时就记录产量，按实际进度迁移
+			pit.pending = result(tag.getString("metal"), tag.getInt("volume"));
+		}
+		pit.updateMetal();
 		return pit;
 	}
 }

@@ -428,8 +428,9 @@ public class Chinese {
 		provider.add(StTranKeys.PIT_SMELTING_HEAT, "%s °C · 保温 %s/%s 秒（需 %s °C）");
 		provider.add(StTranKeys.PIT_SMELTING_BLOW, "空手对准陶管口长按右键吹风");
 		provider.add(StTranKeys.PIT_SMELTING_LOSS, "拆坑会损失全部金属");
-		provider.add(StTranKeys.PIT_SMELTING_COLD, "已凝固 · %s mB");
-		provider.add(StTranKeys.PIT_SMELTING_LIQUID, "熔融 · %s mB");
+		provider.add(StTranKeys.PIT_SMELTING_COLD_COPPER, "铜已凝固 · %s mB");
+		provider.add(StTranKeys.PIT_SMELTING_COLD_TIN, "锡已凝固 · %s mB");
+		provider.add(StTranKeys.PIT_SMELTING_COLD_BRONZE, "青铜已凝固 · %s mB");
 		provider.add(StTranKeys.PIT_SMELTING_SPENT, "木炭耗尽，拆坑回收原矿");
 		provider.add(StTranKeys.PIT_SMELTING_PREP, "木炭 → 坩埚 → 碎矿 → 木炭 → 陶管");
 		provider.add(StTranKeys.PIT_SMELTING_READY, "可点火");

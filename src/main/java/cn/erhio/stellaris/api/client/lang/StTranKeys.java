@@ -90,8 +90,9 @@ public class StTranKeys {
 			PIT_SMELTING_HEAT,
 			PIT_SMELTING_BLOW,
 			PIT_SMELTING_LOSS,
-			PIT_SMELTING_COLD,
-			PIT_SMELTING_LIQUID,
+			PIT_SMELTING_COLD_COPPER,
+			PIT_SMELTING_COLD_TIN,
+			PIT_SMELTING_COLD_BRONZE,
 			PIT_SMELTING_SPENT,
 			PIT_SMELTING_PREP,
 			PIT_SMELTING_READY,
@@ -200,8 +201,9 @@ public class StTranKeys {
 		PIT_SMELTING_HEAT = langKey("pit_smelting", "heat");
 		PIT_SMELTING_BLOW = langKey("pit_smelting", "blow");
 		PIT_SMELTING_LOSS = langKey("pit_smelting", "loss");
-		PIT_SMELTING_COLD = langKey("pit_smelting", "cold");
-		PIT_SMELTING_LIQUID = langKey("pit_smelting", "liquid");
+		PIT_SMELTING_COLD_COPPER = langKey("pit_smelting", "cold_copper");
+		PIT_SMELTING_COLD_TIN = langKey("pit_smelting", "cold_tin");
+		PIT_SMELTING_COLD_BRONZE = langKey("pit_smelting", "cold_bronze");
 		PIT_SMELTING_SPENT = langKey("pit_smelting", "spent");
 		PIT_SMELTING_PREP = langKey("pit_smelting", "prep");
 		PIT_SMELTING_READY = langKey("pit_smelting", "ready");

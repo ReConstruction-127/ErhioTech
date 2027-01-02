@@ -207,6 +207,6 @@ public class PitKilnRecipe implements Recipe<SingleRecipeInput> {
 	 */
 	@Override
 	public RecipeType<?> getType() {
-		return StRecipeTypes.PIT_KILN.getRecipeType();
+		return StRecipeTypes.PIT_KILN.getType();
 	}
 }

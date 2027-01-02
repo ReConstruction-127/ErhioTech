@@ -15,6 +15,6 @@ public class StGuideRecipeTypes implements RecipeTypeMappingSupplier {
 	 */
 	@Override
 	public void collect(RecipeTypeMappings mappings) {
-		mappings.add(StRecipeTypes.KNAPPING.getRecipeType(), GuideKnappingRecipe::knapping);
+		mappings.add(StRecipeTypes.KNAPPING.getType(), GuideKnappingRecipe::knapping);
 	}
 }

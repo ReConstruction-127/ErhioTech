@@ -126,7 +126,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 		SingleRecipeInput input = new SingleRecipeInput(stack.copyWithCount(1));
 		RecipeHolder<PitKilnRecipe> selected = null;
 		for (RecipeHolder<PitKilnRecipe> holder : level.getRecipeManager()
-				.getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
+				.getAllRecipesFor(StRecipeTypes.PIT_KILN.getType())) {
 			PitKilnRecipe recipe = holder.value();
 			if (recipe.isBatch() || (batchId != null && !batchId.equals(recipe.getBatchId()))) {
 				continue;

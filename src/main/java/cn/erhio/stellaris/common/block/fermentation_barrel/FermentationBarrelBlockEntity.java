@@ -138,7 +138,7 @@ public class FermentationBarrelBlockEntity extends BasicBlockEntity implements I
 	 * 查询木桶独立配方
 	 */
 	private List<RecipeHolder<BarrelRecipe>> recipes() {
-		return level.getRecipeManager().getAllRecipesFor(StRecipeTypes.BARREL.getRecipeType());
+		return level.getRecipeManager().getAllRecipesFor(StRecipeTypes.BARREL.getType());
 	}
 
 	/**

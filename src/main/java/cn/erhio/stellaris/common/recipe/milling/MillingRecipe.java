@@ -55,7 +55,7 @@ public class MillingRecipe implements Recipe<SingleRecipeInput> {
 	 * 从当前世界的数据包中匹配单份原料
 	 */
 	public static MillingRecipe find(Level level, ItemStack stack) {
-		return level.getRecipeManager().getRecipeFor(StRecipeTypes.MILLING.getRecipeType(), new SingleRecipeInput(stack), level)
+		return level.getRecipeManager().getRecipeFor(StRecipeTypes.MILLING.getType(), new SingleRecipeInput(stack), level)
 				.map(RecipeHolder::value).orElse(null);
 	}
 
@@ -120,6 +120,6 @@ public class MillingRecipe implements Recipe<SingleRecipeInput> {
 	 */
 	@Override
 	public RecipeType<?> getType() {
-		return StRecipeTypes.MILLING.getRecipeType();
+		return StRecipeTypes.MILLING.getType();
 	}
 }

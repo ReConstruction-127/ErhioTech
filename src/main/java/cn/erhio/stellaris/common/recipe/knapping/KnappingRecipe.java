@@ -195,7 +195,7 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 	 */
 	public static List<RecipeHolder<KnappingRecipe>> all(Level level) {
 		RecipeManager manager = level.getRecipeManager();
-		List<RecipeHolder<KnappingRecipe>> list = new ArrayList(manager.getAllRecipesFor(StRecipeTypes.KNAPPING.getRecipeType()));
+		List<RecipeHolder<KnappingRecipe>> list = new ArrayList(manager.getAllRecipesFor(StRecipeTypes.KNAPPING.getType()));
 		list.sort(Comparator.comparing(RecipeHolder::id));
 		return list;
 	}
@@ -322,6 +322,6 @@ public class KnappingRecipe implements Recipe<SingleRecipeInput> {
 	 */
 	@Override
 	public RecipeType<?> getType() {
-		return StRecipeTypes.KNAPPING.getRecipeType();
+		return StRecipeTypes.KNAPPING.getType();
 	}
 }

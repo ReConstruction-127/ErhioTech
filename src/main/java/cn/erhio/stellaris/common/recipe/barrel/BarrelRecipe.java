@@ -183,6 +183,6 @@ public class BarrelRecipe implements Recipe<SingleRecipeInput> {
 	 */
 	@Override
 	public RecipeType<?> getType() {
-		return StRecipeTypes.BARREL.getRecipeType();
+		return StRecipeTypes.BARREL.getType();
 	}
 }

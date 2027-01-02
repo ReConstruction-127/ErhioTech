@@ -77,7 +77,7 @@ public class ProcessingRecipe implements Recipe<SingleRecipeInput> {
 	 */
 	public static List<ProcessingRecipe> forAction(Level level, String action) {
 		List<ProcessingRecipe> recipes = new ArrayList<>();
-		for (RecipeHolder<ProcessingRecipe> holder : level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PROCESSING.getRecipeType())) {
+		for (RecipeHolder<ProcessingRecipe> holder : level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PROCESSING.getType())) {
 			if (holder.value().action.equals(action)) {
 				recipes.add(holder.value());
 			}
@@ -89,7 +89,7 @@ public class ProcessingRecipe implements Recipe<SingleRecipeInput> {
 	 * 先按操作与原料筛选, 再由设施检查工具和液体
 	 */
 	public static ProcessingRecipe find(Level level, String action, ItemStack stack) {
-		for (RecipeHolder<ProcessingRecipe> holder : level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PROCESSING.getRecipeType())) {
+		for (RecipeHolder<ProcessingRecipe> holder : level.getRecipeManager().getAllRecipesFor(StRecipeTypes.PROCESSING.getType())) {
 			ProcessingRecipe recipe = holder.value();
 			if (recipe.action.equals(action) && recipe.ingredient.test(stack)) {
 				return recipe;
@@ -159,6 +159,6 @@ public class ProcessingRecipe implements Recipe<SingleRecipeInput> {
 	 */
 	@Override
 	public RecipeType<?> getType() {
-		return StRecipeTypes.PROCESSING.getRecipeType();
+		return StRecipeTypes.PROCESSING.getType();
 	}
 }

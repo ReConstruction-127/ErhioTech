@@ -3,7 +3,7 @@ package cn.erhio.stellaris.client;
 import cn.erhio.stellaris.UnlitStellaris;
 import cn.erhio.stellaris.api.client.lang.StTranKeys;
 import cn.erhio.stellaris.api.multiblock.recipe.fuel.FuelRequirement;
-import cn.erhio.stellaris.common.block.stone_mill.StoneMillExtensions;
+import cn.erhio.stellaris.common.block.stone_mill.StoneMillRenderer;
 import cn.erhio.stellaris.common.register.StFluids;
 import cn.erhio.stellaris.common.register.block.FunctionalBlocks;
 import cn.howxu.mmcr.api.recipe.MachineRecipe;
@@ -37,7 +37,7 @@ public class StClientSetup {
 	 */
 	@SubscribeEvent
 	public static void registerItemRenderers(RegisterClientExtensionsEvent event) {
-		event.registerItem(new StoneMillExtensions(), FunctionalBlocks.STONE_MILL.asItem());
+		event.registerItem(new StoneMillRenderer(), FunctionalBlocks.STONE_MILL.asItem());
 	}
 
 	/**

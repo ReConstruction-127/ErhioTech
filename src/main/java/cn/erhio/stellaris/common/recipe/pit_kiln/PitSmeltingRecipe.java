@@ -118,7 +118,7 @@ public class PitSmeltingRecipe implements Recipe<RecipeInput> {
 
 	public static List<PitSmeltingRecipe> all(Level level) {
 		return level.getRecipeManager()
-				.getAllRecipesFor(StRecipeTypes.PIT_SMELTING.getRecipeType())
+				.getAllRecipesFor(StRecipeTypes.PIT_SMELTING.getType())
 				.stream()
 				.map(RecipeHolder::value)
 				.toList();
@@ -157,6 +157,6 @@ public class PitSmeltingRecipe implements Recipe<RecipeInput> {
 
 	@Override
 	public RecipeType<PitSmeltingRecipe> getType() {
-		return StRecipeTypes.PIT_SMELTING.getRecipeType();
+		return StRecipeTypes.PIT_SMELTING.getType();
 	}
 }

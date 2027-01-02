@@ -85,16 +85,16 @@ public class StJeiPlugin implements IModPlugin {
 		registration.addRecipes(StRecipeTypes.KNAPPING.getJeiType(), KnappingRecipe.all(level));
 		registration.addRecipes(StRecipeTypes.DRYING.getJeiType(), DryingRecipe.all(level));
 		List<RecipeHolder<PitKilnRecipe>> recipes = new ArrayList<>();
-		for (RecipeHolder<PitKilnRecipe> recipe : manager.getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
+		for (RecipeHolder<PitKilnRecipe> recipe : manager.getAllRecipesFor(StRecipeTypes.PIT_KILN.getType())) {
 			if (!recipe.value().isBatch() && PitKilnBatchRecipe.find(level, recipe.value().getBatchId()) != null) {
 				recipes.add(recipe);
 			}
 		}
 		registration.addRecipes(StRecipeTypes.PIT_KILN.getJeiType(), recipes);
-		registration.addRecipes(StRecipeTypes.PIT_SMELTING.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.PIT_SMELTING.getRecipeType()));
-		registration.addRecipes(StRecipeTypes.BARREL.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.BARREL.getRecipeType()));
-		registration.addRecipes(StRecipeTypes.MILLING.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.MILLING.getRecipeType()));
-		registration.addRecipes(StRecipeTypes.PROCESSING.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.PROCESSING.getRecipeType()));
+		registration.addRecipes(StRecipeTypes.PIT_SMELTING.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.PIT_SMELTING.getType()));
+		registration.addRecipes(StRecipeTypes.BARREL.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.BARREL.getType()));
+		registration.addRecipes(StRecipeTypes.MILLING.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.MILLING.getType()));
+		registration.addRecipes(StRecipeTypes.PROCESSING.getJeiType(), manager.getAllRecipesFor(StRecipeTypes.PROCESSING.getType()));
 	}
 
 	/**
@@ -123,7 +123,7 @@ public class StJeiPlugin implements IModPlugin {
 		}
 		RecipeManager manager = level.getRecipeManager();
 		Set<Item> registeredIgniters = new HashSet<>();
-		for (RecipeHolder<PitKilnRecipe> holder : manager.getAllRecipesFor(StRecipeTypes.PIT_KILN.getRecipeType())) {
+		for (RecipeHolder<PitKilnRecipe> holder : manager.getAllRecipesFor(StRecipeTypes.PIT_KILN.getType())) {
 			PitKilnBatchRecipe rules = holder.value().getRules();
 			if (rules == null) {
 				continue;

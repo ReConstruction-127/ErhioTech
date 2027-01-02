@@ -26,7 +26,7 @@ public class RecipeEntry<T extends Recipe<?>> extends RegistryEntry<RecipeType<?
 		this.serializer = serializer;
 	}
 
-	public RecipeType<T> getRecipeType() {
+	public RecipeType<T> getType() {
 		return get();
 	}
 
@@ -35,7 +35,7 @@ public class RecipeEntry<T extends Recipe<?>> extends RegistryEntry<RecipeType<?
 	}
 
 	public mezz.jei.api.recipe.RecipeType<RecipeHolder<T>> getJeiType() {
-		return mezz.jei.api.recipe.RecipeType.createFromVanilla(getRecipeType());
+		return mezz.jei.api.recipe.RecipeType.createFromVanilla(getType());
 	}
 
 	public Supplier<RecipeType<T>> typeHolder() {

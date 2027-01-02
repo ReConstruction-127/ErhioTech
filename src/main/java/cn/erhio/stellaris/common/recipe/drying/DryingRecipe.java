@@ -94,7 +94,7 @@ public class DryingRecipe implements Recipe<SingleRecipeInput> {
 	 */
 	public static List<RecipeHolder<DryingRecipe>> all(Level level) {
 		RecipeManager manager = level.getRecipeManager();
-		List<RecipeHolder<DryingRecipe>> list = new ArrayList(manager.getAllRecipesFor(StRecipeTypes.DRYING.getRecipeType()));
+		List<RecipeHolder<DryingRecipe>> list = new ArrayList(manager.getAllRecipesFor(StRecipeTypes.DRYING.getType()));
 		list.sort(Comparator.comparing(RecipeHolder::id));
 		return list;
 	}
@@ -199,6 +199,6 @@ public class DryingRecipe implements Recipe<SingleRecipeInput> {
 	 */
 	@Override
 	public RecipeType<?> getType() {
-		return StRecipeTypes.DRYING.getRecipeType();
+		return StRecipeTypes.DRYING.getType();
 	}
 }

@@ -2,7 +2,6 @@ package cn.erhio.stellaris.api.register.builder.fluid;
 
 import cn.erhio.stellaris.api.client.fluid.StFluidTypeExtension;
 import cn.erhio.stellaris.api.client.model.ItemModelGen;
-import cn.erhio.stellaris.api.client.texture.FluidTexture;
 import cn.erhio.stellaris.api.item.StFluidBucketItem;
 import cn.erhio.stellaris.api.register.builder.block.StBlockBuilder;
 import cn.erhio.stellaris.api.register.builder.item.StItemBuilder;
@@ -26,6 +25,7 @@ import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
 import org.jetbrains.annotations.NotNull;
+import top.matcha.material_core.api.client.texture.FluidTexture;
 
 import java.util.function.Supplier;
 

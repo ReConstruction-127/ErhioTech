@@ -1,9 +1,8 @@
 package cn.erhio.stellaris.client.texture;
 
 import cn.erhio.stellaris.api.StApis;
-import cn.erhio.stellaris.api.client.texture.FluidTexture;
 import net.minecraft.resources.ResourceLocation;
-import top.matcha.material_core.MaterialCore;
+import top.matcha.material_core.api.client.texture.FluidTexture;
 
 public class StFluidTextures {
 	/**
@@ -15,11 +14,6 @@ public class StFluidTextures {
 	 * 轻薄流体(水)
 	 */
 	public static final FluidTexture THIN;
-
-	/**
-	 * 熔融
-	 */
-	public static final FluidTexture MOLTEN;
 
 	/**
 	 * 杂酚油
@@ -35,11 +29,6 @@ public class StFluidTextures {
 		THIN = FluidTexture.of(
 				loadFluid("thin/flow"),
 				loadFluid("thin/still")
-		);
-
-		MOLTEN = FluidTexture.of(
-				MaterialCore.loadResource("fluid/molten/flow"),
-				MaterialCore.loadResource("fluid/molten/still")
 		);
 
 		CREOSOTE = FluidTexture.of(

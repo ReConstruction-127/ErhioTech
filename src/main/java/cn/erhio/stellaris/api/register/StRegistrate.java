@@ -1,6 +1,5 @@
 package cn.erhio.stellaris.api.register;
 
-import cn.erhio.stellaris.api.client.texture.FluidTexture;
 import cn.erhio.stellaris.api.fluid.StFluidType;
 import cn.erhio.stellaris.api.item.BasicItem;
 import cn.erhio.stellaris.api.item.tool.HammerItem;
@@ -36,6 +35,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
 import org.jetbrains.annotations.NotNull;
+import top.matcha.material_core.api.client.texture.FluidTexture;
 
 import java.util.function.Supplier;
 

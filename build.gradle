@@ -93,7 +93,7 @@ dependencies {
     runtimeOnly("curse.maven:appleskin-248787:6616291")
 
     // Material-Core
-    implementation("top.matcha:material-core:${material_version}") {
+    implementation("top.matcha:material-core:${material_version}-1.21.1-neoforge") {
         transitive = false
     }
 

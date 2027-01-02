@@ -138,9 +138,12 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	}
 
 	/**
-	 * 根据草束和原木数量选择对应的分阶段模型
+	 * 普通坑窑和冶炼坑分别使用独立的模型阶段
 	 */
 	private int stage() {
+		if (smelting != null) {
+			return PitKilnBlock.SMELTING_OFFSET + smelting.modelStage();
+		}
 		int logs = Math.min(PitKilnBlock.LAYERS, getCount(FUEL));
 		if (logs > 0) {
 			return PitKilnBlock.LAYERS + logs;
@@ -438,7 +441,7 @@ public class PitKilnBlockEntity extends BasicBlockEntity implements ITickableBlo
 	 * 更新轮廓, 光照和客户端库存
 	 */
 	private void refresh() {
-		BlockState state = getBlockState().setValue(PitKilnBlock.STAGE, smelting == null ? stage() : 0)
+		BlockState state = getBlockState().setValue(PitKilnBlock.STAGE, stage())
 				.setValue(PitKilnBlock.LIT, smelting == null ? remaining > 0 : smelting.getBurn() > 0);
 		if (state != getBlockState()) {
 			level.setBlockAndUpdate(worldPosition, state);

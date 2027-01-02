@@ -36,7 +36,8 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
  */
 public class PitKilnBlock extends BasicEntityBlock<PitKilnBlockEntity> {
 	public static final int LAYERS = 4;
-	public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, LAYERS * 2);
+	static final int SMELTING_OFFSET = LAYERS * 2;
+	public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, SMELTING_OFFSET + 5);
 	private static final VoxelShape[] SHAPES = createShapes();
 
 	/**
@@ -63,7 +64,10 @@ public class PitKilnBlock extends BasicEntityBlock<PitKilnBlockEntity> {
 			provider.getVariantBuilder(context.get()).forAllStatesExcept((state) -> {
 				int stage = state.getValue(STAGE);
 				ModelFile model = empty;
-				if (stage > 0) {
+				if (stage > SMELTING_OFFSET) {
+					String name = "block/pit_kiln/smelting/smelting_" + (stage - SMELTING_OFFSET);
+					model = provider.models().getExistingFile(provider.modLoc(name));
+				} else if (stage > 0) {
 					String name = stage == LAYERS * 2 ? "pit_kiln" : "stage_" + stage;
 					model = provider.models().getExistingFile(provider.modLoc("block/pit_kiln/" + name));
 				}
@@ -167,15 +171,18 @@ public class PitKilnBlock extends BasicEntityBlock<PitKilnBlockEntity> {
 	}
 
 	/**
-	 * 选取高度随铺草和码柴变化
+	 * 按装料阶段选取普通坑窑或冶炼坑轮廓
 	 */
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		if (state.getValue(STAGE) == 0 && level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln
-				&& kiln.getSmelting() != null) {
-			return kiln.getSmelting().shape();
+		int stage = state.getValue(STAGE);
+		if (stage > SMELTING_OFFSET) {
+			if (level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln && kiln.getSmelting() != null) {
+				return kiln.getSmelting().shape();
+			}
+			return PitSmelting.bedShape(stage - SMELTING_OFFSET);
 		}
-		return SHAPES[state.getValue(STAGE)];
+		return SHAPES[stage];
 	}
 
 	/**

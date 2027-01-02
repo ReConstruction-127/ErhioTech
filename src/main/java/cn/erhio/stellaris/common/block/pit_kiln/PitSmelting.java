@@ -44,7 +44,12 @@ public class PitSmelting {
 	private String metal = "";
 	private int air;
 	private int cooldown;
-	private static final VoxelShape BED = Shapes.box(0, 0, 0, 1, 0.25, 1);
+	private static final VoxelShape[] BEDS = {
+			Shapes.box(0, 0, 0, 1, 4.0 / 16.0, 1),
+			Shapes.box(0, 0, 0, 1, 7.0 / 16.0, 1),
+			Shapes.box(0, 0, 0, 1, 10.0 / 16.0, 1),
+			Shapes.box(0, 0, 0, 1, 14.0 / 16.0, 1)
+	};
 	private static final VoxelShape POT = Shapes.box(0.125, 0.25, 0.125, 0.875, 1, 0.875);
 
 	// 首件木炭决定开坑方式
@@ -248,6 +253,7 @@ public class PitSmelting {
 			cooldown--;
 		}
 		boolean wasMolten = molten();
+		int previousStage = modelStage();
 		if (burn == 0) {
 			heat = Math.max(400, heat - 10);
 			return heat % 200 < 10 || wasMolten != molten();
@@ -266,7 +272,7 @@ public class PitSmelting {
 			air = 0;
 			return true;
 		}
-		return burn % 20 == 0 || wasMolten != molten();
+		return burn % 20 == 0 || wasMolten != molten() || previousStage != modelStage();
 	}
 
 	void drop(Level level, BlockPos pos) {
@@ -278,11 +284,26 @@ public class PitSmelting {
 		contents.clear();
 	}
 
-	VoxelShape shape() {
-		if (!crucible) {
-			return BED;
+	// 铺底、三层填炭和高温炭层共五个阶段
+	int modelStage() {
+		if (burn > 0 && temperature() >= 850) {
+			return 5;
 		}
-		VoxelShape bed = fuel == 0 ? BED : Block.box(0, 0, 0, 16, 4 + 10.0 * fuel / fuelSize, 16);
+		if (fuel == 0) {
+			return 1;
+		}
+		return 1 + Math.clamp(Math.ceilDiv(fuel * 3, Math.max(1, fuelSize)), 1, 3);
+	}
+
+	static VoxelShape bedShape(int stage) {
+		return BEDS[Math.min(stage, BEDS.length) - 1];
+	}
+
+	VoxelShape shape() {
+		VoxelShape bed = bedShape(modelStage());
+		if (!crucible) {
+			return bed;
+		}
 		if (pipe == null) {
 			return Shapes.or(bed, POT);
 		}

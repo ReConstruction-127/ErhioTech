@@ -27,7 +27,10 @@ import java.util.List;
  * 分别绘制普通坑窑物品和冶炼坑装料
  */
 public class PitKilnRenderer implements BlockEntityRenderer<PitKilnBlockEntity> {
-	private static final float ORE_SCALE = 0.22F;
+	/**
+	 * 内部碎矿缩放
+	 */
+	private static final float ORE_SCALE = 0.25F;
 	private static final float ORE_TILT = 16.0F;
 	private static final double GAP = 0.001;
 	private final ItemRenderer items;
@@ -67,21 +70,10 @@ public class PitKilnRenderer implements BlockEntityRenderer<PitKilnBlockEntity> 
 	}
 
 	private void renderPit(PitKilnBlockEntity kiln, PitSmelting pit, PoseStack pose, MultiBufferSource source, int light, int overlay) {
-		cuboid(Blocks.COAL_BLOCK, 0, 0, 0, 16, 4, 16, pose, source, light, overlay);
 		if (!pit.isCrucible()) {
 			return;
 		}
 		cuboid(FunctionalBlocks.CERAMIC_CRUCIBLE.get(), 0, 4, 0, 16, 16, 16, pose, source, light, overlay);
-		if (pit.getFuel() > 0) {
-			float height = 10.0F * pit.getFuel() / pit.getFuelSize();
-			Block coals = pit.getBurn() > 0 && pit.temperature() >= 850 ? Blocks.MAGMA_BLOCK : Blocks.COAL_BLOCK;
-			for (int i = 0; i < 4; i++) {
-				pose.pushPose();
-				rotate(pose, i);
-				cuboid(coals, 0, 4, 0, 14, height, 2, pose, source, light, overlay);
-				pose.popPose();
-			}
-		}
 		if (pit.getPipe() != null) {
 			pose.pushPose();
 			rotate(pose, pit.getPipe().get2DDataValue());
